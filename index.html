@@ -586,6 +586,59 @@ nav.main .nav-sub{font-weight:400;opacity:.85}
 .testi-grid.three{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .ask-btn:hover{background:var(--navy);color:#fff}
 .coll-time{margin-top:8px!important;font-weight:700;font-size:15px}
+/* ---------- ClassVoice overview page (#classvoice, short link /classvoice) ---------- */
+.cvp section{margin-top:56px}
+.cvp h2{font-size:clamp(26px,3.6vw,36px);font-weight:800;margin:8px 0 0;letter-spacing:-.01em}
+.cvp .sec-head{text-align:center;max-width:720px;margin:0 auto 26px}
+.cvp-hero{margin-top:28px!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center;background:#fff;border-radius:24px;padding:40px}
+.cvp-logo{width:min(320px,80%);display:block;margin-bottom:18px}
+.cvp-hero p{font-size:clamp(19px,2.1vw,23px);line-height:1.4;font-weight:600;margin:0 0 26px;color:var(--navy)}
+.cvp-btn{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:var(--navy);font-weight:800;font-size:16px;border:0;border-radius:12px;padding:14px 24px;text-decoration:none;cursor:pointer;font-family:inherit}
+.cvp-btn:hover{filter:brightness(.96)}
+.cvp-video{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#05415B,#0A5C80);display:grid;place-items:center;color:#fff;text-align:center}
+.cvp-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cvp-video .ph{display:grid;justify-items:center;gap:12px}
+.cvp-video .ph .pl{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.cvp-video .ph b{font-size:18px}.cvp-video .ph span{font-size:14px;opacity:.8}
+.cvp-steps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:center}
+.cvp-step{background:#fff;border-radius:18px;padding:28px 24px;text-align:center;height:100%}
+.cvp-step .ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px}
+.cvp-step b{display:block;font-size:22px;margin-bottom:6px}.cvp-step span{color:var(--muted);font-size:16px}
+.cvp-arrow{color:var(--orange)}
+.cvp-roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cvp-role{border-radius:18px;padding:24px 20px}
+.cvp-role .ic{width:52px;height:52px;border-radius:14px;background:#fff;display:grid;place-items:center;margin-bottom:14px}
+.cvp-role b{display:block;font-size:20px;margin-bottom:6px}.cvp-role span{font-size:15.5px}
+.cvp .cv-box{max-width:860px;margin:0 auto}
+.cvp-diff{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cvp-d{background:#fff;border-radius:18px;padding:26px 24px;border-top:5px solid var(--orange)}
+.cvp-d .ic{color:var(--blue);margin-bottom:12px}
+.cvp-d b{display:block;font-size:20px;margin-bottom:6px}.cvp-d span{color:var(--muted);font-size:16px}
+.cvp-form-wrap{background:var(--navy);color:#fff;border-radius:24px;padding:40px;scroll-margin-top:90px}
+.cvp-form-wrap h2{color:#fff}.cvp-form-wrap .sub{opacity:.85;margin:8px 0 0;font-size:17px}
+.cvp-form{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin-top:26px}
+.cvp-form label{display:grid;gap:6px;font-weight:700;font-size:14.5px}
+.cvp-form .full{grid-column:1/-1}
+.cvp-form input[type=text],.cvp-form input[type=email],.cvp-form select,.cvp-form textarea{font:inherit;font-weight:500;font-size:16px;color:var(--navy);background:#fff;border:2px solid transparent;border-radius:10px;padding:12px 14px;width:100%}
+.cvp-form input:focus,.cvp-form select:focus,.cvp-form textarea:focus{outline:none;border-color:var(--orange)}
+.cvp-form textarea{min-height:96px;resize:vertical}
+.cvp-checks{display:flex;flex-wrap:wrap;gap:10px}
+.cvp-checks label{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer}
+.cvp-checks input{accent-color:var(--orange);width:17px;height:17px}
+.cvp-form .hp{position:absolute;left:-9999px}
+.cvp-form .cvp-btn{justify-self:start;font-size:17px;padding:15px 28px}
+.cvp-note{font-size:13.5px;opacity:.75}
+.cvp-done{display:none;background:#fff;color:var(--navy);border-radius:16px;padding:26px;margin-top:24px}
+.cvp-done b{font-size:21px;display:block;margin-bottom:4px}
+.cvp-err{color:#FFD3B0;font-weight:700}
+.cvp-privacy{text-align:center;color:var(--muted);font-size:15px;margin:26px 0 10px!important}
+.cvp-privacy svg{vertical-align:-3px;margin-right:6px}
+.cv-new{display:inline-block;margin:0 0 10px;font-weight:800;font-size:15px;color:var(--blue);text-decoration:none}
+.cv-new:hover{text-decoration:underline}
+.lead-grid .coll.cv-lead{grid-column:1/-1;grid-template-columns:auto 1fr;column-gap:24px;align-items:center;min-height:0}
+.lead-grid .coll.cv-lead img{width:170px;grid-row:span 4;background:#fff;border-radius:14px;padding:10px 14px}
+@media (max-width:860px){.cvp-hero{grid-template-columns:minmax(0,1fr);padding:26px}.cvp-steps{grid-template-columns:minmax(0,1fr)}.cvp-arrow{transform:rotate(90deg);justify-self:center}.cvp-roles{grid-template-columns:repeat(2,minmax(0,1fr))}.cvp-diff{grid-template-columns:minmax(0,1fr)}.cvp-form{grid-template-columns:minmax(0,1fr)}.cvp-form-wrap{padding:26px}.lead-grid .coll.cv-lead{grid-template-columns:minmax(0,1fr)}.lead-grid .coll.cv-lead img{grid-row:auto}}
+@media (max-width:520px){.cvp-roles{grid-template-columns:minmax(0,1fr)}}
 .cv-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:grid;gap:12px}
 .cv-box p{margin:0;font-size:16px}
 .cv-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -1290,12 +1343,131 @@ function renderLeaders(){
     <h1>For leaders &amp; coaches</h1>
     <p>Curated starting points for the next staff meeting, coaching conversation, or system-level question.</p>
   </section>
-  <section class="wrap lead-grid">${lead.map(c=>collectionHTML(c,true)).join("")}</section>
+  <section class="wrap lead-grid"><a class="coll tone-peach cv-lead" href="#classvoice" data-go="classvoice"><img src="classvoice-logo.png" alt=""><span class="coll-tag">For Schools &amp; Districts</span><span class="coll-title tagged">ClassVoice</span><span class="coll-blurb">Feedback on the quality of classroom dialogue, for students, teachers, coaches, and principals</span><span class="coll-count">See everything it does →</span></a>${lead.map(c=>collectionHTML(c,true)).join("")}</section>
   <div class="wrap rows">
     ${rowHTML("lead-stories","Stories about leading the work","District and school stories, learning walks, and coaching", sysStories.map(cardHTML).join(""))}
     ${lRes.length?rowHTML("lead-res","Resources for leaders & coaches","", lRes.map(resourceHTML).join("")):""}
   </div>`;
   wireRows(app);
+}
+
+/* ---------- CLASSVOICE OVERVIEW (for school and district decision makers) ---------- */
+/* When the overview video is ready, put its YouTube link here, for example "https://youtu.be/abc123" */
+const CV_VIDEO = "";
+/* Form submissions are emailed to this address through FormSubmit (formsubmit.co) */
+const CV_FORM_TO = "info@learning-works.org";
+const CV_ICONS = {
+  mic:'<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>',
+  eye:'<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  grow:'<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/><path d="M7 21h10"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  students:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M10.5 20a5.5 5.5 0 0 1 11 0"/></svg>',
+  teacher:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20l2-4M17 20l-2-4M8 9h5M8 12h8"/></svg>',
+  coach:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.4A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg>',
+  principal:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M10 21v-5h4v5"/><path d="M12 5V2.5h3"/></svg>',
+  room:'<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/></svg>',
+  quality:'<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V14M9 20V9M14 20V12M19 20V5"/></svg>',
+  brain:'<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h1V4z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h-1V4z"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  play:'<svg viewBox="0 0 24 24" width="30" height="30" fill="#fff"><path d="M8 5v14l11-7z"/></svg>'
+};
+function renderClassVoice(){
+  const vid = ytId(CV_VIDEO);
+  const step = (ic,bg,fg,name,text) => `<div class="cvp-step"><div class="ic" style="background:${bg};color:${fg}">${CV_ICONS[ic]}</div><b>${name}</b><span>${text}</span></div>`;
+  const role = (ic,tone,name,text) => `<div class="cvp-role tone-${tone}" style="background:var(--k-bg);color:var(--k-fg)"><div class="ic" style="color:var(--k-icon)">${CV_ICONS[ic]}</div><b>${name}</b><span>${text}</span></div>`;
+  const diff = (ic,name,text) => `<div class="cvp-d"><div class="ic">${CV_ICONS[ic]}</div><b>${name}</b><span>${text}</span></div>`;
+  app.innerHTML = `<article class="wrap cvp">
+    <section class="cvp-hero">
+      <div>
+        <img class="cvp-logo" src="classvoice-logo.png" alt="ClassVoice: Your Mirror for Meaningful Dialogue">
+        <p>ClassVoice gives feedback on the quality of classroom dialogue, for students, teachers, coaches, and principals.</p>
+        <a class="cvp-btn" href="#cvp-form" id="cvpJump">Bring ClassVoice to your school ↓</a>
+      </div>
+      <div class="cvp-video">${vid
+        ? `<iframe src="https://www.youtube-nocookie.com/embed/${vid}?rel=0&playsinline=1" title="ClassVoice overview" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`
+        : `<div class="ph"><span class="pl">${CV_ICONS.play}</span><b>Overview video coming soon</b><span>A short look at ClassVoice in action</span></div>`}</div>
+    </section>
+
+    <section>
+      <div class="sec-head"><div class="eyebrow">How it works</div><h2>Three steps from talk to next move</h2></div>
+      <div class="cvp-steps">
+        ${step("mic","#DDEEFA","#038FDD","Record","Capture every voice in the room.")}
+        <span class="cvp-arrow">${CV_ICONS.arrow}</span>
+        ${step("eye","#FDE5CF","#C2661C","Reflect","See who talked and who did the thinking.")}
+        <span class="cvp-arrow">${CV_ICONS.arrow}</span>
+        ${step("grow","#DCEEDD","#3C7D4A","Grow","Get one next move to try.")}
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><div class="eyebrow">For every role</div><h2>One mirror, every role</h2></div>
+      <div class="cvp-roles">
+        ${role("students","sky","Students","Reflect on their own group talk.")}
+        ${role("teacher","peach","Teachers","See who carried the thinking.")}
+        ${role("coach","sage","Coaches","Get feedback on your coaching.")}
+        ${role("principal","orange","Principals","Get feedback on teacher conversations.")}
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><div class="eyebrow">Inside the app</div><h2>One app, two tools</h2></div>
+      ${cvToolsHTML("")}
+    </section>
+
+    <section>
+      <div class="sec-head"><div class="eyebrow">Why ClassVoice</div><h2>Why ClassVoice is different</h2></div>
+      <div class="cvp-diff">
+        ${diff("room","The whole room","Hears students, not just the teacher.")}
+        ${diff("quality","The quality of the talk","Goes beyond how much is said to how meaningful it is.")}
+        ${diff("brain","Built for learning","Grounded in a cognitive engagement framework.")}
+      </div>
+    </section>
+
+    <section class="cvp-form-wrap" id="cvp-form">
+      <h2>Bring ClassVoice to your school</h2>
+      <p class="sub">Tell us a little about your school, and we will be in touch.</p>
+      <form class="cvp-form" id="cvpForm" novalidate>
+        <label>Name<input type="text" name="Name" required autocomplete="name"></label>
+        <label>Role<select name="Role" required><option value="">Choose your role</option><option>Teacher</option><option>Coach</option><option>Principal or Assistant Principal</option><option>District Leader</option><option>Other</option></select></label>
+        <label>School<input type="text" name="School" required autocomplete="organization"></label>
+        <label>District<input type="text" name="District" required></label>
+        <label class="full">Email<input type="email" name="Email" required autocomplete="email"></label>
+        <div class="full"><div style="font-weight:700;font-size:14.5px;margin-bottom:8px">What are you most interested in?</div>
+          <div class="cvp-checks">${["Students","Teachers","Coaches","Principals"].map(x=>`<label><input type="checkbox" name="Interested in" value="${x}">${x}</label>`).join("")}</div></div>
+        <label class="full">Anything else you would like us to know? <span style="font-weight:500;opacity:.75">(optional)</span><textarea name="Anything else"></textarea></label>
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="full" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px"><button class="cvp-btn" type="submit" id="cvpSubmit">Bring ClassVoice to my school</button><span class="cvp-err" id="cvpErr" role="alert"></span></div>
+      </form>
+      <div class="cvp-done" id="cvpDone" role="status"><b>Thank you!</b>We received your request and will be in touch soon.</div>
+    </section>
+
+    <p class="cvp-privacy">${CV_ICONS.lock}Recordings are private, and students are never identified.</p>
+  </article>`;
+  document.getElementById("cvpJump").addEventListener("click", e=>{ e.preventDefault(); document.getElementById("cvp-form").scrollIntoView({behavior:"smooth"}); setTimeout(()=>document.querySelector('#cvpForm input[name="Name"]').focus({preventScroll:true}),600); });
+  const form = document.getElementById("cvpForm"), err = document.getElementById("cvpErr"), btn = document.getElementById("cvpSubmit");
+  form.addEventListener("submit", async e=>{
+    e.preventDefault(); err.textContent = "";
+    const fd = new FormData(form);
+    if(fd.get("_honey")) return;
+    const missing = ["Name","Role","School","District","Email"].filter(k=>!String(fd.get(k)||"").trim());
+    if(missing.length){ err.textContent = "Please fill in: " + missing.join(", ") + "."; return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fd.get("Email"))){ err.textContent = "Please check your email address."; return; }
+    const data = { Name:fd.get("Name"), Role:fd.get("Role"), School:fd.get("School"), District:fd.get("District"), Email:fd.get("Email"),
+      "Interested in": fd.getAll("Interested in").join(", ") || "(none checked)", "Anything else": fd.get("Anything else") || "",
+      _subject: "ClassVoice request: " + fd.get("School") + " (" + fd.get("District") + ")", _replyto: fd.get("Email"), _template: "table", _captcha: "false" };
+    btn.disabled = true; btn.textContent = "Sending...";
+    try{
+      const r = await fetch("https://formsubmit.co/ajax/" + CV_FORM_TO, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(data)});
+      const j = await r.json().catch(()=>({}));
+      if(!r.ok || String(j.success)==="false") throw new Error(j.message||"send failed");
+      form.style.display = "none"; document.getElementById("cvpDone").style.display = "block";
+      gcCount({path:"ClassVoice form: submitted", title:"ClassVoice form", event:true});
+    }catch(_){
+      btn.disabled = false; btn.textContent = "Bring ClassVoice to my school";
+      const body = Object.entries(data).filter(([k])=>!k.startsWith("_")).map(([k,v])=>k+": "+v).join("\n");
+      err.innerHTML = `Something went wrong. Please <a style="color:#fff" href="mailto:${CV_FORM_TO}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}">email us instead</a>.`;
+    }
+  });
 }
 
 /* ---------- ABOUT ---------- */
@@ -3125,13 +3297,11 @@ function blueprintResHTML(item){
   return `<section class="tryit picks bp-res"><div class="eyebrow">Resource</div><h2>Keep the Engagement Blueprint close</h2><div class="picks-grid">${resourceHTML(bp)}</div></section>`;
 }
 /* ClassVoice is one app with two tools; say so at the top of each tool's page */
-function classVoiceHTML(r){
-  /* Matches "Pre-Check Guide", "ClassVoice: Pre-Check", "Record Guide", "ClassVoice: Record", and similar */
-  const isPre = x => /^(classvoice:?\s*)?pre-?check( guide)?$/i.test((x||"").trim());
-  const isRec = x => /^(classvoice:?\s*)?record( guide)?$/i.test((x||"").trim());
-  const which = isPre(r.title) ? "pre" : isRec(r.title) ? "rec" : "";
-  if(!which) return "";
-  const pre = resources.find(x=>isPre(x.title)), rec = resources.find(x=>isRec(x.title));
+const isCvPre = x => /^(classvoice:?\s*)?pre-?check( guide)?$/i.test((x||"").trim());
+const isCvRec = x => /^(classvoice:?\s*)?record( guide)?$/i.test((x||"").trim());
+/* The two ClassVoice tools as cards; "which" marks the page you are on ("pre", "rec", or "" for none) */
+function cvToolsHTML(which){
+  const pre = resources.find(x=>isCvPre(x.title)), rec = resources.find(x=>isCvRec(x.title));
   const tool = (key, name, when, desc, res) => {
     const here = key===which;
     const inner = `<span class="cv-when">${when}</span><b>${name}</b><span>${desc}</span>${here?`<em>You are here</em>`:res?`<em>See the guide →</em>`:""}`;
@@ -3143,6 +3313,12 @@ function classVoiceHTML(r){
       ${tool("pre","Pre-Check","Before you teach","Get feedback on your lesson plan against the Engagement Blueprint.",pre)}
       ${tool("rec","Record","While you teach","Record a lesson and get feedback on how the classroom talk actually went.",rec)}
     </div></section>`;
+}
+function classVoiceHTML(r){
+  /* Matches "Pre-Check Guide", "ClassVoice: Pre-Check", "Record Guide", "ClassVoice: Record", and similar */
+  const which = isCvPre(r.title) ? "pre" : isCvRec(r.title) ? "rec" : "";
+  if(!which) return "";
+  return `<a class="cv-new" href="#classvoice" data-go="classvoice">New to ClassVoice? See everything it does →</a>${cvToolsHTML(which)}`;
 }
 /* YouTube draws its own title bar over the player before play. When a resource has a cover,
    show the cover over the player (clicks pass through to YouTube), the same way story pages do. */
@@ -3298,8 +3474,8 @@ function renderVoices(){
 }
 
 /* ---------- routing ---------- */
-const PAGES = {"":()=>renderLibrary("stories"), stories:()=>renderLibrary("stories"), resources:()=>renderLibrary("resources"), leaders:renderLeaders, voices:renderVoices, about:renderAbout};
-const NAV_FOR = {"":"home", stories:"home", resources:"home", leaders:"leaders", voices:"voices", about:"about"};
+const PAGES = {"":()=>renderLibrary("stories"), stories:()=>renderLibrary("stories"), resources:()=>renderLibrary("resources"), leaders:renderLeaders, voices:renderVoices, about:renderAbout, classvoice:renderClassVoice};
+const NAV_FOR = {"":"home", stories:"home", resources:"home", leaders:"leaders", voices:"voices", about:"about", classvoice:"leaders"};
 function go(hash){ if(location.hash.slice(1)!==hash){ location.hash = hash; } else route(); }
 function route(){
   clearInterval(hintTimer); clearInterval(proofTimer);
@@ -3317,7 +3493,7 @@ function route(){
   if(!["","stories","resources"].includes(h) && !app.querySelector(".end-nav")){
     app.insertAdjacentHTML("beforeend", `<div class="wrap"><nav class="end-nav"><span></span><a class="back" href="#resources" data-go="resources">Browse all stories and resources \u2192</a></nav></div>`);
   }
-  const PAGE_NAMES = {"":"Home", stories:"Stories", resources:"Resources", leaders:"For Leaders & Coaches", voices:"Voices", about:"About"};
+  const PAGE_NAMES = {"":"Home", stories:"Stories", resources:"Resources", leaders:"For Leaders & Coaches", voices:"Voices", about:"About", classvoice:"ClassVoice"};
   const gcTitle = PAGE_NAMES[h] !== undefined ? PAGE_NAMES[h] : c ? "Collection: "+c.title : bySlug[h] ? "Story: "+bySlug[h].title : resBySlug[h] ? "Resource: "+resBySlug[h].title : (h.startsWith("school-") && schoolBySlug(h.slice(7))) ? "School: "+schoolBySlug(h.slice(7)).name : "Home";
   gcCount({path: "/" + (PAGES[h]||c||bySlug[h]||resBySlug[h]||(h.startsWith("school-")&&schoolBySlug(h.slice(7))) ? h : ""), title: gcTitle});
   document.querySelectorAll("nav.main a").forEach(a=>a.classList.toggle("on", a.dataset.nav===navKey));
