@@ -1433,8 +1433,8 @@ function renderClassVoice(){
         <label>School<input type="text" name="School" required autocomplete="organization"></label>
         <label>District<input type="text" name="District" required></label>
         <label class="full">Email<input type="email" name="Email" required autocomplete="email"></label>
-        <div class="full"><div style="font-weight:700;font-size:14.5px;margin-bottom:8px">What are you most interested in?</div>
-          <div class="cvp-checks">${["Students","Teachers","Coaches","Principals"].map(x=>`<label><input type="checkbox" name="Interested in" value="${x}">${x}</label>`).join("")}</div></div>
+        <div class="full"><div style="font-weight:700;font-size:14.5px;margin-bottom:8px">Who would you most like to use ClassVoice? <span style="font-weight:500;opacity:.75">(check all that apply)</span></div>
+          <div class="cvp-checks">${["Students","Teachers","Coaches","Principals"].map(x=>`<label><input type="checkbox" name="Who would use ClassVoice" value="${x}">${x}</label>`).join("")}</div></div>
         <label class="full">Anything else you would like us to know? <span style="font-weight:500;opacity:.75">(optional)</span><textarea name="Anything else"></textarea></label>
         <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="full" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px"><button class="cvp-btn" type="submit" id="cvpSubmit">Bring ClassVoice to my school</button><span class="cvp-err" id="cvpErr" role="alert"></span></div>
@@ -1454,19 +1454,20 @@ function renderClassVoice(){
     if(missing.length){ err.textContent = "Please fill in: " + missing.join(", ") + "."; return; }
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fd.get("Email"))){ err.textContent = "Please check your email address."; return; }
     const data = { Name:fd.get("Name"), Role:fd.get("Role"), School:fd.get("School"), District:fd.get("District"), Email:fd.get("Email"),
-      "Interested in": fd.getAll("Interested in").join(", ") || "(none checked)", "Anything else": fd.get("Anything else") || "",
+      "Who would use ClassVoice": fd.getAll("Who would use ClassVoice").join(", ") || "(none checked)", "Anything else": fd.get("Anything else") || "",
       _subject: "ClassVoice request: " + fd.get("School") + " (" + fd.get("District") + ")", _replyto: fd.get("Email"), _template: "table", _captcha: "false" };
     btn.disabled = true; btn.textContent = "Sending...";
     try{
       const r = await fetch("https://formsubmit.co/ajax/" + CV_FORM_TO, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(data)});
       const j = await r.json().catch(()=>({}));
-      if(!r.ok || String(j.success)==="false") throw new Error(j.message||"send failed");
+      if(!r.ok || String(j.success)==="false") throw new Error(j.message||("status "+r.status));
       form.style.display = "none"; document.getElementById("cvpDone").style.display = "block";
       gcCount({path:"ClassVoice form: submitted", title:"ClassVoice form", event:true});
-    }catch(_){
+    }catch(ex){ console.warn("ClassVoice form:", ex && ex.message);
       btn.disabled = false; btn.textContent = "Bring ClassVoice to my school";
       const body = Object.entries(data).filter(([k])=>!k.startsWith("_")).map(([k,v])=>k+": "+v).join("\n");
-      err.innerHTML = `Something went wrong. Please <a style="color:#fff" href="mailto:${CV_FORM_TO}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}">email us instead</a>.`;
+      const needsActivation = /activat/i.test((ex&&ex.message)||"");
+      err.innerHTML = needsActivation ? `This form is waiting to be turned on. Check ${CV_FORM_TO} for the FormSubmit activation email, click the link, and then submit again.` : `Something went wrong. Please <a style="color:#fff" href="mailto:${CV_FORM_TO}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}">email us instead</a>.`;
     }
   });
 }
