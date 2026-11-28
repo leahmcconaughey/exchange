@@ -1344,7 +1344,7 @@ function renderLeaders(){
     <h1>For leaders &amp; coaches</h1>
     <p>Curated starting points for the next staff meeting, coaching conversation, or system-level question.</p>
   </section>
-  <section class="wrap lead-grid"><a class="coll tone-peach cv-lead" href="#classvoice" data-go="classvoice"><img src="classvoice-logo.png" alt=""><span class="coll-tag">For Schools &amp; Districts</span><span class="coll-title tagged">ClassVoice</span><span class="coll-blurb">Feedback on the quality of classroom dialogue, for students, teachers, coaches, and principals</span><span class="coll-count">See everything it does →</span></a>${lead.map(c=>collectionHTML(c,true)).join("")}</section>
+  <section class="wrap lead-grid"><a class="coll tone-peach cv-lead" href="#classvoice" data-go="classvoice"><img src="classvoice-logo.png" alt=""><span class="coll-tag">For Schools &amp; Districts</span><span class="coll-title tagged">ClassVoice</span><span class="coll-blurb">Feedback on your lessons before you teach, and on the quality of classroom dialogue while you teach</span><span class="coll-count">See everything it does →</span></a>${lead.map(c=>collectionHTML(c,true)).join("")}</section>
   <div class="wrap rows">
     ${rowHTML("lead-stories","Stories about leading the work","District and school stories, learning walks, and coaching", sysStories.map(cardHTML).join(""))}
     ${lRes.length?rowHTML("lead-res","Resources for leaders & coaches","", lRes.map(resourceHTML).join("")):""}
@@ -1381,7 +1381,7 @@ function renderClassVoice(){
     <section class="cvp-hero">
       <div>
         <img class="cvp-logo" src="classvoice-logo.png" alt="ClassVoice: Your Mirror for Meaningful Dialogue">
-        <p>ClassVoice gives feedback on the quality of classroom dialogue, for students, teachers, coaches, and principals.</p>
+        <p>ClassVoice gives feedback on your lessons before you teach them, and on the quality of classroom dialogue while you teach, for students, teachers, coaches, and principals.</p>
         <a class="cvp-btn" href="#cvp-form" id="cvpJump">Bring ClassVoice to your school ↓</a>
       </div>
       <div class="cvp-video">${vid
