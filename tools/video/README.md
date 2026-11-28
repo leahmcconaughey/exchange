@@ -7,4 +7,5 @@ Scripts Claude used to build the walkthrough videos (Nov 2026).
   The report screens are screenshots taken from the Pre-Check and Record slide decks. The sign-in page, New check form,
   Record or Upload page, and recording timer are rebuilt mockups.
 
-OPEN: Leah will supply new ClassVoice screenshots. Replace the images (pcreport.jpg, domains.jpg, img/*), then re-render both ClassVoice videos.
+Nov 27: new screenshots from Leah are in (pcnew.png Pre-Check report, domains2.jpg, questions.jpg, pie.png, harkness.png).
+Still old (from the slide decks): the Record Overview screen (img/rc-006-013.png), Level 2 and Level 3 inside domains2.jpg, and the Transcript (img/rc-013-034.png).
