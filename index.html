@@ -616,23 +616,24 @@ nav.main .nav-sub{font-weight:400;opacity:.85}
 .cvp-d{background:#fff;border-radius:18px;padding:26px 24px;border-top:5px solid var(--orange)}
 .cvp-d .ic{color:var(--blue);margin-bottom:12px}
 .cvp-d b{display:block;font-size:20px;margin-bottom:6px}.cvp-d span{color:var(--muted);font-size:16px}
-.cvp-form-wrap{background:var(--navy);color:#fff;border-radius:24px;padding:40px;scroll-margin-top:90px}
-.cvp-form-wrap h2{color:#fff}.cvp-form-wrap .sub{opacity:.85;margin:8px 0 0;font-size:17px}
+.cvp-form-wrap{background:#fff;color:var(--navy);border:2.5px solid var(--orange);border-radius:24px;padding:40px;scroll-margin-top:90px}
+.cvp-form-wrap h2{color:var(--navy)}.cvp-form-wrap .sub{color:var(--muted);margin:8px 0 0;font-size:17px}
 .cvp-form{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin-top:26px}
 .cvp-form label{display:grid;gap:6px;font-weight:700;font-size:14.5px}
 .cvp-form .full{grid-column:1/-1}
-.cvp-form input[type=text],.cvp-form input[type=email],.cvp-form select,.cvp-form textarea{font:inherit;font-weight:500;font-size:16px;color:var(--navy);background:#fff;border:2px solid transparent;border-radius:10px;padding:12px 14px;width:100%}
+.cvp-form input[type=text],.cvp-form input[type=email],.cvp-form select,.cvp-form textarea{font:inherit;font-weight:500;font-size:16px;color:var(--navy);background:var(--beige);border:2px solid var(--line);border-radius:10px;padding:12px 14px;width:100%;-webkit-appearance:none;appearance:none}
+.cvp-form select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2305415B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px;cursor:pointer}
 .cvp-form input:focus,.cvp-form select:focus,.cvp-form textarea:focus{outline:none;border-color:var(--orange)}
 .cvp-form textarea{min-height:96px;resize:vertical}
 .cvp-checks{display:flex;flex-wrap:wrap;gap:10px}
-.cvp-checks label{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer}
+.cvp-checks label{display:flex;align-items:center;gap:8px;background:var(--beige);border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer}
 .cvp-checks input{accent-color:var(--orange);width:17px;height:17px}
 .cvp-form .hp{position:absolute;left:-9999px}
 .cvp-form .cvp-btn{justify-self:start;font-size:17px;padding:15px 28px}
 .cvp-note{font-size:13.5px;opacity:.75}
-.cvp-done{display:none;background:#fff;color:var(--navy);border-radius:16px;padding:26px;margin-top:24px}
+.cvp-done{display:none;background:var(--beige);color:var(--navy);border-radius:16px;padding:26px;margin-top:24px}
 .cvp-done b{font-size:21px;display:block;margin-bottom:4px}
-.cvp-err{color:#FFD3B0;font-weight:700}
+.cvp-err{color:#B4471B;font-weight:700}
 .cvp-privacy{text-align:center;color:var(--muted);font-size:15px;margin:26px 0 10px!important}
 .cvp-privacy svg{vertical-align:-3px;margin-right:6px}
 .cv-new{display:inline-block;margin:0 0 10px;font-weight:800;font-size:15px;color:var(--blue);text-decoration:none}
@@ -1470,7 +1471,7 @@ function renderClassVoice(){
       btn.disabled = false; btn.textContent = "Bring ClassVoice to my school";
       const body = Object.entries(data).filter(([k])=>!k.startsWith("_")).map(([k,v])=>k+": "+v).join("\n");
       const needsActivation = /activat/i.test((ex&&ex.message)||"");
-      err.innerHTML = needsActivation ? `This form is waiting to be turned on. Check ${CV_FORM_TO} for the FormSubmit activation email, click the link, and then submit again.` : `Something went wrong. Please <a style="color:#fff" href="mailto:${CV_FORM_TO}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}">email us instead</a>.`;
+      err.innerHTML = needsActivation ? `This form is waiting to be turned on. Check ${CV_FORM_TO} for the FormSubmit activation email, click the link, and then submit again.` : `Something went wrong. Please <a style="color:inherit" href="mailto:${CV_FORM_TO}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}">email us instead</a>.`;
     }
   });
 }
