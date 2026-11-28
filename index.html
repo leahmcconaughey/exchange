@@ -1137,7 +1137,7 @@ function collectionHTML(c, withCover){
 const collById = id => COLLECTIONS.find(x=>x.id===id);
 const hasItems = c => c.schools ? true : c.hub ? c.hub.some(id=>hasItems(collById(id))) : (c.stories.some(x=>bySlug[x]) || (c.resources||[]).some(x=>resBySlug[x]));
 /* Collections inside a starting page (inHub) show only through their starting page */
-const collRow = (list=COLLECTIONS, title="Curated Collections", sub="Start with what you need") => rowHTML("coll-"+title.length, title, sub, list.filter(c=>!c.inHub && hasItems(c)).map(collectionHTML).join(""));
+const collRow = (list=COLLECTIONS, title="Curated Collections", sub="Start with what you need") => rowHTML("coll-"+title.length, title, sub, list.filter(c=>!c.inHub && hasItems(c)).map(c=>collectionHTML(c)).join(""));
 const SEARCH_ICON = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#038FDD" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`;
 
 const app = document.getElementById("app");
@@ -1306,7 +1306,7 @@ function renderLibrary(tab){
     const collHits = (st.q||"").trim() ? COLLECTIONS.filter(c=>!c.inHub && hasItems(c) && !shown.has(c.id) &&
       textHit(st.q, [c.title, c.blurb, c.tag||"", c.schools ? SCHOOLS.map(x=>x.name+" "+x.place+" "+x.parts.join(" ")).join(" ") : ""].join(" "))) : [];
     collHits.forEach(c=>shown.add(c.id));
-    const items = (collHits.length || list.length) ? collHits.map(collectionHTML).join("") + resultHTML :
+    const items = (collHits.length || list.length) ? collHits.map(c=>collectionHTML(c)).join("") + resultHTML :
       (tab==="resources" && !resources.length ? `<div class="empty"><b>Practical resources are on the way!</b>In the meantime, explore the stories. <a class="link" href="#stories" data-go="stories">Explore Stories →</a></div>` : `<div class="empty"><b>Nothing matches those filters yet.</b>Try removing a filter or searching a different word.</div>`);
     const holder = app.querySelector("#results");
     /* Searching on one tab also shows matches from the other tab, so a search never comes up empty by accident */
