@@ -81,7 +81,7 @@ const WHICH=process.argv[2], PREVIEW=process.argv[3]==='preview'; const FPS=30; 
         <div class="pop"><b>The quality of the talk</b><span>Goes beyond how much is said to how meaningful it is.</span></div>
         <div class="pop"><b>Built for learning</b><span>Grounded in a cognitive engagement framework.</span></div></div>`);
       await hold(0.3); for(let i=0;i<3;i++){ await reveal('.d3 .pop',i); await hold(1.6); } await hold(1.0); await end();
-    begin('12'); await full(`<div style="display:inline-grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#fff;margin-bottom:24px"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#05415B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h2 style="font-size:38px">Recordings are private,<br>and students are never identified.</h2>`); await hold(3.0); await end();
+    begin('12'); await full(`<div style="display:inline-grid;place-items:center;width:96px;height:96px;border-radius:50%;background:#F2A766;margin-bottom:26px"><svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="#05415B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h2 style="font-size:52px">Private to you.</h2><p class="lead" style="font-size:28px;font-weight:600;margin:6px 0 0">Your recordings and reports are only for your eyes.<br>No one else can see them, and students are never identified.</p>`); await hold(4.0); await end();
     begin('13'); await card('','','',5.2,true); await end();
   }
 
