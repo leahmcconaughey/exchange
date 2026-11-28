@@ -68,8 +68,8 @@ const WHICH=process.argv[2], PREVIEW=process.argv[3]==='preview'; const FPS=30; 
       await caption('See <b>who talked</b>, and who did the thinking'); await hold(0.6); await pan('pie',61,20,sp*1.12,2.0); await hold(1.8); await end();
     begin('08'); await img('hk','harkness.png'); const s4=1280/2354; await setCam('hk',0,-(674/s4-1180)/2,s4); await show('hk',0.35);
       await caption('See <b>who talks to whom</b>'); await hold(0.6); await pan('hk',560,150,s4*1.4,2.0); await hold(1.4); await end();
-    begin('09'); await img('dom','domains2.jpg'); await setCam('dom',1500,2800,1280/1500); await show('dom',0.35);
-      await caption('Get <b>one next move</b> to try'); await hold(0.6); await pan('dom',2060,2840,1.2,1.8); await hold(2.4); await end();
+    begin('09'); await img('dom','domains2.jpg'); await setCam('dom',1500,2550,1280/1600); await show('dom',0.35);
+      await caption('Get <b>one next move</b> to try'); await hold(0.6); await pan('dom',2040,2660,1.2,1.8); await hold(2.4); await end();
     begin('10'); await full(`<h2>One mirror, every role</h2><p class="lead">Everyone can reflect on how meaningful their dialogue is.</p><div class="r4">
         <div class="pop" style="background:#DDEEFA"><b>Students</b><span>Reflect on their own group talk.</span></div>
         <div class="pop" style="background:#F8CFA3"><b>Teachers</b><span>See who carried the thinking in your lesson.</span></div>
@@ -127,20 +127,20 @@ const WHICH=process.argv[2], PREVIEW=process.argv[3]==='preview'; const FPS=30; 
       await html('anal',`<div class="center" style="width:1280px"><div class="anal"><div class="spin" id="spin"></div>Transcribing and analyzing your lesson...</div></div>`); await show('anal',0.25);
       for(let i=0;i<45;i++){ await p.evaluate(a=>document.getElementById('spin').style.transform=`rotate(${a}deg)`,i*14); if(skip(i,44)){frames++;continue;} await shot(); } await end();
     // report screens
-    begin('03'); await img('ov','img/rc-006-013.png'); const s1=1280/2996; await setCam('ov',0,0,s1); await show('ov',0.4); st.cx=900; st.cy=420;
-      await caption('<b>Overview</b>: see who carried the talk'); await moveTo(...toScreen('ov',1350,520),1.0); await hold(1.0); await moveTo(...toScreen('ov',2100,520),0.8); await hold(1.6);
-      await moveTo(...toScreen('ov',180,539),1.0); await tap(); await end();
+    begin('03'); await img('ov','overview-new.png'); const s1=1280/2962; await setCam('ov',0,0,s1); await show('ov',0.4); st.cx=900; st.cy=420;
+      await caption('<b>Overview</b>: see who carried the talk'); await moveTo(...toScreen('ov',1000,690),1.0); await hold(1.4); await moveTo(...toScreen('ov',1000,1300),0.8); await hold(1.8);
+      await moveTo(...toScreen('ov',111,459),1.0); await tap(); await end();
     begin('04'); await img('dom','domains2.jpg'); const s2=1280/2996; await setCam('dom',0,0,s2); await show('dom',0.3);
       await caption('<b>Domains</b>: link your Pre-Check, then read your Quality Dialogue Index'); await hold(1.8);
       await caption('<b>One score, five domains</b>'); await pan('dom',0,880,s2,1.6); await hold(2.4);
-      await caption('<b>Learning dynamics</b>: the patterns underneath'); await pan('dom',0,1740,s2,1.6); await hold(2.2);
-      await caption('<b>Evidence and a suggested next move</b>'); await pan('dom',0,3503-674/s2,s2,1.6); await hold(2.4); await end();
+      await caption('<b>Learning dynamics</b>: the patterns underneath'); await pan('dom',300,1700,1280/2696,1.6); await hold(2.4);
+      await caption('<b>Evidence and a suggested next move</b>'); await pan('dom',303,2200,1280/2683,1.6); await hold(2.6); await end();
     begin('05'); await img('qa','questions.jpg'); const s3=1280/2606; await setCam('qa',0,0,s3); await pan('dom',0,0,s2,1.0); await moveTo(...toScreen('dom',146,646),0.7); await tap(); await show('qa',0.35);
       await caption('<b>Questions Asked</b>: every question, sorted by AMT level'); await moveTo(...toScreen('qa',900,300),0.8); await hold(1.4); await pan('qa',0,1827-674/s3,s3,2.0); await hold(1.8); await end();
     begin('06'); await img('hk','harkness.png'); const s4=1280/2354; await setCam('hk',0,-(674/s4-1180)/2,s4); await show('hk',0.35);
       await caption('<b>Harkness view</b>: see who talks to whom'); await moveTo(...toScreen('hk',1170,520),1.0); await hold(1.0); await pan('hk',560,150,s4*1.4,2.0); await hold(1.6); await end();
-    begin('07'); await img('tr','img/rc-013-034.png'); const s5=1280/1682; await setCam('tr',0,0,s5); await show('tr',0.35); st.cx=700; st.cy=500;
-      await caption('<b>Transcript</b>: read the full dialogue, with every question tagged'); await pan('tr',0,1098-674/s5,s5,2.4); await hold(1.6); await end();
+    begin('07'); await img('tr','transcript.png'); const s5=1280/2940; await setCam('tr',0,-(674/s5-1156)/2,s5); await show('tr',0.35); st.cx=700; st.cy=500;
+      await caption('<b>Transcript</b>: read the full dialogue, with every question tagged'); await pan('tr',250,120,1280/2200,2.4); await hold(1.8); await end();
     begin('08'); await caption('<b>Private to you.</b> No one else can see your recordings or reports.'); await hold(2.8); await end();
     begin('09'); await card('Try Record today','Record one lesson and choose one next move','<div class="url">classvoice.net</div><div class="sm">Questions? info@learning-works.org</div>',5); await end();
   }

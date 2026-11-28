@@ -8,4 +8,4 @@ Scripts Claude used to build the walkthrough videos (Nov 2026).
   Record or Upload page, and recording timer are rebuilt mockups.
 
 Nov 27: new screenshots from Leah are in (pcnew.png Pre-Check report, domains2.jpg, questions.jpg, pie.png, harkness.png).
-Still old (from the slide decks): the Record Overview screen (img/rc-006-013.png), Level 2 and Level 3 inside domains2.jpg, and the Transcript (img/rc-013-034.png).
+All Record screens now come from Leah's Nov 27 screenshots (overview-new.png, domains2.jpg, questions.jpg, harkness.png, transcript.png). The recording title is shown as "Grade 4 Math Lesson" (edited in the images).
