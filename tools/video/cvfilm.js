@@ -39,6 +39,52 @@ const WHICH=process.argv[2], PREVIEW=process.argv[3]==='preview'; const FPS=30; 
   const TABS=a=>`<div class="tabs"><div class="t"><span class="${a==='pc'?'a':''}">Pre-Check</span><span class="${a==='rec'?'a':''}">Record</span><span>Reports</span></div></div>`;
   if(!fs.existsSync(D+'/pv')) fs.mkdirSync(D+'/pv'); if(!fs.existsSync(D+'/out')) fs.mkdirSync(D+'/out');
 
+
+  async function full(inner){ st.curShow=false; await caption(''); await p.evaluate(h=>{ const f=document.getElementById('full'); f.innerHTML='<div class="fin"><div>'+h+'</div></div>'; f.style.display='block'; },inner);
+    for(let i=1;i<=10;i++){ await p.evaluate(o=>document.getElementById('full').style.opacity=o,i/10); if(skip(i,10)){frames++;continue;} await shot(); } }
+  async function fullOff(){ await p.evaluate(()=>{const f=document.getElementById('full'); f.style.display='none'; f.style.opacity=0;}); }
+  async function reveal(sel,i,dur=0.45){ const N=Math.round(dur*FPS); for(let k=1;k<=N;k++){ const e=ease(k/N); await p.evaluate(([sel,i,e])=>{const el=document.querySelectorAll(sel)[i]; el.style.opacity=e; el.style.transform=`translateY(${14*(1-e)}px)`;},[sel,i,e]); if(skip(k,N)){frames++;continue;} await shot(); } }
+  if(WHICH==='overview'){
+    begin('01'); await card('Your mirror for meaningful dialogue','','',3.6); await end();
+    begin('02'); await p.evaluate(()=>document.getElementById('card').style.display='none');
+      await full(`<h2>Who does the talking?</h2><p class="lead">&nbsp;</p><div class="ratio"><div class="lab"><span style="color:#038FDD">Teacher <em id="tp" style="font-style:normal">0%</em></span><span style="color:#3C7D4A">Students <em id="sp" style="font-style:normal">100%</em></span></div><div class="bar"><i id="tb"></i></div><div class="note">Talk time in one recorded lesson</div></div>`);
+      await caption('In most classrooms, the teacher does most of the talking.');
+      for(let i=1;i<=50;i++){ const v=Math.round(73*ease(i/50)); await p.evaluate(v=>{document.getElementById('tb').style.width=v+'%';document.getElementById('tp').textContent=v+'%';document.getElementById('sp').textContent=(100-v)+'%';},v); if(skip(i,50)){frames++;continue;} await shot(); }
+      await hold(1.4); await caption('But it is hard to see that from inside the room.'); await hold(2.6); await end();
+    begin('03'); await caption(''); await fullOff(); await card('ClassVoice helps you see it','Before you teach, and while you teach','',3.4); await end();
+    begin('04'); await p.evaluate(()=>document.getElementById('card').style.display='none');
+      await html('app',`<div class="app">${TABS('pc')}<div class="head"><div><h2>Lesson Pre-Check</h2><p>Upload lesson materials to get design feedback before you teach</p></div><div style="display:flex;gap:8px"><span class="btn">☰ New sequence</span><span class="btn blue">+ New check</span></div></div><div class="card"><h3>New Lesson Pre-Check <span style="color:#9CA3AF">✕</span></h3><label>Lesson title</label><div class="in typed">Grade 4 ELA: Why Is the Ocean Important?</div><label>Lesson overview <span style="font-weight:400;color:#6B7280">(optional)</span></label><div class="in area typed">Students revisit two unit texts in a gallery walk, discuss why the ocean is important in a Socratic seminar, and plan two paragraphs.</div><label>Materials</label><div class="seg"><span class="a">Upload files</span><span>Paste text</span></div><div class="drop"><span class="file">📄 Ocean-Lesson-Plan.pdf</span><span class="file">📄 Seminar-Slides.pptx</span><span class="file">📄 Writing-Planner.docx</span></div><div class="hint">PDF, Word, PowerPoint, images — up to 200MB each.</div><span class="btn blue analyze" id="analyze">📊 Analyze Lesson Design</span></div></div>`);
+      await show('app',0.35); st.curShow=true; st.cx=900; st.cy=330;
+      await caption('<b>Before you teach:</b> Pre-Check gives feedback on your lesson plan'); await hold(0.8); await moveSel('#analyze',0.9); await tap();
+      await img('rep','pcreport.jpg'); const S=1280/1882; await setCam('rep',0,1783-30,S); await show('rep',0.4); await hold(1.0); await pan('rep',0,2350,S,2.0); await hold(0.8); await end();
+    begin('05'); await caption('Get the <b>smallest change</b> with the biggest impact'); await pan('rep',0,3693-60,S,1.4);
+      const hb=toScreen('rep',60,3693); await p.evaluate(([x,y,w])=>{ let e=document.getElementById('hl'); if(!e){e=document.createElement('div');e.id='hl';e.className='hl';document.body.appendChild(e);} Object.assign(e.style,{left:(x-8)+'px',top:(y-8)+'px',width:(w+16)+'px',height:'300px'}); },[hb[0],hb[1],1762*S]);
+      for(let i=1;i<=10;i++){ await p.evaluate(o=>document.getElementById('hl').style.opacity=o,i/10); if(skip(i,10)){frames++;continue;} await shot(); } await hold(2.6);
+      await p.evaluate(()=>document.getElementById('hl').style.opacity=0); await end();
+    begin('06'); await html('app2',`<div class="app">${TABS('rec')}<div style="text-align:center;margin-top:24px"><h2 style="margin:0;font-size:26px">Record or Upload</h2><p style="color:#6B7280;margin:8px 0 0;font-size:15px">Record a live class session or upload a pre-recorded audio or video file for analysis</p></div><div class="recbox"><span class="rdot" id="rdot"></span><span class="timer" id="tm">00:00</span><div class="wave" id="wv">${Array.from({length:48},()=>'<i></i>').join('')}</div><span class="stopb">■ Stop</span></div><div class="note"><span>🔒 Your recording is private. No one else has access to it.</span></div></div>`);
+      await show('app2',0.35); st.curShow=false; await caption('<b>While you teach:</b> Record captures every voice in the room');
+      for(let i=0;i<105;i++){ const sec=Math.floor(i/105*1922); await p.evaluate(([t,i])=>{ document.getElementById('tm').textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'); document.querySelectorAll('#wv i').forEach((e,j)=>e.style.height=(12+44*Math.abs(Math.sin(j*0.7+i*0.45)*Math.sin(j*0.23+i*0.17)))+'px'); document.getElementById('rdot').style.opacity=(i%30<18)?1:.3; },[sec,i]); if(PREVIEW&&i%30){frames++;continue;} await shot(); } await end();
+    begin('07'); await img('ov','img/rc-006-013.png'); const s1=1280/2996; await setCam('ov',0,0,s1); await show('ov',0.4);
+      await caption('See <b>who talked</b>, and who did the thinking'); await hold(0.6); await pan('ov',380,300,s1*1.45,2.0); await hold(1.8); await end();
+    begin('08'); await img('hk','img/rc-012-031.png'); const s4=1280/2460; await setCam('hk',0,(1488-674/s4)/2,s4); await show('hk',0.35);
+      await caption('See <b>who talks to whom</b>'); await hold(0.6); await pan('hk',600,250,s4*1.35,2.0); await hold(1.4); await end();
+    begin('09'); await img('dom','domains.jpg'); const s6=1.2; await setCam('dom',1500,3060,1280/1500); await show('dom',0.35);
+      await caption('Get <b>one next move</b> to try'); await hold(0.6); await pan('dom',1905,3100,s6,1.8); await hold(2.4); await end();
+    begin('10'); await full(`<h2>One mirror, every role</h2><p class="lead">Everyone reflects on how meaningful the dialogue is.</p><div class="r4">
+        <div class="pop" style="background:#DDEEFA"><b>Students</b><span>Reflect on their own group talk.</span></div>
+        <div class="pop" style="background:#F8CFA3"><b>Teachers</b><span>See who carried the thinking in your lesson.</span></div>
+        <div class="pop" style="background:#BFDCC2"><b>Coaches</b><span>Record coaching conversations and reflect on the feedback you give teachers.</span></div>
+        <div class="pop" style="background:#F2A766"><b>Principals</b><span>Reflect on the quality of your feedback conversations with teachers.</span></div></div>`);
+      await hold(0.4); for(let i=0;i<4;i++){ await reveal('.r4 .pop',i); await hold(i<2?1.1:1.9); } await hold(1.0); await end();
+    begin('11'); await full(`<h2>Why ClassVoice is different</h2><p class="lead">&nbsp;</p><div class="d3">
+        <div class="pop"><b>The whole room</b><span>Hears students, not just the teacher.</span></div>
+        <div class="pop"><b>The quality of the talk</b><span>Goes beyond how much is said to how meaningful it is.</span></div>
+        <div class="pop"><b>Built for learning</b><span>Grounded in a cognitive engagement framework.</span></div></div>`);
+      await hold(0.3); for(let i=0;i<3;i++){ await reveal('.d3 .pop',i); await hold(1.6); } await hold(1.0); await end();
+    begin('12'); await full(`<div style="display:inline-grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#fff;margin-bottom:24px"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#05415B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h2 style="font-size:38px">Recordings are private,<br>and students are never identified.</h2>`); await hold(3.0); await end();
+    begin('13'); await card('Bring ClassVoice to your school','','',4.6); await end();
+  }
+
   if(WHICH==='precheck'){
     begin('01'); await card('How to use Pre-Check','Get feedback on your lesson <b>before</b> you teach it','',4.2); await end();
     begin('02'); await html('login',`<div class="center"><div class="login"><img src="${'file://'+D+'/cvlogo.png'}"><p>Sign in to get started</p><span class="gbtn" id="gbtn"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1C42.6 36.8 45 31.2 45 24.5z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.2 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.7-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2 20.4 2 24s1 7 2.5 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.8 4.5 14l7.3 5.7c1.7-5.2 6.5-8.9 12.2-8.9z"/></svg>Sign in with your school Google account</span></div></div>`);
