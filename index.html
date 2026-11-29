@@ -636,7 +636,7 @@ nav.main .nav-sub{font-weight:400;opacity:.85}
 .cvp-err{color:#B4471B;font-weight:700}
 .cvp-privacy{text-align:center;color:var(--muted);font-size:15px;margin:26px 0 10px!important}
 .cvp-privacy svg{vertical-align:-3px;margin-right:6px}
-.cv-new{display:inline-block;margin:0 0 10px;font-weight:800;font-size:15px;color:var(--blue);text-decoration:none}
+.cv-new{display:block;margin-top:6px;font-weight:800;color:var(--blue);text-decoration:none}
 .cv-new:hover{text-decoration:underline}
 .lead-grid .coll.cv-lead{grid-column:1/-1;grid-template-columns:auto 1fr;column-gap:24px;align-items:center;min-height:0}
 .lead-grid .coll.cv-lead{background:#fff;border:2.5px solid var(--orange)}
@@ -3306,7 +3306,7 @@ function blueprintResHTML(item){
 const isCvPre = x => /^(classvoice:?\s*)?pre-?check( guide)?$/i.test((x||"").trim());
 const isCvRec = x => /^(classvoice:?\s*)?record( guide)?$/i.test((x||"").trim());
 /* The two ClassVoice tools as cards; "which" marks the page you are on ("pre", "rec", or "" for none) */
-function cvToolsHTML(which){
+function cvToolsHTML(which, withLink){
   const pre = resources.find(x=>isCvPre(x.title)), rec = resources.find(x=>isCvRec(x.title));
   const tool = (key, name, when, desc, res) => {
     const here = key===which;
@@ -3314,7 +3314,7 @@ function cvToolsHTML(which){
     return here || !res ? `<div class="cv-tool${here?" here":""}">${inner}</div>` : `<a class="cv-tool" href="#${res.slug}" data-res="${res.slug}">${inner}</a>`;
   };
   return `<section class="cv-box" aria-label="About ClassVoice">
-    <p><b>ClassVoice</b> is one app with two tools: Pre-Check your lesson before you teach it, then Record how it goes and get feedback.</p>
+    <p><b>ClassVoice</b> is one app with two tools: Pre-Check your lesson before you teach it, then Record how it goes and get feedback.${withLink?` <a class="cv-new" href="#classvoice" data-go="classvoice">New to ClassVoice? See everything it does →</a>`:""}</p>
     <div class="cv-tools">
       ${tool("pre","Pre-Check","Before you teach","Get feedback on your lesson plan against the Engagement Blueprint.",pre)}
       ${tool("rec","Record","While you teach","Record a lesson and get feedback on how the classroom talk actually went.",rec)}
@@ -3324,7 +3324,7 @@ function classVoiceHTML(r){
   /* Matches "Pre-Check Guide", "ClassVoice: Pre-Check", "Record Guide", "ClassVoice: Record", and similar */
   const which = isCvPre(r.title) ? "pre" : isCvRec(r.title) ? "rec" : "";
   if(!which) return "";
-  return `<a class="cv-new" href="#classvoice" data-go="classvoice">New to ClassVoice? See everything it does →</a>${cvToolsHTML(which)}`;
+  return cvToolsHTML(which, true);
 }
 /* YouTube draws its own title bar over the player before play. When a resource has a cover,
    show the cover over the player (clicks pass through to YouTube), the same way story pages do. */
