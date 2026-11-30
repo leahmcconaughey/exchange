@@ -486,6 +486,13 @@ a.sm-open{text-decoration:none}
 .rs-nav b{font-size:15.5px;line-height:1.25}
 .rs-nav .next-p{text-align:right}
 /* Ordered series: compact part strip at the top, one Next button under the video */
+.coll-nav{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.coll-flip{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cf-count{font-size:13.5px;font-weight:800;color:var(--muted);white-space:nowrap}
+.cf-btn{display:inline-flex;align-items:center;gap:6px;max-width:300px;padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--navy);text-decoration:none;font-weight:800;font-size:14px}
+.cf-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cf-btn:hover{border-color:var(--blue);color:var(--blue)}
+@media (max-width:620px){.cf-btn{max-width:42vw}}
 .series-strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;font-weight:700;color:var(--muted)}
 .series-strip .sn{text-decoration:none;color:var(--navy);margin-right:4px}
 .series-strip .sn:hover{color:var(--blue)}
@@ -1635,7 +1642,7 @@ function guideHTML(s){
 function renderStory(s){
   const inColls = COLLECTIONS.filter(c=>c.stories.includes(s.slug));
   app.innerHTML = `<article class="wrap story">
-    <a class="back" href="#stories" data-go="stories">← Back to Stories</a>
+    ${fromCollHTML(s, true, `<a class="back" href="#stories" data-go="stories">← Back to Stories</a>`)}
     <h1>${esc(s.title)}</h1>
     <div class="vid-side">${s.video?`<div class="player yt-wrap" id="ytwrap"><div class="yt-frame"><div id="yt"></div></div><div class="yt-cover" aria-hidden="true">${coverHTML(s)}</div></div>`:`<a class="player" href="${esc(s.link)}" target="_blank" rel="noopener">${coverHTML(s)}</a>`}<div class="side-text"><p class="desc">${esc(s.summary)}</p><div class="where">${esc(s.places.slice().reverse().join(" · "))}</div></div></div>
     ${s.video && CHAPTERS[chapKey(s.title)] ? chaptersHTML({chapters:CHAPTERS[chapKey(s.title)]}, `https://www.youtube.com/embed/${s.video}?rel=0`) : ""}
@@ -3272,6 +3279,22 @@ function trioHTML(item){
     return `<div class="trio-step${here?" here":""}"><div class="trio-k"><span class="trio-n">${i+1}</span>${esc(label)}${here?`<em>You are here</em>`:""}</div>${c}</div>`; }).join("");
   return `<section class="tryit picks trio"><div class="eyebrow">Your next step</div><h2>${esc(t.title)}</h2><div class="trio-grid">${cells}</div><p class="trio-note">${esc(t.note)}</p></section>`;
 }
+/* Came here from a curated collection? Show "Back to <collection>" and flip through its items */
+function fromCollHTML(item, isStory, fallback){
+  const c = lastColl && COLLECTIONS.find(x=>x.id===lastColl);
+  const ids = c ? (isStory ? c.stories : (c.resources||[])) : [];
+  const list = ids.map(x=>(isStory?bySlug:resBySlug)[x]).filter(Boolean);
+  const i = list.findIndex(x=>x.slug===item.slug);
+  if(!c || i<0) return fallback;
+  const attr = o => isStory ? `data-story="${o.slug}"` : `data-res="${o.slug}"`;
+  const prev = list[i-1], next = list[i+1];
+  const flip = list.length>1 ? `<div class="coll-flip">
+      ${prev?`<a class="cf-btn" href="#${prev.slug}" ${attr(prev)} title="${esc(prev.title)}">← <span>${esc(prev.title)}</span></a>`:`<span></span>`}
+      <span class="cf-count">${i+1} of ${list.length}</span>
+      ${next?`<a class="cf-btn next" href="#${next.slug}" ${attr(next)} title="${esc(next.title)}"><span>${esc(next.title)}</span> →</a>`:`<span></span>`}
+    </div>` : "";
+  return `<div class="coll-nav"><a class="back" href="#c-${c.id}" data-coll="${c.id}">← Back to ${esc(c.title)}</a>${flip}</div>`;
+}
 /* Bottom of every story and resource page: back to its collection (the one they came from, if it holds this item), plus browse all */
 let lastColl = "";
 function endNavHTML(item){
@@ -3360,7 +3383,7 @@ function renderResource(r){
   const chapBlock = chaptersHTML(sr || (CHAPTERS[chapKey(r.title)] ? {chapters:CHAPTERS[chapKey(r.title)]} : (q && SERIES_CHAPTERS[q.c.id] && SERIES_CHAPTERS[q.c.id][q.i+1]) ? {chapters:SERIES_CHAPTERS[q.c.id][q.i+1]} : null), embed);
   const linkBlock = (q && SERIES_LINKS[q.c.id] && SERIES_LINKS[q.c.id][q.i+1] || []).map(([u,t,n])=>`<a class="bp-link" href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(t)}</b><span>${esc(n)}</span></a>`).join("");
   app.innerHTML = `<article class="wrap story">
-    ${q?`<a class="back" href="#c-${q.c.id}" data-coll="${q.c.id}">← Back to ${esc(q.c.title)}</a>`:`<a class="back" href="#resources" data-go="resources">← Back to Resources</a>`}
+    ${q?`<a class="back" href="#c-${q.c.id}" data-coll="${q.c.id}">← Back to ${esc(q.c.title)}</a>`:fromCollHTML(r, false, `<a class="back" href="#resources" data-go="resources">← Back to Resources</a>`)}
     ${classVoiceHTML(r)}
     <div class="res-hero"><span class="res-icon big">${CICONS[RES_TYPE_ICON[r.type]||"doc"]}</span><div><div class="eyebrow">${sr?`${SERIES_META[sr.s].name} · Part ${sr.part} of ${SERIES_META[sr.s].total}`:rs?`Research Series · Part ${rs.part} of ${RESEARCH.length}`:(q&&q.c.partLabel)?`${esc(q.c.title)} · ${partName(q.c,q.i,q.list.length,true)}`:esc(r.type)}</div><h1>${esc(r.title)}</h1></div></div>
     ${seriesStripHTML(q)}
@@ -3488,6 +3511,7 @@ function route(){
   const h = location.hash.slice(1);
   const c = h.startsWith("c-") && COLLECTIONS.find(x=>"c-"+x.id===h);
   if(c) lastColl = c.id;
+  if(PAGES[h]) lastColl = "";
   let navKey = NAV_FOR[h];
   if(PAGES[h]) PAGES[h]();
   else if(c) renderCollection(c);
