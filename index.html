@@ -862,6 +862,42 @@ const COACHING_CHRONICLES = [
     img:x.img, gradeLevels:["K","1","2","3","4","5"], areas:areasOf(focus), type:"Newsletter", audience:[], slug:"r-"+slug(title),
     allTags:["Elementary",...focus,"Newsletter","Coaching Chronicles","Monica",x.month]};
 });
+/* Before and After: quick lesson redesigns from classroom observations (Leah's two-pagers).
+   Each PDF is the front and back pages, plus the recreated handout page when there is one.
+   No school or teacher names: when the Before shows a practice not done well, no one is called out.
+   PDFs in docs/before-after, covers in covers (made with tools/covermaker/before_after_covers.py). Listed by grade. */
+const BEFORE_AFTER = [
+ {topic:"Animal Features", title:"Mirror the Behavior with the Thinking", g:["1"], band:"Elementary", gLine:"Grade 1", subj:"ELA", file:"Animal-Features", img:"75", supp:false, principle:"If they can move it, they can group it",
+  summary:"Students needed to group ideas in their heads. Cutting the cards let their hands do the same thing."},
+ {topic:"Animal Sort", title:"Capture the Thinking, Then Name the Pattern", g:["2"], band:"Elementary", gLine:"Grade 2", subj:"Science", file:"Animal-Sort", img:"76", supp:false, principle:"Sharing is not yet reifying",
+  summary:"The sort was strong. The share-out let the thinking slip away."},
+ {topic:"Zoo Area", title:"Study a Real Zoo, Then Ask How It Could Change", g:["3"], band:"Elementary", gLine:"Grade 3", subj:"Math", file:"Zoo-Area", img:"77", supp:true, principle:"Spend the time on the thinking",
+  summary:"Students drew creative zoos. Few could explain why each space was the size it was."},
+ {topic:"Poetry Detectives", title:"Look for the Impact, Not Just the Feature", g:["4"], band:"Elementary", gLine:"Grade 4", subj:"ELA", file:"Poetry-Detectives", img:"78", supp:true, principle:"Naming is not yet understanding",
+  summary:"Students found every poetry element. They never asked what it did."},
+ {topic:"Character Traits", title:"Give the Thinking Somewhere to Land", g:["5"], band:"Elementary", gLine:"Grade 5", subj:"ELA", file:"Character-Traits", img:"79", supp:false, principle:"If the thinking matters, write it down",
+  summary:"Pausing the novel for short films was the right move: everyone could access the evidence. The next step is giving that thinking somewhere to land."},
+ {topic:"Pasta Towers", title:"Hands-On Is Not Yet Minds-On", g:["6"], band:"Middle School", gLine:"Grade 6", subj:"Science", file:"Pasta-Towers", img:"80", supp:true, principle:"Hands-on is not yet minds-on",
+  summary:"Students were building and having fun. The thinking about why towers stand never made it into the build."},
+ {topic:"Energy Sources", title:"Let the Evidence Come First", g:["6"], band:"Middle School", gLine:"Grade 6", subj:"Science", file:"Energy-Sources", img:"81", supp:true, principle:"Small shifts add up to deeper thinking",
+  summary:"The pieces were there: case studies, a sort, claims and evidence. Small shifts in facilitation put the thinking back with students."},
+ {topic:"Things Getting Warmer", title:"Choose the Examples, Capture the Thinking", g:["6"], band:"Middle School", gLine:"Grade 6", subj:"Science", file:"Things-Getting-Warmer", img:"82", supp:true, principle:"Anchor it, then capture it",
+  summary:"Connecting to students’ lives was a good instinct. With no shared examples and nothing recorded, the thinking had nothing to hold on to."},
+ {topic:"New Orleans Floods", title:"The Closer to the Artifact, the Deeper the Thinking", g:["7"], band:"Middle School", gLine:"Grade 7", subj:"Science", file:"New-Orleans-Floods", img:"83", supp:false, principle:"Put the evidence in their hands",
+  summary:"Students had four strong artifacts to analyze. Their thinking stayed at the surface."},
+ {topic:"Cell Transport", title:"Look First, Name It Second", g:["7"], band:"Middle School", gLine:"Grade 7", subj:"Science", file:"Cell-Transport", img:"84", supp:true, principle:"Make sense first, add the vocabulary second",
+  summary:"Students spent a week making posters and reading them aloud. The redesign has them make sense of each process first, in one to two class periods."},
+ {topic:"Government Spending", title:"Start With a Question, Not a Definition", g:["10","11","12"], band:"High School", gLine:"Grades 10–12", subj:"Social Studies", file:"Government-Spending", img:"85", supp:false, principle:"Give students something to think about",
+  summary:"Students stopped copying an idea and started building it from two current events."}
+].map(x=>{
+  const title = `${x.topic}: ${x.title}`, focus = ["Engagement Blueprint","Meaning Making","Task Design","Before and After"];
+  const notes = `Inside:\nPage 1: what students were doing before and after, the shifts, and the transferable principle (${x.principle})\nPage 2: the Engagement Blueprint in action, move by move`
+    + (x.supp ? `\nPage 3: the original handout, recreated, next to the handout we recommend` : "");
+  return {title, link:`docs/before-after/Before-and-After-${x.file}.pdf`, related:"", notes, slides:"", summary:x.summary,
+    grades:[x.band], subjects:[x.subj], focus, places:[], org:"", school:"", subDistrict:"",
+    img:`covers/${x.img}-Before-and-After-${x.file}.png`, gradeLevels:x.g, areas:areasOf(focus), type:"Before and After", audience:[], slug:"r-"+slug(title),
+    allTags:[x.band, x.subj, ...focus, "Before and After", x.gLine, x.topic]};
+});
 function localPdf(u){ const m=(u||"").match(/drive\.google\.com\/file\/d\/([\w-]{20,})/); return m && LOCAL_PDFS[m[1]] ? LOCAL_PDFS[m[1]] : u; }
 function buildData(rows){
   const head = rows[0].map(h=>h.trim());
@@ -910,7 +946,7 @@ async function boot(){
     const res = await fetch(SHEET_CSV, {cache:"no-store"});
     if(!res.ok) throw new Error(res.status);
     const {S,R} = buildData(parseCSV(await res.text()));
-    stories = S; resources = [...R, ...COACHING_CHRONICLES];
+    stories = S; resources = [...R, ...COACHING_CHRONICLES, ...BEFORE_AFTER];
     startApp();
   }catch(err){
     app.innerHTML = `<div class="wrap loading"><b>The stories couldn't load right now.</b><br>Please refresh the page in a moment.</div>`;
@@ -956,6 +992,8 @@ const COLLECTIONS = [
  {id:"school-models", title:"Competency-Based School Models", tag:"See It in Schools", blurb:"Schools we have visited and worked with that are redesigning learning, grading, time, and roles", tone:"sky", icon:"school", leaders:true, schools:true, stories:[], resources:[]},
  {id:"participation-structures", title:"Participation Structures", tag:"One-Pagers", blurb:"Quick guides to structuring group work and share-outs so every student does the thinking", tone:"peach", icon:"people", leaders:true,
   byResTag:["Participation Structures"], stories:[], resources:["r-purposeful-share-outs-six-structures-and-when-to-use-them"]},
+ {id:"before-and-after", title:"Before and After", tag:"Quick Lesson Redesigns", blurb:"Real tasks from real classrooms: what students were doing, what changed, and why it deepens the thinking", tone:"sky", icon:"doc",
+  stories:[], resources:BEFORE_AFTER.map(x=>x.slug)},
  {id:"student-voice", title:"Student Voice", tag:"Hear It from Students", blurb:"What meaningful learning feels like, in students\u2019 own words", tone:"orange", icon:"chat", byTag:"Student Voice",
   stories:[]},
  {id:"professional-learning", title:"Professional Learning", tag:"Teachers Learning Together", blurb:"Learning walks, coaching, peer visits, and other ways educators grow together", tone:"sage", icon:"people", leaders:true,
@@ -1018,7 +1056,7 @@ const CICONS = {
 };
 const bySlug = Object.fromEntries(stories.map(s=>[s.slug,s]));
 
-const RES_TYPE_ICON = {"Slideshow":"bookicon","Slides":"bookicon","Tutorial":"play","Tutorial Video":"play","Video":"play","Template":"doc","Protocol":"list","Guide":"bookicon"};
+const RES_TYPE_ICON = {"Before and After":"doc","Slideshow":"bookicon","Slides":"bookicon","Tutorial":"play","Tutorial Video":"play","Video":"play","Template":"doc","Protocol":"list","Guide":"bookicon"};
 const resBySlug = Object.fromEntries(resources.map(r=>[r.slug,r]));
 COLLECTIONS.forEach(c=>{ if(c.byResTag){ const tags = c.byResTag.map(t=>t.toLowerCase()); c.resources = [...new Set([...(c.resources||[]), ...resources.filter(r=>r.focus.some(f=>tags.includes(f.toLowerCase()))).map(r=>r.slug)])]; } });
 COLLECTIONS.forEach(c=>{ if(c.byGrades) c.stories = [...new Set([...c.stories, ...stories.filter(s=>s.grades.includes("Elementary") || s.gradeLevels.some(g=>c.byGrades.includes(g))).map(s=>s.slug)])]; });
