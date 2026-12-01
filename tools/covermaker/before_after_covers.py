@@ -34,13 +34,13 @@ def page(tone, title, meta, p1, p2):
     # Grade and subject are big on purpose: that is how people search for an example.
     grade, subj = [m.strip() for m in meta.split("|")]
     size = 84 if len(title) <= 18 else 76 if len(title) <= 22 else 68
-    chip_bg, chip_fg = ("#FFFFFF", "#05415B") if tone == "navy" else ("#05415B", "#FFFFFF")
+    gs_color = "#8CC3E6" if tone == "navy" else "#0373B8"  # blue text, no box
     return f"""<!doctype html><html><head><style>
 @font-face{{font-family:Manrope;src:url('file://{FONT}/Manrope-VariableFont_wght.ttf');font-weight:200 800}}
 *{{margin:0;box-sizing:border-box}} body{{width:1600px;height:800px;overflow:hidden;background:{bg};font-family:Manrope;color:{fg};position:relative}}
 .txt{{position:absolute;left:90px;top:0;bottom:0;width:720px;display:flex;flex-direction:column;justify-content:center}}
 .pill{{align-self:flex-start;background:{pb};color:{pf};font-weight:800;font-size:26px;letter-spacing:.09em;text-transform:uppercase;padding:12px 28px;border-radius:40px}}
-.gs{{align-self:flex-start;margin-top:34px;background:{chip_bg};color:{chip_fg};border-radius:22px;padding:18px 34px 20px;display:flex;flex-direction:column;gap:2px}}
+.gs{{align-self:flex-start;margin-top:30px;color:{gs_color};display:flex;flex-direction:column;gap:2px}}
 .gs .g{{font-size:76px;font-weight:800;line-height:1;letter-spacing:-.01em}}
 .gs .s{{font-size:52px;font-weight:700;line-height:1.1;opacity:.92}}
 h1{{font-size:{size}px;line-height:1.06;font-weight:800;letter-spacing:-.02em;margin:34px 0 0}}
