@@ -1,5 +1,5 @@
 """Covers for the Before and After collection (1600x800), in the house template:
-tag pill, title, underline, meta line, and the example's first two pages, tilted, in a circle.
+tag pill, a large grade and subject block, title, and the example's first two pages, tilted, in a circle.
 Run: python3 tools/covermaker/before_after_covers.py PAGES_DIR
 PAGES_DIR holds a PNG of each page, named like Poetry1.png and Poetry2.png."""
 import asyncio, os, html, sys
@@ -31,22 +31,27 @@ COVERS = [
 
 def page(tone, title, meta, p1, p2):
     bg, fg, pb, pf, ul, circ = TONES[tone]
-    metah = ' <span class="sep">|</span> '.join(html.escape(m.strip()) for m in meta.split("|"))
-    size = 104 if len(title) <= 18 else 92 if len(title) <= 22 else 82
+    # Grade and subject are big on purpose: that is how people search for an example.
+    grade, subj = [m.strip() for m in meta.split("|")]
+    size = 84 if len(title) <= 18 else 76 if len(title) <= 22 else 68
+    chip_bg, chip_fg = ("#FFFFFF", "#05415B") if tone == "navy" else ("#05415B", "#FFFFFF")
     return f"""<!doctype html><html><head><style>
 @font-face{{font-family:Manrope;src:url('file://{FONT}/Manrope-VariableFont_wght.ttf');font-weight:200 800}}
 *{{margin:0;box-sizing:border-box}} body{{width:1600px;height:800px;overflow:hidden;background:{bg};font-family:Manrope;color:{fg};position:relative}}
-.txt{{position:absolute;left:100px;top:0;bottom:0;width:700px;display:flex;flex-direction:column;justify-content:center}}
-.pill{{align-self:flex-start;background:{pb};color:{pf};font-weight:800;font-size:27px;letter-spacing:.09em;text-transform:uppercase;padding:14px 30px;border-radius:40px}}
+.txt{{position:absolute;left:90px;top:0;bottom:0;width:720px;display:flex;flex-direction:column;justify-content:center}}
+.pill{{align-self:flex-start;background:{pb};color:{pf};font-weight:800;font-size:26px;letter-spacing:.09em;text-transform:uppercase;padding:12px 28px;border-radius:40px}}
+.gs{{align-self:flex-start;margin-top:34px;background:{chip_bg};color:{chip_fg};border-radius:22px;padding:18px 34px 20px;display:flex;flex-direction:column;gap:2px}}
+.gs .g{{font-size:76px;font-weight:800;line-height:1;letter-spacing:-.01em}}
+.gs .s{{font-size:52px;font-weight:700;line-height:1.1;opacity:.92}}
 h1{{font-size:{size}px;line-height:1.06;font-weight:800;letter-spacing:-.02em;margin:34px 0 0}}
-.ul{{width:220px;height:9px;border-radius:9px;background:{ul};margin:38px 0 30px}}
-.meta{{font-size:34px;font-weight:600}} .sep{{opacity:.6;margin:0 12px;font-weight:400}}
 .circ{{position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:760px;height:760px;border-radius:50%;background:{circ}}}
 .pg{{position:absolute;width:400px;height:518px;object-fit:cover;border-radius:10px;box-shadow:0 22px 40px -18px rgba(5,65,91,.55);border:1px solid rgba(5,65,91,.12)}}
-.p2{{right:150px;top:150px;transform:rotate(7deg)}} .p1{{right:290px;top:120px;transform:rotate(-5deg)}}
+.p2{{right:130px;top:150px;transform:rotate(7deg)}} .p1{{right:270px;top:120px;transform:rotate(-5deg)}}
 </style></head><body><div class="circ"></div>
 <img class="pg p2" src="file://{p2}"><img class="pg p1" src="file://{p1}">
-<div class="txt"><div class="pill">Before and After</div><h1>{html.escape(title)}</h1><div class="ul"></div><div class="meta">{metah}</div></div></body></html>"""
+<div class="txt"><div class="pill">Before and After</div>
+<div class="gs"><div class="g">{html.escape(grade)}</div><div class="s">{html.escape(subj)}</div></div>
+<h1>{html.escape(title)}</h1></div></body></html>"""
 
 async def main(pages_dir):
     from playwright.async_api import async_playwright

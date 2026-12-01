@@ -202,6 +202,7 @@ nav.main a.on{color:var(--navy)}
 .res{display:grid;align-content:start;gap:10px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:16px;text-decoration:none;min-height:230px;transition:transform .18s}
 .res:hover{transform:translateY(-2px);border-color:var(--blue)}
 .res-top{display:flex;align-items:center;gap:10px}
+.gs-chip{font-size:14px;font-weight:800;color:#fff;background:var(--navy,#05415B);border-radius:999px;padding:5px 12px;white-space:nowrap}
 .res .res-cover{margin:-20px -20px 6px;width:calc(100% + 40px);max-width:none;border-radius:15px 15px 0 0}
 .res p.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .chapters{display:grid;gap:8px}
@@ -895,7 +896,7 @@ const BEFORE_AFTER = [
     + (x.supp ? `\nPage 3: the original handout, recreated, next to the handout we recommend` : "");
   return {title, link:`docs/before-after/Before-and-After-${x.file}.pdf`, related:"", notes, slides:"", summary:x.summary,
     grades:[x.band], subjects:[x.subj], focus, places:[], org:"", school:"", subDistrict:"",
-    img:`covers/${x.img}-Before-and-After-${x.file}.png`, gradeLevels:x.g, areas:areasOf(focus), type:"Before and After", audience:[], slug:"r-"+slug(title),
+    img:`covers/${x.img}-Before-and-After-${x.file}.png`, gs:`${x.gLine} \u00b7 ${x.subj}`, gradeLevels:x.g, areas:areasOf(focus), type:"Before and After", audience:[], slug:"r-"+slug(title),
     allTags:[x.band, x.subj, ...focus, "Before and After", x.gLine, x.topic]};
 });
 function localPdf(u){ const m=(u||"").match(/drive\.google\.com\/file\/d\/([\w-]{20,})/); return m && LOCAL_PDFS[m[1]] ? LOCAL_PDFS[m[1]] : u; }
@@ -1068,7 +1069,7 @@ const durTag = r => durFor(r) ? `<span class="dur">${CICONS.play||""}${durFor(r)
 function resourceHTML(r){
   return `<a class="res" href="#${r.slug}" data-res="${r.slug}">
     ${r.img?`<div class="cover real res-cover"><img src="${r.img}" alt="" loading="lazy"></div>`:""}
-    <div class="res-top"><span class="res-icon">${CICONS[RES_TYPE_ICON[r.type]||"doc"]}</span><span class="res-type">${esc(r.type)}</span>${researchFor(r)?`<span class="rs-part">Part ${researchFor(r).part} of ${RESEARCH.length}</span>`:""}${durTag(r)}</div>
+    <div class="res-top"><span class="res-icon">${CICONS[RES_TYPE_ICON[r.type]||"doc"]}</span>${r.gs?`<span class="gs-chip">${esc(r.gs)}</span>`:`<span class="res-type">${esc(r.type)}</span>`}${researchFor(r)?`<span class="rs-part">Part ${researchFor(r).part} of ${RESEARCH.length}</span>`:""}${durTag(r)}</div>
     <h3>${esc(r.title)}</h3>
     <p${r.img?' class="clamp"':""}>${esc(r.summary)}</p>
   </a>`;
@@ -3411,7 +3412,7 @@ function renderResource(r){
   app.innerHTML = `<article class="wrap story">
     ${q?`<a class="back" href="#c-${q.c.id}" data-coll="${q.c.id}">← Back to ${esc(q.c.title)}</a>`:fromCollHTML(r, false, `<a class="back" href="#resources" data-go="resources">← Back to Resources</a>`)}
     ${classVoiceHTML(r)}
-    <div class="res-hero"><span class="res-icon big">${CICONS[RES_TYPE_ICON[r.type]||"doc"]}</span><div><div class="eyebrow">${sr?`${SERIES_META[sr.s].name} · Part ${sr.part} of ${SERIES_META[sr.s].total}`:rs?`Research Series · Part ${rs.part} of ${RESEARCH.length}`:(q&&q.c.partLabel)?`${esc(q.c.title)} · ${partName(q.c,q.i,q.list.length,true)}`:esc(r.type)}</div><h1>${esc(r.title)}</h1></div></div>
+    <div class="res-hero"><span class="res-icon big">${CICONS[RES_TYPE_ICON[r.type]||"doc"]}</span><div><div class="eyebrow">${sr?`${SERIES_META[sr.s].name} · Part ${sr.part} of ${SERIES_META[sr.s].total}`:rs?`Research Series · Part ${rs.part} of ${RESEARCH.length}`:(q&&q.c.partLabel)?`${esc(q.c.title)} · ${partName(q.c,q.i,q.list.length,true)}`:r.gs?`${esc(r.type)} · ${esc(r.gs)}`:esc(r.type)}</div><h1>${esc(r.title)}</h1></div></div>
     ${seriesStripHTML(q)}
     ${sr?statLineHTML(FEEDBACK[sr.s]):""}
     ${embed&&side?`<div class="vid-side">${resPlayerHTML(r, embed)}<div class="side-text"><p class="desc">${esc(r.summary)}</p>${pdf||r.slides?`<div class="pdf-actions side-actions">${pdf?`<a class="open-res" href="${esc(pdfLink)}" download>Download the quick guide ↓</a>`:""}${r.slides?`<a class="open-res ghost" href="${esc(slidesDownload(r.slides))}" ${/^https?:/i.test(r.slides)?`target="_blank" rel="noopener"`:"download"}>Download the video slides ↓</a>`:""}</div>`:""}</div></div>`:""}
