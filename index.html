@@ -199,10 +199,10 @@ nav.main a.on{color:var(--navy)}
 .selects{grid-template-columns:repeat(var(--cols,5),minmax(0,1fr))}
 .sample-note{font-style:italic}
 /* resources */
-.res{display:grid;align-content:start;gap:10px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:16px;text-decoration:none;min-height:230px;transition:transform .18s}
+.res{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:10px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:16px;text-decoration:none;min-height:230px;transition:transform .18s}
 .res:hover{transform:translateY(-2px);border-color:var(--blue)}
 .res-top{display:flex;align-items:center;gap:10px}
-.gs-chip{font-size:14px;font-weight:800;color:#fff;background:var(--navy,#05415B);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.gs-chip{font-size:13px;line-height:1.25;font-weight:800;color:#fff;background:var(--navy,#05415B);border-radius:14px;padding:5px 12px;min-width:0;overflow-wrap:anywhere}
 .res .res-cover{margin:-20px -20px 6px;width:calc(100% + 40px);max-width:none;border-radius:15px 15px 0 0}
 .res p.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .chapters{display:grid;gap:8px}
@@ -896,7 +896,7 @@ const BEFORE_AFTER = [
     + (x.supp ? `\nPage 3: the original handout, recreated, next to the handout we recommend` : "");
   return {title, link:`docs/before-after/Before-and-After-${x.file}.pdf`, related:"", notes, slides:"", summary:x.summary,
     grades:[x.band], subjects:[x.subj], focus, places:[], org:"", school:"", subDistrict:"",
-    img:`covers/${x.img}-Before-and-After-${x.file}.png`, gs:`${x.gLine} \u00b7 ${x.subj}`, gradeLevels:x.g, areas:areasOf(focus), type:"Before and After", audience:[], slug:"r-"+slug(title),
+    img:`covers/${x.img}-Before-and-After-${x.file}.png?v=2`, gs:`${x.gLine} \u00b7 ${x.subj}`, gradeLevels:x.g, areas:areasOf(focus), type:"Before and After", audience:[], slug:"r-"+slug(title),
     allTags:[x.band, x.subj, ...focus, "Before and After", x.gLine, x.topic]};
 });
 function localPdf(u){ const m=(u||"").match(/drive\.google\.com\/file\/d\/([\w-]{20,})/); return m && LOCAL_PDFS[m[1]] ? LOCAL_PDFS[m[1]] : u; }
