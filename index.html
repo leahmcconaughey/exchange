@@ -18,7 +18,9 @@
   color-scheme: light;
 }
 *{box-sizing:border-box}
-body{background:var(--page);color:var(--navy);font-family:var(--font);font-size:16px;line-height:1.55}
+body{background:var(--page);}
+body.page-white{background:#fff}
+body{color:var(--navy);font-family:var(--font);font-size:16px;line-height:1.55}
 a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
@@ -3816,6 +3818,7 @@ function route(){
   else if(resBySlug[h]){ renderResource(resBySlug[h]); navKey="home"; }
   else if(h.startsWith("school-") && schoolBySlug(h.slice(7))){ renderSchool(schoolBySlug(h.slice(7))); navKey="leaders"; }
   else { renderHome(); navKey="home"; }
+  document.body.classList.toggle("page-white", ["","stories","resources"].includes(h) || navKey==="home" && !PAGES[h] && !c && !bySlug[h] && !resBySlug[h]);
   wireReadMore(app);
   if(!["","stories","resources"].includes(h) && !app.querySelector(".end-nav")){
     app.insertAdjacentHTML("beforeend", `<div class="wrap"><nav class="end-nav"><span></span><a class="back" href="#resources" data-go="resources">Browse all stories and resources \u2192</a></nav></div>`);
