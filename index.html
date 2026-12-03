@@ -242,6 +242,7 @@ nav.main a.on{color:var(--navy)}
 .pdf-loading{padding:40px;text-align:center;color:var(--muted)}
 .pdf-pages.scroll{position:relative;max-height:min(80vh,880px);overflow-y:auto;overscroll-behavior:contain;padding:12px;border:1px solid var(--line);border-radius:16px;background:#EDE5DC}
 .pdf-count{display:flex;justify-content:space-between;gap:12px;margin:8px 4px 0;font-size:14px;font-weight:600;color:var(--muted)}
+.coll-pdfs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px;margin:26px 0}.coll-pdf{min-width:0}.coll-pdf .pdf-pages{margin:12px 0 0;max-width:none}.coll-pdf-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}.coll-pdf-head h3{margin:0}.coll-pdf-head p{margin:2px 0 0}
 .pdf-view{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;height:min(78vh,820px)}
 .pdf-view iframe{width:100%;height:100%;border:0;display:block}
 .pdf-actions{display:flex;gap:12px;flex-wrap:wrap}
@@ -1005,7 +1006,7 @@ const COLLECTIONS = [
  /* FPS Level-Up: any Farmington story tagged "Level-Up" (or "Level Up") in the sheet joins automatically. Link: exchange.learning-works.org/#c-fps-level-up */
  {id:"fps-level-up", title:"FPS Level-Up", tag:"Farmington Public Schools", blurb:"Farmington teachers get the opportunity to deepen their understanding of student-centered learning and the Positioning Blueprint", tone:"sky", icon:"people",
   byTag:["Level-Up","Level Up"], byOrg:"Farmington Public Schools",
-  /* Leah's FPS Level-Up Feedback PDF in Google Drive; replace it with Manage versions so this link never changes */
+  /* Level-Up one-pagers, hosted on the Exchange in docs/schools. To update, replace the PDF files with new ones of the same name. */
   /* Rotating teacher quotes (Gill Level-Up video, Nov 2026), credited as Leah asked */
   rotCredit:"FPS Teacher, Level-Up 2026",
   rotQuotes:["I can\u2019t think of a better way to spend professional development.",
@@ -1019,7 +1020,8 @@ const COLLECTIONS = [
    "It\u2019s just so cool to step outside of our own classrooms and to see what else is happening here, because there\u2019s just so many good things that we never get to see.",
    "I think we don\u2019t get to watch each other teach enough.",
    "I loved being inspired by other educators to be like, ooh, I want to do that. I want to try that."],
-  drivePdf:"1av4i7mqidXLbJdhfGNRHuJVQF6lD6tMD", drivePdfTitle:"What Teachers Say About Level-Up",
+  pdfs:[{url:"docs/schools/What-Teachers-Say-About-Level-Up.pdf", title:"What Teachers Say About Level-Up", sub:"All Farmington schools"},
+        {url:"docs/schools/Level-Up-Farmington-STEAM-Academy.pdf", title:"Farmington STEAM Academy", sub:"What FSA teachers said, October\u2013November 2026"}],
   stories:["opening-the-classroom-door","teaching-is-a-team-sport","the-power-of-peer-observations"]},
  {id:"elementary-in-action", title:"Elementary in Action", tag:"Pre-K to 5", blurb:"Meaningful learning with our youngest students, from counting breakfast supplies to saving the bees", tone:"peach", icon:"sprout", byGrades:BANDS["Elementary"],
   stories:[]},
@@ -1592,12 +1594,14 @@ function renderCollection(c){
     ${c.id==="watching-yourself-teach"&&!rlist.length?recordHTML():""}
     ${c.note?`<div class="series-note small">${c.note}</div>`:""}
     ${c.schools?schoolsHTML():""}
+    ${c.pdfs?`<div class="coll-pdfs">${c.pdfs.map(p=>`<section class="coll-pdf"><div class="coll-pdf-head"><div><h3>${esc(p.title)}</h3>${p.sub?`<p class="small">${esc(p.sub)}</p>`:""}</div><a class="open-res ghost" href="${esc(p.url)}" target="_blank" rel="noopener">Open PDF \u2197</a></div>${pdfViewHTML(p.url,p.title)}</section>`).join("")}</div>`:""}
     ${c.drivePdf?`<div class="pdf-view" style="margin:22px 0"><iframe src="https://drive.google.com/file/d/${c.drivePdf}/preview" title="${esc(c.drivePdfTitle||c.title)}" loading="lazy"></iframe></div>`:""}
     ${c.research?researchCollExtra():""}
   </article>`;
   wireProof(); wireRows(app);
   if(c.rotQuotes) wireRot(c);
   if(c.schools) wireSchools();
+  if(c.pdfs) mountPdfViews();
 }
 /* Rotating quotes: one at a time, a new one every 7 seconds; pauses on hover or focus, dots to pick */
 let rotTimer = null;
