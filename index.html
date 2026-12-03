@@ -642,7 +642,7 @@ a.ecp-tile:hover{box-shadow:inset 0 0 0 2px var(--orange)}
 .ecp-ds{background:var(--beige);border:2.5px dashed var(--orange);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:26px;align-items:center}
 .ecp-ds .lab{color:#C2661C}
 .ecp-cv{background:var(--sky)}
-.ecp-cv .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px}
+.ecp-cv .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px}
 .ecp-cv .head span{font-weight:700;font-size:16px}
 .ecp-cv-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
 .ecp-cv-col{background:#fff;border-radius:14px;padding:20px 22px}
@@ -669,7 +669,8 @@ a.ecp-tile:hover{box-shadow:inset 0 0 0 2px var(--orange)}
 .ecp-steps button:hover{border-color:var(--line)}
 .ecp-steps button[aria-selected="true"]{border-color:var(--navy)}
 .ecp-steps button[aria-selected="true"] .n{background:var(--navy);color:#fff}
-.ecp-panel{position:sticky;top:96px;background:#fff;border-radius:20px;padding:32px;border-top:6px solid var(--orange);min-height:280px;display:flex;flex-direction:column}
+.ecp-cvlogo{display:block;width:190px;margin:4px 0 10px}.ecp-cvlogo.big{width:230px;margin:0}
+.ecp-panel{position:sticky;top:96px;background:#fff;border-radius:20px;padding:32px;border-top:6px solid var(--orange);min-height:240px;display:flex;flex-direction:column}
 .ecp-panel .big{font-size:56px;font-weight:800;line-height:1;color:var(--orange)}
 .ecp-panel h3{font-size:28px;margin:10px 0 10px}
 .ecp-panel p{font-size:19px;line-height:1.5;margin:0 0 18px}
@@ -1550,7 +1551,7 @@ function renderEcosystem(){
       <div class="ecp-gap">
         <div class="side"><div class="lab" style="color:#C2661C">Intended</div><b>Design Studio <span class="ecp-soon">Coming in 2027</span></b><span>Teachers plan units with backward design.</span></div>
         <div class="mid"><b>The gap</b><span>Look for the gaps in between, and plan the next move.</span></div>
-        <div class="side"><div class="lab" style="color:var(--blue)">Enacted</div><b>ClassVoice</b><span>Record the lesson and see what actually happened.</span></div>
+        <div class="side"><div class="lab" style="color:var(--blue)">Enacted</div><img class="ecp-cvlogo" src="classvoice-logo.png" alt="ClassVoice: Your Mirror for Meaningful Dialogue"><span>Record the lesson and see what actually happened.</span></div>
       </div>
     </section>
 
@@ -1567,7 +1568,7 @@ function renderEcosystem(){
           <div><p>Design whole units using backward design, with every component in place. Then Pre-Check individual lessons as you go.</p><p style="margin-top:10px;font-weight:800">Designed to connect with ClassVoice.</p></div>
         </div>
         <div class="ecp-tool ecp-cv" style="background:#EAF4FC">
-          <div class="head"><h3>ClassVoice</h3><span>Feedback for every member of the system</span></div>
+          <div class="head"><h3 style="margin:0"><img class="ecp-cvlogo big" src="classvoice-logo.png" alt="ClassVoice: Your Mirror for Meaningful Dialogue"></h3><span>Feedback for every member of the system</span></div>
           <div class="ecp-cv-cols">
             <div class="ecp-cv-col"><div class="lab">For teachers</div>
               <b>1. Pre-Check your plan</b><span>Quick feedback on a lesson or lesson sequence, aligned to AMT and the Engagement Blueprint.</span>
@@ -1626,9 +1627,7 @@ function renderEcosystem(){
   const show=i=>{
     const [name,text,tools]=ECO_STEPS[i];
     btns.forEach((b,j)=>b.setAttribute("aria-selected",String(j===i)));
-    panel.innerHTML=`<div class="big">${i+1}</div><h3>${name}</h3><p>${text}</p><div class="ecp-chips">${tools.map(([k,t])=>`<span class="ecp-chip ${k}">${t}</span>`).join("")}</div>
-      <div class="ecp-nav"><button type="button" data-d="-1" ${i===0?"disabled":""}>← Back</button><button type="button" data-d="1" ${i===ECO_STEPS.length-1?"disabled":""}>Next step →</button></div>`;
-    panel.querySelectorAll(".ecp-nav button").forEach(b=>b.addEventListener("click",()=>show(i+ +b.dataset.d)));
+    panel.innerHTML=`<div class="big">${i+1}</div><h3>${name}</h3><p>${text}</p><div class="ecp-chips">${tools.map(([k,t])=>`<span class="ecp-chip ${k}">${t}</span>`).join("")}</div>`;
   };
   btns.forEach(b=>b.addEventListener("click",()=>{ show(+b.dataset.i); const r=panel.getBoundingClientRect(); if(r.top<0||r.bottom>innerHeight) panel.scrollIntoView({behavior:"smooth",block:"center"}); }));
   show(0);
