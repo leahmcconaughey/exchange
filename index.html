@@ -248,6 +248,12 @@ nav.main a.on{color:var(--navy)}
 .pdf-actions{display:flex;gap:12px;flex-wrap:wrap}
 .pdf-h{margin:8px 0 0;font-size:24px;font-weight:800}
 .open-res.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.bp-mini{display:flex;gap:12px;align-items:flex-start;background:var(--sky);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--navy);margin-top:4px}
+.bp-mini .bp-ic{flex:none;width:38px;height:38px;border-radius:10px;background:#fff;display:grid;place-items:center;color:var(--blue)}
+.bp-mini .bp-ic svg{width:20px;height:20px}
+.bp-mini .bp-t{display:block;font-size:14.5px;line-height:1.4;margin-bottom:3px}
+.bp-mini b{font-size:14.5px;color:var(--blue);white-space:nowrap}
+.bp-mini:hover b{text-decoration:underline}
 .bp-link{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--sky);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy)}
 .bp-link span{font-size:14px;font-weight:700;color:var(--blue)}
 .precheck{background:#fff;border:1.5px solid var(--line);border-left:6px solid var(--blue);border-radius:14px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
@@ -1952,10 +1958,11 @@ function renderStory(s){
     ${isWYT(s)?recordHTML():""}
     ${inColls.length?`<div class="chips">${inColls.map(c=>`<a class="chip coll-chip" href="#c-${c.id}" data-coll="${c.id}">In collection: ${esc(c.title)}</a>`).join("")}</div>`:""}
     ${testimonialsFor(s).map(t=>testimonialHTML(t,false)).join("")}
-    ${blueprintResHTML(s)}
+    <div id="bpSlot"></div>
     ${picksHTML(s)}
     ${endNavHTML(s)}
   </article>`;
+  placeBlueprint(s);
   wireRows(app);
   app.querySelectorAll("button.chip").forEach(b=>b.onclick=()=>tagToFilter(b.dataset.tag));
   if(s.video) mountVideo(s);
@@ -3624,7 +3631,15 @@ const mentionsBlueprint = o => (o.allTags||o.focus||[]).some(t=>/engagement blue
 function blueprintResHTML(item){
   const bp = resources.find(r=>/^engagement blueprint$/i.test((r.title||"").trim()));
   if(!bp || bp===item || !mentionsBlueprint(item)) return "";
-  return `<section class="tryit picks bp-res"><div class="eyebrow">Resource</div><h2>Keep the Engagement Blueprint close</h2><div class="picks-grid">${resourceHTML(bp)}</div></section>`;
+  return `<a class="bp-mini" href="${BLUEPRINT_PDF}" target="_blank" rel="noopener"><span class="bp-ic">${CICONS.book||CICONS.doc}</span><span><span class="bp-t">This ${bySlug[item.slug]===item?"story":"resource"} draws on the Engagement Blueprint.</span><b>Open the guide (PDF)&nbsp;↗</b></span></a>`;
+}
+/* Place the small Engagement Blueprint link beside the video or PDF (under the description); if the page has no side column, it sits where the old block was. */
+function placeBlueprint(item){
+  const slot = app.querySelector("#bpSlot"); if(!slot) return;
+  const html = app.querySelector(`a.bp-link[href="${BLUEPRINT_PDF}"]`) ? "" : blueprintResHTML(item);
+  const side = app.querySelector(".vid-side .side-text, .pdf-aside");
+  if(html && side){ side.insertAdjacentHTML("beforeend", html); slot.remove(); }
+  else slot.outerHTML = html;
 }
 /* ClassVoice is one app with two tools; say so at the top of each tool's page */
 const isCvPre = x => /^(classvoice:?\s*)?pre-?check( guide)?$/i.test((x||"").trim());
@@ -3714,10 +3729,11 @@ function renderResource(r){
     ${companionHTML(sr)}
     ${sr?quoteCardHTML(FEEDBACK[sr.s].quotes[(sr.part-1)%FEEDBACK[sr.s].quotes.length],FEEDBACK[sr.s]):""}
     ${q&&q.c.note?`<div class="series-note">${q.c.note}</div>`:""}
-    ${blueprintResHTML(r)}
+    <div id="bpSlot"></div>
     ${early?"":picksHTML(r)}${endNavHTML(r)}
     ${!(embed||slides)?nextUpHTML(q):""}
   </article>`;
+  placeBlueprint(r);
   wireRows(app);
   if(embed) wireChapters(embed);
   mountPdfViews();
