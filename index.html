@@ -650,11 +650,15 @@ nav.main .nav-sub{font-weight:400;opacity:.85}
 .cvp-err{color:#B4471B;font-weight:700}
 .cvp-privacy{text-align:center;color:var(--muted);font-size:15px;margin:26px 0 10px!important}
 .cvp-privacy svg{vertical-align:-3px;margin-right:6px}
+.about-intro .eco-line{font-size:17px;margin-top:16px}.eco-line a{color:var(--blue);font-weight:800;text-decoration:none}.eco-line a:hover{text-decoration:underline}
 .cv-new{display:block;margin-top:6px;font-weight:800;color:var(--blue);text-decoration:none}
 .cv-new:hover{text-decoration:underline}
-.lead-grid .coll.cv-lead{grid-column:1/-1;grid-template-columns:auto 1fr;column-gap:24px;align-items:center;min-height:0}
+.lead-grid .coll.cv-lead{grid-template-columns:auto 1fr;column-gap:22px;align-items:center;min-height:0}
+.lead-grid .coll.eco-lead img{width:170px;border-radius:8px;border:1.5px solid var(--line);box-shadow:0 4px 14px rgba(5,65,91,.10)}
+.eco-btn{justify-self:start;margin-top:12px;display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;font-weight:800;font-size:14.5px;border-radius:10px;padding:10px 16px}
+.eco-lead:hover .eco-btn{background:var(--blue)}
 .lead-grid .coll.cv-lead{background:#fff;border:2.5px solid var(--orange)}
-.lead-grid .coll.cv-lead img{width:190px;grid-row:span 4}
+.lead-grid .coll.cv-lead img{width:170px;grid-row:span 4}
 @media (max-width:860px){.cvp-hero{grid-template-columns:minmax(0,1fr);padding:26px}.cvp-steps{grid-template-columns:minmax(0,1fr)}.cvp-arrow{transform:rotate(90deg);justify-self:center}.cvp-roles{grid-template-columns:repeat(2,minmax(0,1fr))}.cvp-diff{grid-template-columns:minmax(0,1fr)}.cvp-form{grid-template-columns:minmax(0,1fr)}.cvp-form-wrap{padding:26px}.lead-grid .coll.cv-lead{grid-template-columns:minmax(0,1fr)}.lead-grid .coll.cv-lead img{grid-row:auto}}
 @media (max-width:520px){.cvp-roles{grid-template-columns:minmax(0,1fr)}}
 .cv-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:grid;gap:12px}
@@ -1382,7 +1386,7 @@ function renderLeaders(){
     <h1>For leaders &amp; coaches</h1>
     <p>Curated starting points for the next staff meeting, coaching conversation, or system-level question.</p>
   </section>
-  <section class="wrap lead-grid"><a class="coll tone-peach cv-lead" href="#classvoice" data-go="classvoice"><img src="classvoice-logo.png" alt=""><span class="coll-tag">For Schools &amp; Districts</span><span class="coll-title tagged">ClassVoice</span><span class="coll-blurb">Feedback on your lessons before you teach, and on the quality of classroom dialogue while you teach</span><span class="coll-count">See everything it does →</span></a>${lead.map(c=>collectionHTML(c,true)).join("")}</section>
+  <section class="wrap lead-grid"><a class="coll tone-peach cv-lead eco-lead" href="docs/LearningWorks-Ecosystem.pdf" target="_blank" rel="noopener"><img src="covers/ecosystem-thumb.png" alt="Page one of the LearningWorks Ecosystem: the competency wheel and Closing the gap"><span class="coll-tag">How It Fits Together</span><span class="coll-title tagged">The LearningWorks Ecosystem</span><span class="coll-blurb">How all the pieces fit together, from the Dashboard to Design Studio, ClassVoice, and the Exchange.</span><span class="eco-btn">Download the Ecosystem (PDF) ↓</span></a><a class="coll tone-peach cv-lead" href="#classvoice" data-go="classvoice"><img src="classvoice-logo.png" alt=""><span class="coll-tag">For Schools &amp; Districts</span><span class="coll-title tagged">ClassVoice</span><span class="coll-blurb">Feedback on your lessons before you teach, and on the quality of classroom dialogue while you teach</span><span class="coll-count">See everything it does →</span></a>${lead.map(c=>collectionHTML(c,true)).join("")}</section>
   <div class="wrap rows">
     ${rowHTML("lead-stories","Stories about leading the work","District and school stories, learning walks, and coaching", sysStories.map(cardHTML).join(""))}
     ${lRes.length?rowHTML("lead-res","Resources for leaders & coaches","", lRes.map(resourceHTML).join("")):""}
@@ -1522,6 +1526,7 @@ function renderAbout(){
     <div class="eyebrow">About the Exchange</div>
     <h1>Learning from one another</h1>
     <p>The LearningWorks Exchange makes student-centered change visible. <strong>Stories</strong> show the work brought to life: teachers, leaders, and students rethinking traditional practice. <strong>Resources</strong> show how to do the work yourself. Everything here is free, and no account is needed.</p>
+    <p class="eco-line">See how all the pieces fit together: <a href="docs/LearningWorks-Ecosystem.pdf" target="_blank" rel="noopener">Download the LearningWorks Ecosystem (PDF)</a></p>
   </section>
   <section class="wrap about-sec">
     <h2>Who we are</h2>
