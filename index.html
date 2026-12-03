@@ -600,6 +600,93 @@ nav.main .nav-sub{font-weight:400;opacity:.85}
 .testi-grid.three{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .ask-btn:hover{background:var(--orange);color:var(--navy)}
 .coll-time{margin-top:8px!important;font-weight:700;font-size:15px}
+/* ---------- LearningWorks Ecosystem page (#ecosystem, short link /ecosystem) ---------- */
+.ecp section{margin-top:56px}
+.ecp-hero{margin-top:28px!important;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;background:#fff;border-radius:24px;padding:40px}
+.ecp-hero .eyebrow{margin-bottom:10px}
+.ecp-hero h1{font-size:clamp(32px,4.2vw,48px);line-height:1.08;margin:0 0 16px;color:var(--navy);letter-spacing:-.01em}
+.ecp-hero p{font-size:clamp(18px,2vw,21px);line-height:1.45;font-weight:600;margin:0 0 26px;color:var(--navy)}
+.ecp-hero .ecp-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ecp-ghost{display:inline-flex;align-items:center;gap:8px;color:var(--navy);font-weight:800;font-size:16px;border:2.5px solid var(--navy);border-radius:12px;padding:11.5px 20px;text-decoration:none}
+.ecp-ghost:hover{background:var(--navy);color:#fff}
+.ecp-ghost[hidden]{display:none}
+.ecp-wheel{width:100%;max-width:440px;justify-self:center;display:block;overflow:visible}
+.ecp-wheel .seg{opacity:0;transform-origin:200px 200px;transform:scale(.86);animation:ecpIn .55s cubic-bezier(.2,.8,.2,1) forwards}
+.ecp-wheel .seg path.cell{fill:#F5EFE8;stroke:#fff;stroke-width:3;transition:fill .2s}
+.ecp-wheel .seg:hover path.cell{fill:#fff}
+.ecp-wheel .seg text{font:800 11.5px var(--font);fill:var(--navy);text-anchor:middle;pointer-events:none}
+.ecp-wheel .core{opacity:0;animation:ecpIn .5s .05s ease forwards;transform-origin:200px 200px}
+.ecp-wheel .core text{font-family:var(--font);fill:#fff;text-anchor:middle}
+@keyframes ecpIn{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ecp-wheel .seg,.ecp-wheel .core{animation:none;opacity:1;transform:none}}
+.ecp-gap-intro{font-size:18px;color:var(--muted);max-width:720px;margin:10px auto 0;text-align:center}
+.ecp-gap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);gap:16px;align-items:stretch;margin-top:24px}
+.ecp-gap .side{background:#fff;border-radius:18px;padding:26px 24px}
+.ecp-gap .side .lab{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.ecp-gap .side b{display:block;font-size:22px;margin-bottom:6px}.ecp-gap .side>span{color:var(--muted);font-size:16px}
+.ecp-gap .mid{border:2.5px dashed var(--orange);border-radius:18px;padding:22px;display:grid;place-content:center;text-align:center;background:var(--beige)}
+.ecp-gap .mid b{font-size:22px;display:block;margin-bottom:6px}.ecp-gap .mid span{font-size:16px;color:var(--navy)}
+.ecp-soon{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#C2661C;border:1.5px solid var(--orange);border-radius:999px;padding:3px 10px;margin-left:6px;vertical-align:middle;background:#fff}
+.ecp-tools{display:grid;gap:18px;margin-top:24px}
+.ecp-tool{border-radius:20px;padding:28px 30px}
+.ecp-tool .lab{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.ecp-tool h3{font-size:26px;margin:0 0 8px;color:var(--navy)}
+.ecp-tool p{margin:0;font-size:16.5px;color:var(--navy)}
+.ecp-dash{background:#fff;border-top:6px solid var(--navy);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:26px;align-items:center}
+.ecp-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ecp-tiles.four{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px}
+.ecp-tile{background:var(--beige);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--navy);display:block}
+.ecp-tile b{display:block;font-size:16.5px}.ecp-tile span{font-size:14.5px;color:var(--muted)}
+a.ecp-tile:hover{box-shadow:inset 0 0 0 2px var(--orange)}
+.ecp-ds{background:var(--beige);border:2.5px dashed var(--orange);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:26px;align-items:center}
+.ecp-ds .lab{color:#C2661C}
+.ecp-cv{background:var(--sky)}
+.ecp-cv .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px}
+.ecp-cv .head span{font-weight:700;font-size:16px}
+.ecp-cv-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.ecp-cv-col{background:#fff;border-radius:14px;padding:20px 22px}
+.ecp-cv-col .lab{margin-bottom:12px}
+.ecp-cv-col b{display:block;font-size:17.5px;margin-top:12px}.ecp-cv-col b:first-of-type{margin-top:0}
+.ecp-cv-col span{display:block;font-size:15.5px;color:var(--muted)}
+.ecp-callout{display:flex;gap:10px;align-items:center;margin-top:16px;background:var(--sky);border-radius:10px;padding:12px 14px;font-weight:800;font-size:15px;color:var(--navy)}
+.ecp-callout svg{flex:none;color:var(--blue)}
+.ecp-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ecp-pills span{display:inline-block;background:var(--sky);color:var(--navy);font-weight:700;font-size:14px;border-radius:999px;padding:6px 14px}
+.ecp-more{display:inline-block;margin-top:16px;font-weight:800;color:var(--navy);text-decoration:none}
+.ecp-more:hover{color:var(--blue)}
+.ecp-ex{background:#fff;border-top:6px solid var(--orange)}
+.ecp-ex .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px}
+.ecp-ex .head span{font-weight:700;font-size:16px}
+.ecp-phases{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:22px}
+.ecp-phases span.ph{border:2.5px solid var(--navy);border-radius:12px;padding:10px 18px;font-weight:800;background:#fff}
+.ecp-phases span.ar{color:var(--orange);font-weight:800}
+.ecp-cycle svg{flex:none}.ecp-cycle{display:flex;justify-content:center;text-align:center;align-items:center;gap:8px;margin:12px 0 0;color:var(--muted);font-size:15.5px}
+.ecp-journey{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px;margin-top:22px;align-items:start}
+.ecp-steps{display:grid;gap:8px}
+.ecp-steps button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;font-weight:800;font-size:17px;color:var(--navy);background:#fff;border:2px solid transparent;border-radius:14px;padding:12px 16px;cursor:pointer}
+.ecp-steps button .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--beige);display:grid;place-items:center;font-size:15px}
+.ecp-steps button:hover{border-color:var(--line)}
+.ecp-steps button[aria-selected="true"]{border-color:var(--navy)}
+.ecp-steps button[aria-selected="true"] .n{background:var(--navy);color:#fff}
+.ecp-panel{position:sticky;top:96px;background:#fff;border-radius:20px;padding:32px;border-top:6px solid var(--orange);min-height:280px;display:flex;flex-direction:column}
+.ecp-panel .big{font-size:56px;font-weight:800;line-height:1;color:var(--orange)}
+.ecp-panel h3{font-size:28px;margin:10px 0 10px}
+.ecp-panel p{font-size:19px;line-height:1.5;margin:0 0 18px}
+.ecp-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.ecp-chip{font-weight:800;font-size:14px;border-radius:999px;padding:6px 14px;border:1.5px solid}
+.ecp-chip.ds{color:#C2661C;border-color:var(--orange);background:var(--beige)}
+.ecp-chip.cv{color:#0369A8;border-color:var(--blue);background:var(--sky)}
+.ecp-chip.db{color:var(--navy);border-color:var(--peach);background:#FDEBD8}
+.ecp-chip.ex{color:var(--navy);border-color:var(--navy);background:#fff}
+.ecp-nav{display:flex;gap:10px;margin-top:22px}
+.ecp-nav button{font:inherit;font-weight:800;font-size:15px;color:var(--navy);background:var(--beige);border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
+.ecp-nav button:disabled{opacity:.4;cursor:default}
+.ecp-nav button:not(:disabled):hover{background:var(--peach)}
+.ecp-close{background:var(--navy);color:#fff;border-radius:24px;padding:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;align-items:center}
+.ecp-close h2{color:#fff;margin:0;font-size:clamp(26px,3vw,34px);line-height:1.15}
+.ecp-close p{margin:0 0 20px;font-size:17.5px;opacity:.92}
+@media (max-width:860px){.ecp-hero,.ecp-dash,.ecp-ds,.ecp-journey,.ecp-close{grid-template-columns:minmax(0,1fr)}.ecp-hero,.ecp-close{padding:26px}.ecp-gap{grid-template-columns:minmax(0,1fr)}.ecp-tiles.four,.ecp-cv-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.ecp-panel{position:static}.ecp-wheel{max-width:360px}}
+@media (max-width:620px){.ecp-cv-cols{grid-template-columns:minmax(0,1fr)}.ecp-tool{padding:22px 20px}}
 /* ---------- ClassVoice overview page (#classvoice, short link /classvoice) ---------- */
 .cvp section{margin-top:56px}
 .cvp h2{font-size:clamp(26px,3.6vw,36px);font-weight:800;margin:8px 0 0;letter-spacing:-.01em}
@@ -1386,7 +1473,7 @@ function renderLeaders(){
     <h1>For leaders &amp; coaches</h1>
     <p>Curated starting points for the next staff meeting, coaching conversation, or system-level question.</p>
   </section>
-  <section class="wrap lead-grid"><a class="coll tone-peach cv-lead eco-lead" href="docs/LearningWorks-Ecosystem.pdf" target="_blank" rel="noopener"><img src="covers/ecosystem-thumb.png" alt="Page one of the LearningWorks Ecosystem: the competency wheel and Closing the gap"><span class="coll-tag">How It Fits Together</span><span class="coll-title tagged">The LearningWorks Ecosystem</span><span class="coll-blurb">How all the pieces fit together, from the Dashboard to Design Studio, ClassVoice, and the Exchange.</span><span class="eco-btn">Download the Ecosystem (PDF) ↓</span></a><a class="coll tone-peach cv-lead" href="#classvoice" data-go="classvoice"><img src="classvoice-logo.png" alt=""><span class="coll-tag">For Schools &amp; Districts</span><span class="coll-title tagged">ClassVoice</span><span class="coll-blurb">Feedback on your lessons before you teach, and on the quality of classroom dialogue while you teach</span><span class="coll-count">See everything it does →</span></a>${lead.map(c=>collectionHTML(c,true)).join("")}</section>
+  <section class="wrap lead-grid"><a class="coll tone-peach cv-lead eco-lead" href="#ecosystem" data-go="ecosystem"><img src="covers/ecosystem-thumb.png" alt="Page one of the LearningWorks Ecosystem: the competency wheel and Closing the gap"><span class="coll-tag">How It Fits Together</span><span class="coll-title tagged">The LearningWorks Ecosystem</span><span class="coll-blurb">How all the pieces fit together, from the Dashboard to Design Studio, ClassVoice, and the Exchange.</span><span class="coll-count">See how it fits together →</span></a><a class="coll tone-peach cv-lead" href="#classvoice" data-go="classvoice"><img src="classvoice-logo.png" alt=""><span class="coll-tag">For Schools &amp; Districts</span><span class="coll-title tagged">ClassVoice</span><span class="coll-blurb">Feedback on your lessons before you teach, and on the quality of classroom dialogue while you teach</span><span class="coll-count">See everything it does →</span></a>${lead.map(c=>collectionHTML(c,true)).join("")}</section>
   <div class="wrap rows">
     ${rowHTML("lead-stories","Stories about leading the work","District and school stories, learning walks, and coaching", sysStories.map(cardHTML).join(""))}
     ${lRes.length?rowHTML("lead-res","Resources for leaders & coaches","", lRes.map(resourceHTML).join("")):""}
@@ -1414,6 +1501,120 @@ const CV_ICONS = {
   lock:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
   play:'<svg viewBox="0 0 24 24" width="30" height="30" fill="#fff"><path d="M8 5v14l11-7z"/></svg>'
 };
+const ECO_PDF = "docs/LearningWorks-Ecosystem.pdf";
+const ECO_WHEEL = [
+  ["Learning","#4A90D9"],["Instruction","#4A90D9"],["Technology","#4A90D9"],["Feedback|and Grading","#F2A766"],
+  ["Flexible|Time, Space,|Grouping","#6DBBA6"],["Reimagined|Roles","#6DBBA6"],["Community|Alliance","#8E73AE"],["Policy|Shifts","#8E73AE"]
+];
+const ECO_STEPS = [
+  ["Design","A teacher builds a unit in Design Studio and runs a Pre-Check on Tuesday's lesson.",[["ds","Design Studio"],["cv","ClassVoice · Pre-Check"]]],
+  ["Teach and Capture","She teaches the lesson and records the classroom conversation.",[["cv","ClassVoice · Recording"]]],
+  ["Analyze","ClassVoice compares the plan with what actually happened and shows who did the thinking.",[["cv","ClassVoice · Recording"]]],
+  ["Observe","The principal's walkthrough rates the same Engagement Blueprint elements.",[["db","Dashboard · Walkthroughs"]]],
+  ["Coach","Her coach opens a cycle on one move: extended small-group discussion.",[["cv","ClassVoice · Coaching"]]],
+  ["Feedback","The principal's feedback conversation builds on that same move, and ClassVoice gives the principal feedback on the conversation itself.",[["db","Dashboard · Feedback"],["cv","ClassVoice · Coaching"]]],
+  ["Monitor and Share","Leaders see growth by grade band against school goals, and the lesson becomes an exemplar others can use.",[["db","Dashboard"],["ex","The Exchange"]]]
+];
+function ecoWheelSVG(){
+  const C=200, r0=82, r1=166, r2=172, r3=184, n=ECO_WHEEL.length, step=360/n;
+  const pt=(r,a)=>{const t=(a-90)*Math.PI/180;return [(C+r*Math.cos(t)).toFixed(2),(C+r*Math.sin(t)).toFixed(2)];};
+  const ring=(ra,rb,a0,a1)=>{const [x0,y0]=pt(rb,a0),[x1,y1]=pt(rb,a1),[x2,y2]=pt(ra,a1),[x3,y3]=pt(ra,a0);return `M${x0} ${y0}A${rb} ${rb} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${ra} ${ra} 0 0 0 ${x3} ${y3}Z`;};
+  const segs=ECO_WHEEL.map(([label,col],i)=>{
+    const a0=i*step, a1=a0+step, mid=a0+step/2, [lx,ly]=pt(126,mid), lines=label.split("|"), lh=14;
+    const tx=lines.map((l,j)=>`<tspan x="${lx}" y="${(+ly+(j-(lines.length-1)/2)*lh+4).toFixed(1)}">${l}</tspan>`).join("");
+    return `<g class="seg" style="animation-delay:${(.12+i*.07).toFixed(2)}s"><title>${label.replace(/\|/g," ")}</title><path class="cell" d="${ring(r0,r1,a0,a1)}"/><path d="${ring(r2,r3,a0+1,a1-1)}" fill="${col}"/><text>${tx}</text></g>`;
+  }).join("");
+  return `<svg class="ecp-wheel" viewBox="0 0 400 400" role="img" aria-label="The LearningWorks competency wheel: student and educator competencies at the center, surrounded by Learning, Instruction, Technology, Feedback and Grading, Flexible Time, Space, and Grouping, Reimagined Roles, Community Alliance, and Policy Shifts.">${segs}
+    <g class="core"><circle cx="200" cy="200" r="78" fill="#05415B"/><text x="200" y="196" style="font-weight:800;font-size:19px">Competencies</text><line x1="150" y1="210" x2="250" y2="210" stroke="rgba(255,255,255,.45)" stroke-width="1"/><text x="200" y="230" style="font-weight:800;font-size:10.5px;letter-spacing:.14em">STUDENT  |  EDUCATOR</text></g></svg>`;
+}
+function renderEcosystem(){
+  const arrowSm='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const cycle='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
+  const tile=(b,s,go)=>go?`<a class="ecp-tile" href="#${go}" data-go="${go}"><b>${b}</b><span>${s}</span></a>`:`<div class="ecp-tile"><b>${b}</b><span>${s}</span></div>`;
+  const pdfBtn=(label)=>`<a class="cvp-btn" href="${ECO_PDF}" target="_blank" rel="noopener">${label}</a>`;
+  app.innerHTML = `<article class="wrap cvp ecp">
+    <section class="ecp-hero">
+      <div>
+        <div class="eyebrow">The LearningWorks Ecosystem</div>
+        <h1>One System for Lasting Change</h1>
+        <p>Professional learning and coaching come first. The tools mirror and support that work, from district strategy to the daily work of every classroom.</p>
+        <div class="ecp-actions">${pdfBtn("Download the Ecosystem (PDF) ↓")}<a class="ecp-ghost" href="#ecp-journey" id="ecpJump">Follow one lesson</a></div>
+      </div>
+      ${ecoWheelSVG()}
+    </section>
+
+    <section>
+      <div class="sec-head"><div class="eyebrow">Why it matters</div><h2>Closing the gap</h2></div>
+      <p class="ecp-gap-intro">What we say will happen in classrooms and what actually happens are not always the same. The tools are built to close that gap.</p>
+      <div class="ecp-gap">
+        <div class="side"><div class="lab" style="color:#C2661C">Intended</div><b>Design Studio <span class="ecp-soon">Coming in 2027</span></b><span>Teachers plan units with backward design.</span></div>
+        <div class="mid"><b>The gap</b><span>Look for the gaps in between, and plan the next move.</span></div>
+        <div class="side"><div class="lab" style="color:var(--blue)">Enacted</div><b>ClassVoice</b><span>Record the lesson and see what actually happened.</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><div class="eyebrow">The tools</div><h2>How each part works</h2></div>
+      <p class="ecp-gap-intro">Each tool supports a different part of the system, and they work best together.</p>
+      <div class="ecp-tools">
+        <div class="ecp-tool ecp-dash">
+          <div><div class="lab">For school &amp; district leaders</div><h3>The Dashboard</h3><p>Plan for systemic change and make the plan visible to everyone. Schools and districts plan for the whole wheel.</p></div>
+          <div class="ecp-tiles">${tile("Goals","What do you want to achieve?")}${tile("Objectives","Daily, weekly, monthly actions")}${tile("Measures","How will you know it is working?")}${tile("Documentation","Collect evidence in one place")}</div>
+        </div>
+        <div class="ecp-tool ecp-ds">
+          <div><div class="lab">For teachers · Start here</div><h3>Design Studio <span class="ecp-soon">Coming in 2027</span></h3></div>
+          <div><p>Design whole units using backward design, with every component in place. Then Pre-Check individual lessons as you go.</p><p style="margin-top:10px;font-weight:800">Designed to connect with ClassVoice.</p></div>
+        </div>
+        <div class="ecp-tool ecp-cv" style="background:#EAF4FC">
+          <div class="head"><h3>ClassVoice</h3><span>Feedback for every member of the system</span></div>
+          <div class="ecp-cv-cols">
+            <div class="ecp-cv-col"><div class="lab">For teachers</div>
+              <b>1. Pre-Check your plan</b><span>Quick feedback on a lesson or lesson sequence, aligned to AMT and the Engagement Blueprint.</span>
+              <b>2. Record your class</b><span>Feedback on classroom discourse: Who is talking? How? To whom? Are students talking to each other?</span>
+              <div class="ecp-callout">${arrowSm}See the gap between the intended and the enacted lesson.</div></div>
+            <div class="ecp-cv-col"><div class="lab">For coaches and principals</div>
+              <b>Record feedback sessions</b><span>Get feedback on the discourse in your conversations with teachers.</span>
+              <b>Grow as a leader</b><span>Ask better questions and structure conversations so every session moves practice forward.</span>
+              <div class="ecp-pills"><span>Principals: instructional leadership</span><span>Coaches: coaching moves</span></div></div>
+          </div>
+          <a class="ecp-more" href="#classvoice" data-go="classvoice">See everything ClassVoice does →</a>
+        </div>
+        <div class="ecp-tool ecp-ex">
+          <div class="head"><h3>The Exchange</h3><span>Virtual support for all of it. Always free.</span></div>
+          <p style="margin-top:6px">The foundation under all of it. You are here.</p>
+          <div class="ecp-tiles four">${tile("Stories","From real schools","stories")}${tile("Resources","How do you do this?","resources")}${tile("Tutorials","Step-by-step guidance","resources")}${tile("Handouts","Ready to use and share","resources")}</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ecp-journey" style="scroll-margin-top:90px">
+      <div class="sec-head"><div class="eyebrow">How the layers connect</div><h2>One lesson's journey</h2></div>
+      <p class="ecp-gap-intro">One improvement cycle, followed by one lesson. Choose a step to see what happens.</p>
+      <div class="ecp-phases">${["Design","Teach and Capture","Analyze","Monitor","Improve"].map(x=>`<span class="ph">${x}</span>`).join('<span class="ar">→</span>')}</div>
+      <p class="ecp-cycle">${cycle}Each cycle starts from what the last one learned, at every layer of the school.</p>
+      <div class="ecp-journey">
+        <div class="ecp-steps" role="tablist" aria-label="Steps in one lesson's journey">${ECO_STEPS.map((s,i)=>`<button role="tab" data-i="${i}" aria-selected="${i===0}"><span class="n">${i+1}</span>${s[0]}</button>`).join("")}</div>
+        <div class="ecp-panel" id="ecpPanel" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="ecp-close">
+      <h2>One lesson. One shared language. Every layer.</h2>
+      <div><p>Teachers, coaches, principals, and district leaders all look at the same work through AMT and the Engagement Blueprint.</p>${pdfBtn("Download the Ecosystem (PDF) ↓")}</div>
+    </section>
+  </article>`;
+  const panel=document.getElementById("ecpPanel"), btns=[...document.querySelectorAll(".ecp-steps button")];
+  const show=i=>{
+    const [name,text,tools]=ECO_STEPS[i];
+    btns.forEach((b,j)=>b.setAttribute("aria-selected",String(j===i)));
+    panel.innerHTML=`<div class="big">${i+1}</div><h3>${name}</h3><p>${text}</p><div class="ecp-chips">${tools.map(([k,t])=>`<span class="ecp-chip ${k}">${t}</span>`).join("")}</div>
+      <div class="ecp-nav"><button type="button" data-d="-1" ${i===0?"disabled":""}>← Back</button><button type="button" data-d="1" ${i===ECO_STEPS.length-1?"disabled":""}>Next step →</button></div>`;
+    panel.querySelectorAll(".ecp-nav button").forEach(b=>b.addEventListener("click",()=>show(i+ +b.dataset.d)));
+  };
+  btns.forEach(b=>b.addEventListener("click",()=>{ show(+b.dataset.i); const r=panel.getBoundingClientRect(); if(r.top<0||r.bottom>innerHeight) panel.scrollIntoView({behavior:"smooth",block:"center"}); }));
+  show(0);
+  document.getElementById("ecpJump").addEventListener("click",e=>{e.preventDefault();document.getElementById("ecp-journey").scrollIntoView({behavior:"smooth"});});
+}
 function renderClassVoice(){
   const vid = ytId(CV_VIDEO);
   const step = (ic,bg,fg,name,text) => `<div class="cvp-step"><div class="ic" style="background:${bg};color:${fg}">${CV_ICONS[ic]}</div><b>${name}</b><span>${text}</span></div>`;
@@ -1424,7 +1625,7 @@ function renderClassVoice(){
       <div>
         <img class="cvp-logo" src="classvoice-logo.png" alt="ClassVoice: Your Mirror for Meaningful Dialogue">
         <p>ClassVoice gives feedback on your lessons before you teach and on classroom dialogue while you teach. It is built for students, teachers, coaches, and principals.</p>
-        <a class="cvp-btn" href="#cvp-form" id="cvpJump">Bring ClassVoice to your school ↓</a>
+        <div class="ecp-actions" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><a class="cvp-btn" href="#cvp-form" id="cvpJump">Bring ClassVoice to your school ↓</a><a class="ecp-ghost" id="cvpOnePager" href="docs/ClassVoice-One-Pager.pdf" target="_blank" rel="noopener" hidden>Download the one-pager (PDF) ↓</a></div>
       </div>
       <div class="cvp-video">${vid
         ? `<div class="player yt-wrap" id="ytwrap"><div class="yt-frame"><div id="yt"></div></div><div class="yt-cover" aria-hidden="true"><div class="cover real"><img src="covers/73-ClassVoice-Overview.png" alt=""></div><span class="yt-play"></span></div></div>`
@@ -1486,6 +1687,7 @@ function renderClassVoice(){
 
     <p class="cvp-privacy">${CV_ICONS.lock}Recordings are private, and students are never identified.</p>
   </article>`;
+  fetch("docs/ClassVoice-One-Pager.pdf",{method:"HEAD"}).then(r=>{ if(r.ok){ const a=document.getElementById("cvpOnePager"); if(a) a.hidden=false; } }).catch(()=>{});
   if(vid) mountVideo({video:vid, link:CV_VIDEO, title:"ClassVoice overview", img:"covers/73-ClassVoice-Overview.png"});
   document.getElementById("cvpJump").addEventListener("click", e=>{ e.preventDefault(); document.getElementById("cvp-form").scrollIntoView({behavior:"smooth"}); setTimeout(()=>document.querySelector('#cvpForm input[name="Name"]').focus({preventScroll:true}),600); });
   const form = document.getElementById("cvpForm"), err = document.getElementById("cvpErr"), btn = document.getElementById("cvpSubmit");
@@ -1526,7 +1728,7 @@ function renderAbout(){
     <div class="eyebrow">About the Exchange</div>
     <h1>Learning from one another</h1>
     <p>The LearningWorks Exchange makes student-centered change visible. <strong>Stories</strong> show the work brought to life: teachers, leaders, and students rethinking traditional practice. <strong>Resources</strong> show how to do the work yourself. Everything here is free, and no account is needed.</p>
-    <p class="eco-line">See how all the pieces fit together: <a href="docs/LearningWorks-Ecosystem.pdf" target="_blank" rel="noopener">Download the LearningWorks Ecosystem (PDF)</a></p>
+    <p class="eco-line">See how all the pieces fit together: <a href="#ecosystem" data-go="ecosystem">Explore the LearningWorks Ecosystem</a></p>
   </section>
   <section class="wrap about-sec">
     <h2>Who we are</h2>
@@ -3538,8 +3740,8 @@ function renderVoices(){
 }
 
 /* ---------- routing ---------- */
-const PAGES = {"":()=>renderLibrary("stories"), stories:()=>renderLibrary("stories"), resources:()=>renderLibrary("resources"), leaders:renderLeaders, voices:renderVoices, about:renderAbout, classvoice:renderClassVoice};
-const NAV_FOR = {"":"home", stories:"home", resources:"home", leaders:"leaders", voices:"voices", about:"about", classvoice:"leaders"};
+const PAGES = {"":()=>renderLibrary("stories"), stories:()=>renderLibrary("stories"), resources:()=>renderLibrary("resources"), leaders:renderLeaders, voices:renderVoices, about:renderAbout, classvoice:renderClassVoice, ecosystem:renderEcosystem};
+const NAV_FOR = {"":"home", stories:"home", resources:"home", leaders:"leaders", voices:"voices", about:"about", classvoice:"leaders", ecosystem:"leaders"};
 function go(hash){ if(location.hash.slice(1)!==hash){ location.hash = hash; } else route(); }
 function route(){
   clearInterval(hintTimer); clearInterval(proofTimer);
@@ -3558,7 +3760,7 @@ function route(){
   if(!["","stories","resources"].includes(h) && !app.querySelector(".end-nav")){
     app.insertAdjacentHTML("beforeend", `<div class="wrap"><nav class="end-nav"><span></span><a class="back" href="#resources" data-go="resources">Browse all stories and resources \u2192</a></nav></div>`);
   }
-  const PAGE_NAMES = {"":"Home", stories:"Stories", resources:"Resources", leaders:"For Leaders & Coaches", voices:"Voices", about:"About", classvoice:"ClassVoice"};
+  const PAGE_NAMES = {"":"Home", stories:"Stories", resources:"Resources", leaders:"For Leaders & Coaches", voices:"Voices", about:"About", classvoice:"ClassVoice", ecosystem:"LearningWorks Ecosystem"};
   const gcTitle = PAGE_NAMES[h] !== undefined ? PAGE_NAMES[h] : c ? "Collection: "+c.title : bySlug[h] ? "Story: "+bySlug[h].title : resBySlug[h] ? "Resource: "+resBySlug[h].title : (h.startsWith("school-") && schoolBySlug(h.slice(7))) ? "School: "+schoolBySlug(h.slice(7)).name : "Home";
   gcCount({path: "/" + (PAGES[h]||c||bySlug[h]||resBySlug[h]||(h.startsWith("school-")&&schoolBySlug(h.slice(7))) ? h : ""), title: gcTitle});
   document.querySelectorAll("nav.main a").forEach(a=>a.classList.toggle("on", a.dataset.nav===navKey));
