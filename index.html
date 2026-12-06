@@ -1036,7 +1036,7 @@ function buildData(rows){
     let subDistrict = "";
     parts = parts.map((x,i)=>{ const m = i>0 && x.match(/^(?:community school\s*)?(?:district|d)\s*#?\s*(\d+)$/i); if(m){ subDistrict = "District "+(+m[1]); return subDistrict; } return x; });
     const schoolName = parts.slice(1).find(x=>x!==subDistrict) || "";
-    const base = {title:get(r,"Title"), link:localPdf(get(r,"Primary Link")), related:get(r,"Related Content"), notes:get(r,"Additional Context"), slides:get(r,"Slides Link"), summary:get(r,"Short Summary"),
+    const base = {title:get(r,"Title"), link:localPdf(get(r,"Primary Link")), related:get(r,"Related Content"), notes:get(r,"Additional Context"), slides:(NO_SLIDES.has(get(r,"Title").trim().toLowerCase())?"":get(r,"Slides Link")), summary:get(r,"Short Summary"),
       grades, subjects:subjectsRaw.map(nice), focus:focusRaw.map(nice), places:parts, org:parts[0]||"", school:schoolName, subDistrict: subDistrict ? `${parts[0]==="New York City Public Schools"?"NYC ":""}${subDistrict}` : "",
       img: imgPath(get(r,"Featured Image URL")) || COVER_BY_TITLE[coverKey(get(r,"Title"))] || "",
       gradeLevels: parseGrades(get(r,"Grade Level"))};
@@ -1091,6 +1091,8 @@ const researchFor = r => RESEARCH.find(x=>x.slug===r.slug);
 const researchOf = st => RESEARCH.filter(x=>x.storySlugs.includes(st.slug));
 const WIGGINS_CREDIT = `<b>About the framework:</b> Acquisition, Meaning Making, Transfer was developed by Grant Wiggins. We are grateful for his work and credit it to him throughout this series.`;
 const RS_CREDIT = `Based on the original 2017 research of Leah McConaughey, Ed.D. and Paul Facteau, Ed.D.`;
+/* Resources whose slides repeat the resource itself, so the slides are not shown */
+var NO_SLIDES = new Set(["engagement blueprint"]);
 const COLLECTIONS = [
  {id:"new-to-this-work", title:"New to This Work", tag:"Start Here", blurb:"Small, doable first steps from teachers who started where you are", tone:"sage", icon:"sprout",
   stories:["getting-back-to-the-classroom-i-wanted","stepping-back-so-students-can-step-up","a-small-shift-that-gets-students-thinking","less-telling-more-thinking","concept-before-content","they-already-knew-more-than-i-thought"]},
@@ -1868,13 +1870,13 @@ function renderCollection(c){
     ${sib?`<a class="other-path" href="#c-${sib.id}" data-coll="${sib.id}">${c.series?"Learning with colleagues?":"Learning on your own?"} Try <b>${esc(sib.title)}</b> →</a>`:""}
     ${c.fb?proofHTML(FEEDBACK[c.fb]):""}
     ${c.rotQuotes?rotHTML(c):""}
-    ${TESTIMONIALS.some(t=>(t.colls||[]).includes(c.id))?rowHTML("coll-voices","What educators say","",TESTIMONIALS.filter(t=>(t.colls||[]).includes(c.id)).map(t=>testimonialHTML(t,true)).join("")):""}
     ${list.length?`<div class="grid">${list.map(cardHTML).join("")}</div>`:""}
     ${rlist.length?(SERIES_QUESTIONS[c.id]
       ? `<div class="part-grid">${rlist.map((r,i)=>partCardHTML(r,i,Math.max(rlist.length,Object.keys(SERIES_QUESTIONS[c.id]).length),SERIES_QUESTIONS[c.id][i+1]||[],c)).join("")}</div>`
       : c.id==="watching-yourself-teach" ? `<div class="res-try"><div class="tryit-grid">${rlist.map(resourceHTML).join("")}</div>${recordHTML()}</div>`
       : `<div class="tryit-grid">${rlist.map(resourceHTML).join("")}</div>`):""}
     ${c.id==="watching-yourself-teach"&&!rlist.length?recordHTML():""}
+    ${TESTIMONIALS.some(t=>(t.colls||[]).includes(c.id))?rowHTML("coll-voices","What educators say","",TESTIMONIALS.filter(t=>(t.colls||[]).includes(c.id)).map(t=>testimonialHTML(t,true)).join("")):""}
     ${c.note?`<div class="series-note small">${c.note}</div>`:""}
     ${c.schools?schoolsHTML():""}
     ${c.pdfs?`<div class="coll-pdfs">${c.pdfs.map(p=>`<section class="coll-pdf"><div class="coll-pdf-head"><div><h3>${esc(p.title)}</h3>${p.sub?`<p class="small">${esc(p.sub)}</p>`:""}</div><a class="open-res ghost" href="${esc(p.url)}" target="_blank" rel="noopener">Open PDF \u2197</a></div>${pdfViewHTML(p.url,p.title)}</section>`).join("")}</div>`:""}
