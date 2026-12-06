@@ -248,6 +248,12 @@ nav.main a.on{color:var(--navy)}
 .pdf-actions{display:flex;gap:12px;flex-wrap:wrap}
 .pdf-h{margin:8px 0 0;font-size:24px;font-weight:800}
 .open-res.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.pair-mini{display:flex;gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--navy);background:#fff}
+.pair-mini img{flex:none;width:112px;aspect-ratio:2/1;object-fit:cover;border-radius:8px}
+.pair-mini .pm-k{display:block;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:2px}
+.pair-mini b{display:block;font-size:15.5px;line-height:1.3}
+.pair-mini .pm-go{display:block;font-size:13.5px;font-weight:700;color:var(--muted);margin-top:3px}
+.pair-mini:hover{border-color:var(--orange)}.pair-mini:hover .pm-go{color:var(--blue)}
 .bp-mini{display:flex;gap:12px;align-items:flex-start;background:var(--sky);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--navy);margin-top:4px}
 .bp-mini .bp-ic{flex:none;width:38px;height:38px;border-radius:10px;background:#fff;display:grid;place-items:center;color:var(--blue)}
 .bp-mini .bp-ic svg{width:20px;height:20px}
@@ -1477,7 +1483,7 @@ function renderLibrary(tab){
     holder.querySelectorAll("#clear").forEach(c=>c.onclick = ()=>{ fState.stories=blank(F); save(); renderLibrary(); });
   }
   update();
-  if(tab==="resources"){ const rr = app.querySelector("#res-resources"); if(rr) setTimeout(()=>rr.scrollIntoView({block:"start"}),0); }
+  if(tab==="resources" && !libPlace){ const rr = app.querySelector("#res-resources"); if(rr) setTimeout(()=>rr.scrollIntoView({block:"start"}),0); }
 }
 
 /* ---------- LEADERS & COACHES ---------- */
@@ -3634,10 +3640,14 @@ function blueprintResHTML(item){
   if(!bp || bp===item || !mentionsBlueprint(item)) return "";
   return `<a class="bp-mini" href="${BLUEPRINT_PDF}" target="_blank" rel="noopener"><span class="bp-ic">${CICONS.book||CICONS.doc}</span><span><span class="bp-t">This ${bySlug[item.slug]===item?"story":"resource"} draws on the Engagement Blueprint.</span><b>Open the guide (PDF)&nbsp;↗</b></span></a>`;
 }
+/* Paired stories (Related Content names the other story's title or video link): a small link in the side column */
+function pairMiniHTML(s){
+  return pairedFor(s).slice(0,2).map(o=>`<a class="pair-mini" href="#${o.slug}" data-story="${o.slug}">${o.img?`<img src="${o.img}" alt="" loading="lazy">`:""}<span><span class="pm-k">Companion story</span><b>${esc(o.title)}</b><span class="pm-go">Watch the story →</span></span></a>`).join("");
+}
 /* Place the small Engagement Blueprint link beside the video or PDF (under the description); if the page has no side column, it sits where the old block was. */
 function placeBlueprint(item){
   const slot = app.querySelector("#bpSlot"); if(!slot) return;
-  const html = app.querySelector(`a.bp-link[href="${BLUEPRINT_PDF}"]`) ? "" : blueprintResHTML(item);
+  const html = (bySlug[item.slug]===item ? pairMiniHTML(item) : "") + (app.querySelector(`a.bp-link[href="${BLUEPRINT_PDF}"]`) ? "" : blueprintResHTML(item));
   const side = app.querySelector(".vid-side .side-text, .pdf-aside");
   if(html && side){ side.insertAdjacentHTML("beforeend", html); slot.remove(); }
   else slot.outerHTML = html;
@@ -3824,9 +3834,23 @@ function renderVoices(){
 const PAGES = {"":()=>renderLibrary("stories"), stories:()=>renderLibrary("stories"), resources:()=>renderLibrary("resources"), leaders:renderLeaders, voices:renderVoices, about:renderAbout, classvoice:renderClassVoice, ecosystem:renderEcosystem};
 const NAV_FOR = {"":"home", stories:"home", resources:"home", leaders:"leaders", voices:"voices", about:"about", classvoice:"leaders", ecosystem:"leaders"};
 function go(hash){ if(location.hash.slice(1)!==hash){ location.hash = hash; } else route(); }
+/* Remember where the visitor was on Home (Stories + Resources): page position and each row's sideways position.
+   Coming back from a story, resource, or collection returns them to that spot instead of the top. */
+const LIB_ROUTES = new Set(["","stories","resources"]);
+let lastRoute = null, libPlace = null;
+function saveLibPlace(){ libPlace = {y: window.scrollY, rows: [...app.querySelectorAll(".row")].map(r=>{ const t=r.querySelector(".track"); return [r.id, t?t.scrollLeft:0]; })}; }
+function restoreLibPlace(){
+  const pl = libPlace; if(!pl) return;
+  const apply = ()=>{ pl.rows.forEach(([id,x])=>{ const r=id&&document.getElementById(id); const t=r&&r.querySelector(".track"); if(t){ t.scrollLeft=x; t.dispatchEvent(new Event("scroll")); } }); window.scrollTo(0, pl.y); };
+  requestAnimationFrame(()=>{ apply(); setTimeout(apply, 60); });
+}
 function route(){
   clearInterval(hintTimer); clearInterval(proofTimer);
   const h = location.hash.slice(1);
+  if(lastRoute!==null && LIB_ROUTES.has(lastRoute) && !LIB_ROUTES.has(h)) saveLibPlace();
+  const returning = lastRoute!==null && !LIB_ROUTES.has(lastRoute) && LIB_ROUTES.has(h) && libPlace;
+  if(LIB_ROUTES.has(h) && !returning) libPlace = null;
+  lastRoute = h;
   const c = h.startsWith("c-") && COLLECTIONS.find(x=>"c-"+x.id===h);
   if(c) lastColl = c.id;
   if(PAGES[h]) lastColl = "";
@@ -3846,6 +3870,7 @@ function route(){
   gcCount({path: "/" + (PAGES[h]||c||bySlug[h]||resBySlug[h]||(h.startsWith("school-")&&schoolBySlug(h.slice(7))) ? h : ""), title: gcTitle});
   document.querySelectorAll("nav.main a").forEach(a=>a.classList.toggle("on", a.dataset.nav===navKey));
   window.scrollTo(0,0);
+  if(returning) restoreLibPlace();
 }
 document.addEventListener("click",e=>{
   const t = e.target.closest("[data-go],[data-coll],[data-story],[data-res]"); if(!t) return;
