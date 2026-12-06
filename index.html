@@ -1059,6 +1059,8 @@ function buildData(rows){
   });
   return {S,R};
 }
+/* Resources whose slides repeat the resource itself, so the slides are not shown */
+var NO_SLIDES = new Set(["engagement blueprint"]);
 let stories=[], resources=[];
 async function boot(){
   const app = document.getElementById("app");
@@ -1091,8 +1093,6 @@ const researchFor = r => RESEARCH.find(x=>x.slug===r.slug);
 const researchOf = st => RESEARCH.filter(x=>x.storySlugs.includes(st.slug));
 const WIGGINS_CREDIT = `<b>About the framework:</b> Acquisition, Meaning Making, Transfer was developed by Grant Wiggins. We are grateful for his work and credit it to him throughout this series.`;
 const RS_CREDIT = `Based on the original 2017 research of Leah McConaughey, Ed.D. and Paul Facteau, Ed.D.`;
-/* Resources whose slides repeat the resource itself, so the slides are not shown */
-var NO_SLIDES = new Set(["engagement blueprint"]);
 const COLLECTIONS = [
  {id:"new-to-this-work", title:"New to This Work", tag:"Start Here", blurb:"Small, doable first steps from teachers who started where you are", tone:"sage", icon:"sprout",
   stories:["getting-back-to-the-classroom-i-wanted","stepping-back-so-students-can-step-up","a-small-shift-that-gets-students-thinking","less-telling-more-thinking","concept-before-content","they-already-knew-more-than-i-thought"]},
