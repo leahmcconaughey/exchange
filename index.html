@@ -555,7 +555,8 @@ a.sm-open{text-decoration:none}
 .yt-frame,.yt-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .yt-cover{position:absolute;inset:0;pointer-events:none;transition:opacity .35s ease;z-index:1}
 .yt-wrap.playing .yt-cover{opacity:0}
-.yt-wrap:not(.ready) .yt-cover{pointer-events:auto;cursor:progress}
+.yt-wrap:not(.playing) .yt-cover{pointer-events:auto;cursor:pointer}
+.yt-wrap:not(.ready) .yt-cover{cursor:progress}
 .place.soon{cursor:default}
 .place.soon span{color:var(--muted);font-weight:600}
 .field{position:relative}
@@ -1997,22 +1998,36 @@ function loadYT(){
 }
 function mountVideo(s){
   const wrap = document.getElementById("ytwrap");
+  /* The video always plays here on the Exchange, never on YouTube.
+     The cover takes the first click and starts the player itself, so a click on the play button
+     can never land on YouTube's own "Watch on YouTube" logo underneath it. */
+  let player = null, wantPlay = false;
   const fallback = ()=>{
     if(!document.body.contains(wrap)) return;
-    wrap.outerHTML = `<a class="player" href="${esc(s.link)}" target="_blank" rel="noopener">${coverHTML(s)}${s.img&&NO_PLAY_COVER.test(s.img)?'<span class="yt-play"></span>':""}</a>`;
+    const f = wrap.querySelector(".yt-frame");
+    f.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${s.video}?rel=0&playsinline=1${wantPlay?"&autoplay=1":""}" title="${esc(s.title||"Video")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>`;
+    wrap.classList.add("ready","playing");
   };
+  const cover = wrap && wrap.querySelector(".yt-cover");
+  if(cover) cover.addEventListener("click", e=>{
+    e.preventDefault(); e.stopPropagation();
+    if(player && wrap.classList.contains("ready") && player.playVideo){ player.playVideo(); wrap.classList.add("playing"); }
+    else wantPlay = true;
+  });
+  const slow = setTimeout(()=>{ if(!player) fallback(); }, 10000);
   loadYT().then(YT=>{
-    if(!document.body.contains(wrap)) return;
-    new YT.Player("yt", {
+    clearTimeout(slow);
+    if(!document.body.contains(wrap) || wrap.querySelector("iframe")) return;
+    player = new YT.Player("yt", {
       host: "https://www.youtube-nocookie.com",
       videoId: s.video, width: "100%", height: "100%",
       playerVars: {rel:0, playsinline:1, modestbranding:1},
       events: {
-        onReady: ()=>wrap.classList.add("ready"),
+        onReady: ()=>{ wrap.classList.add("ready"); if(wantPlay){ player.playVideo(); wrap.classList.add("playing"); } },
         onStateChange: e=>{ if(e.data===1 || e.data===3){ if(!wrap.classList.contains("playing")) gcCount({path:"Video play: "+s.title, title:s.slug||"", event:true}); wrap.classList.add("playing"); } }
       }
     });
-  }).catch(fallback);
+  }).catch(()=>{ clearTimeout(slow); fallback(); });
 }
 /* ---------- Meaning Making 101 tutorial series ----------
    Keyed by tutorial title. Companion videos are matched to Exchange stories by their
