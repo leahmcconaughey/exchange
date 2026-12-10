@@ -194,6 +194,7 @@ nav.main a.on{color:var(--navy)}
 .tab{font-size:clamp(28px,4vw,40px);font-weight:800;text-decoration:none;color:var(--muted);padding:4px 18px 10px 0;margin-bottom:-2px;border-bottom:4px solid transparent;display:flex;align-items:baseline;gap:8px}
 .tab em{font-style:normal;font-size:15px;font-weight:700;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:1px 9px;color:var(--muted)}
 .tab.on{color:var(--navy);border-bottom-color:var(--orange)}
+.vid-tabs{margin:6px 0 18px}.vid-tabs .tab{font:inherit;font-size:clamp(20px,2.4vw,26px);font-weight:800;background:none;border:0;border-bottom:4px solid transparent;cursor:pointer;color:var(--muted);padding:4px 22px 10px 0}.vid-tabs .tab.on{color:var(--navy);border-bottom-color:var(--orange)}
 .tab.on em{background:var(--navy);border-color:var(--navy);color:#fff}
 .tab-desc{color:var(--muted);font-size:17px;margin:14px 0 0;max-width:62ch}
 .selects{grid-template-columns:repeat(var(--cols,5),minmax(0,1fr))}
@@ -1054,7 +1055,7 @@ function buildData(rows){
       let sLine = spec ? nice(spec) : subjectsRaw.slice(0,2).map(nice).join(" & ");
       if(!sLine){ const f = focusRaw.find(x=>!["meaning making","engagement blueprint","student voice"].includes(x)); sLine = f ? nice(f) : "Leadership"; }
       S.push({...base, areas:areasOf(base.focus), pathway, slug:slug(base.title), label: student?"STUDENT VOICE":coaching?"COACHING STORY":pathway.toUpperCase()+" STORY",
-        gLine, sLine, template:TEMPLATES[i%TEMPLATES.length], icon:pickIcon(subjectsRaw, focusRaw, pathway), video:ytId(base.link),
+        gLine, sLine, template:TEMPLATES[i%TEMPLATES.length], icon:pickIcon(subjectsRaw, focusRaw, pathway), video:ytId(base.link), videos:(base.link||"").split(/\s*;\s*/).map(ytId).filter(Boolean), link:(base.link||"").split(/\s*;\s*/)[0],
         allTags:[...grades,...base.subjects,...base.focus]});
     }
   });
@@ -1956,12 +1957,34 @@ function guideHTML(s){
     <div class="pdf-side"><div class="pdf-main">${pdfViewHTML(g.pdf,"Facilitator guide")}</div>
     <aside class="pdf-aside"><p class="desc">${esc(g.blurb)}</p><div class="pdf-actions side-actions"><a class="open-res" href="${esc(g.pdf)}" download>Download the guide \u2193</a><a class="open-res ghost" href="${esc(g.pdf)}" target="_blank" rel="noopener">Open in a new tab \u2197</a></div></aside></div>${g.also?`<div class="mats" style="margin-top:18px"><div class="eyebrow">How should students share out? Use these with the guide</div><div class="mats-grid">${g.also.map(([t,u])=>`<a class="mat" href="${esc(u)}" target="_blank" rel="noopener"><span class="mat-ic" aria-hidden="true">\u2197</span><span><b>${esc(t)}</b><small>One-pager \u00B7 PDF</small></span></a>`).join("")}</div></div>`:""}</section>`;
 }
+/* A story with two videos in its Primary Link (separated by ;) shows them under tabs.
+   Tab names by story title; any other two-video story gets Part 1 / Part 2. */
+const VIDEO_TABS = [
+  {match:/two sides of sharod/i, names:["The Student","The Entrepreneur"]},
+];
+function vidTabNames(s){ const t = VIDEO_TABS.find(x=>x.match.test(s.title)); return s.videos.map((_,i)=> t&&t.names[i] || `Part ${i+1}`); }
+function vidTabsHTML(s){
+  if(!s.videos || s.videos.length<2) return "";
+  return `<div class="tabs vid-tabs" role="tablist" aria-label="Videos in this story">${vidTabNames(s).map((n,i)=>`<button type="button" role="tab" class="tab${i?"":" on"}" aria-selected="${!i}" data-v="${i}">${esc(n)}</button>`).join("")}</div>`;
+}
+function wireVidTabs(s){
+  if(!s.videos || s.videos.length<2) return;
+  app.querySelectorAll(".vid-tabs .tab").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.v; if(b.classList.contains("on")) return;
+    app.querySelectorAll(".vid-tabs .tab").forEach(x=>{const on=x===b; x.classList.toggle("on",on); x.setAttribute("aria-selected",on);});
+    const old=document.getElementById("ytwrap");
+    old.outerHTML=`<div class="player yt-wrap" id="ytwrap"><div class="yt-frame"><div id="yt"></div></div><div class="yt-cover" aria-hidden="true">${coverHTML(s)}</div></div>`;
+    const v={...s, video:s.videos[i], title:s.title+" ("+vidTabNames(s)[i]+")"};
+    mountVideo(v);
+    const w=document.getElementById("ytwrap"); w.querySelector(".yt-cover").click();
+  });
+}
 function renderStory(s){
   const inColls = COLLECTIONS.filter(c=>c.stories.includes(s.slug));
   app.innerHTML = `<article class="wrap story">
     ${fromCollHTML(s, true, `<a class="back" href="#stories" data-go="stories">← Back to Stories</a>`)}
     <h1>${esc(s.title)}</h1>
-    <div class="vid-side">${s.video?`<div class="player yt-wrap" id="ytwrap"><div class="yt-frame"><div id="yt"></div></div><div class="yt-cover" aria-hidden="true">${coverHTML(s)}</div></div>`:`<a class="player" href="${esc(s.link)}" target="_blank" rel="noopener">${coverHTML(s)}</a>`}<div class="side-text"><p class="desc">${esc(s.summary)}</p><div class="where">${esc(s.places.slice().reverse().join(" · "))}</div></div></div>
+    ${vidTabsHTML(s)}<div class="vid-side">${s.video?`<div class="player yt-wrap" id="ytwrap"><div class="yt-frame"><div id="yt"></div></div><div class="yt-cover" aria-hidden="true">${coverHTML(s)}</div></div>`:`<a class="player" href="${esc(s.link)}" target="_blank" rel="noopener">${coverHTML(s)}</a>`}<div class="side-text"><p class="desc">${esc(s.summary)}</p><div class="where">${esc(s.places.slice().reverse().join(" · "))}</div></div></div>
     ${s.video && CHAPTERS[chapKey(s.title)] ? chaptersHTML({chapters:CHAPTERS[chapKey(s.title)]}, `https://www.youtube.com/embed/${s.video}?rel=0`) : ""}
     ${notesHTML(s)}
     ${guideHTML(s)}
@@ -1976,6 +1999,7 @@ function renderStory(s){
   wireRows(app);
   app.querySelectorAll("button.chip").forEach(b=>b.onclick=()=>tagToFilter(b.dataset.tag));
   if(s.video) mountVideo(s);
+  wireVidTabs(s);
   mountPdfViews();
   if(s.video && CHAPTERS[chapKey(s.title)]) wireChapters(`https://www.youtube.com/embed/${s.video}?rel=0`);
 }
