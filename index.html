@@ -3434,10 +3434,16 @@ const RESOURCE_EXTRAS = {
   "content-gist-concept-card-sort": {head:"Print these for the session", items:[
     ["Content, Gist, Concept Cut-Apart Cards","docs/Content-Gist-Concept-Cards.pdf","Part 1 cards, printed by grade band"],
     ["High-Cognitive Prompt Cut-Apart Cards","docs/High-Cognitive-Prompt-Cards.pdf","Part 2 cards, printed by grade band"],
-    ["Facilitator Answer Key","docs/Content-Gist-Concept-Answer-Key.pdf","Answers for Parts 1 and 2"]]}
+    ["Facilitator Answer Key","docs/Content-Gist-Concept-Answer-Key.pdf","Answers for Parts 1 and 2"]]},
+  /* view: a one-page PDF shown on the page with a download button */
+  "the-altmodel": {view:{head:"The model at a glance", title:"The ALTmodel: Authentic Learning with Technology", pdf:"docs/The-ALTmodel-Authentic-Learning-with-Technology.pdf",
+    blurb:"One page that puts learning and technology on the same map. Across the bottom: acquisition, meaning making, and transfer. Up the side: the four levels of technology use, from substitution to redefinition. The further a task moves toward transfer, the more authentic it becomes."}}
 };
 function extrasHTML(r){
   const x = RESOURCE_EXTRAS[r.slug.replace(/^r-/,"")]; if(!x) return "";
+  if(x.view){ const v=x.view; return `<section class="guide-sec"><div class="eyebrow orange">${esc(v.head)}</div><h2>${esc(v.title)}</h2>
+    <div class="pdf-side"><div class="pdf-main">${pdfViewHTML(v.pdf, v.title)}</div>
+    <aside class="pdf-aside"><p class="desc">${esc(v.blurb)}</p><div class="pdf-actions side-actions"><a class="open-res" href="${esc(v.pdf)}" download>Download (PDF) \u2193</a><a class="open-res ghost" href="${esc(v.pdf)}" target="_blank" rel="noopener">Open in a new tab \u2197</a></div></aside></div></section>`; }
   return `<section class="mats"><div class="eyebrow">${esc(x.head)}</div><div class="mats-grid">${x.items.map(([t,u,n])=>`<a class="mat" href="${esc(u)}" download><span class="mat-ic" aria-hidden="true">\u2193</span><span><b>${esc(t)}</b><small>${esc(n)} \u00B7 PDF</small></span></a>`).join("")}</div></section>`;
 }
 function materialsHTML(c, i){
