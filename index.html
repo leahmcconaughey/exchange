@@ -408,6 +408,13 @@ a.sm-open{text-decoration:none}
 .sp-toppdf .tp-ic{flex:none;width:42px;height:42px;border-radius:10px;background:#fff;color:var(--navy);display:grid;place-items:center}.sp-toppdf .tp-ic svg{width:22px;height:22px}
 .sp-toppdf b{display:block;font-size:18px}.sp-toppdf small{display:block;font-size:14px;opacity:.85;margin-top:2px}
 .sp-toppdf:hover{background:var(--blue)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start;margin-top:6px}
+.duo-k{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.duo-img{display:block;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(5,65,91,.10)}
+.duo-img img{display:block;width:100%;height:auto}.duo-img:hover{border-color:var(--blue)}
+.duo-under{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-top:18px}
+.duo-under .desc{margin:0;max-width:640px}.duo-under .pdf-actions{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
 .fps-arc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0 12px}
 .fps-step{background:var(--beige);border-radius:12px;padding:12px 14px}.fps-step span{display:block;font-size:12px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}.fps-step b{font-size:15.5px}
 .fps-step.now{background:var(--sky)}.fps-step.next{background:#fff;border:2px dashed var(--orange)}
@@ -3541,6 +3548,16 @@ function renderSchool(sc){
   app.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{ const el = document.getElementById(b.dataset.jump); if(el) el.scrollIntoView({behavior:"smooth", block:"start"}); });
   if(app.querySelector(".row")) wireRows(app);
 }
+/* A one-page model shown beside the slideshow at the top of a resource page (RESOURCE_EXTRAS view with top:true) */
+const topModel = r => { const x = RESOURCE_EXTRAS[r.slug.replace(/^r-/,"")]; return x && x.view && x.view.top ? x.view : null; };
+function duoHTML(r, slides){
+  const v = topModel(r);
+  return `<div class="duo">
+    <div class="duo-col"><div class="duo-k">The slideshow</div><div class="player slides"><iframe src="${esc(slides)}" title="${esc(r.title)} slideshow" allowfullscreen loading="lazy"></iframe></div></div>
+    <div class="duo-col"><div class="duo-k">${esc(v.head)}</div><a class="duo-img" href="${esc(v.pdf)}" target="_blank" rel="noopener" aria-label="Open ${esc(v.title)} (PDF)"><img src="${esc(v.img)}" alt="${esc(v.title)}: technology levels from substitution to redefinition, and learning from acquisition to meaning making to transfer, moving from less authentic to most authentic"></a></div>
+  </div>
+  <div class="duo-under"><p class="desc">${esc(r.summary)}</p><div class="pdf-actions"><a class="open-res" href="${esc(slidesFull(slides))}" target="_blank" rel="noopener">Open the slides full screen ↗</a><a class="open-res ghost" href="${esc(v.pdf)}" download>Download the model (PDF) ↓</a>${r.slides?`<a class="open-res ghost" href="${esc(slidesDownload(r.slides))}" ${/^https?:/i.test(r.slides)?`target="_blank" rel="noopener"`:"download"}>Download the slides ↓</a>`:""}</div></div>`;
+}
 /* Extra printables shown on a resource page, matched by the resource's title */
 const RESOURCE_EXTRAS = {
   "content-gist-concept-card-sort": {head:"Print these for the session", items:[
@@ -3548,11 +3565,12 @@ const RESOURCE_EXTRAS = {
     ["High-Cognitive Prompt Cut-Apart Cards","docs/High-Cognitive-Prompt-Cards.pdf","Part 2 cards, printed by grade band"],
     ["Facilitator Answer Key","docs/Content-Gist-Concept-Answer-Key.pdf","Answers for Parts 1 and 2"]]},
   /* view: a one-page PDF shown on the page with a download button */
-  "the-altmodel": {view:{head:"The model at a glance", title:"The ALTmodel: Authentic Learning with Technology", pdf:"docs/The-ALTmodel-Authentic-Learning-with-Technology.pdf",
+  "the-altmodel": {view:{top:true, img:"covers/altmodel-graphic.png", head:"The model at a glance", title:"The ALTmodel: Authentic Learning with Technology", pdf:"docs/The-ALTmodel-Authentic-Learning-with-Technology.pdf",
     blurb:"One page that puts learning and technology on the same map. Across the bottom: acquisition, meaning making, and transfer. Up the side: the four levels of technology use, from substitution to redefinition. The further a task moves toward transfer, the more authentic it becomes."}}
 };
 function extrasHTML(r){
   const x = RESOURCE_EXTRAS[r.slug.replace(/^r-/,"")]; if(!x) return "";
+  if(x.view && x.view.top) return "";
   if(x.view){ const v=x.view; return `<section class="guide-sec"><div class="eyebrow orange">${esc(v.head)}</div><h2>${esc(v.title)}</h2>
     <div class="pdf-side"><div class="pdf-main">${pdfViewHTML(v.pdf, v.title)}</div>
     <aside class="pdf-aside"><p class="desc">${esc(v.blurb)}</p><div class="pdf-actions side-actions"><a class="open-res" href="${esc(v.pdf)}" download>Download (PDF) \u2193</a><a class="open-res ghost" href="${esc(v.pdf)}" target="_blank" rel="noopener">Open in a new tab \u2197</a></div></aside></div></section>`; }
@@ -3934,7 +3952,8 @@ function renderResource(r){
     ${sr?statLineHTML(FEEDBACK[sr.s]):""}
     ${embed&&side?`<div class="vid-side">${resPlayerHTML(r, embed)}<div class="side-text"><p class="desc">${esc(r.summary)}</p>${pdf||r.slides?`<div class="pdf-actions side-actions">${pdf?`<a class="open-res" href="${esc(pdfLink)}" download>Download the quick guide ↓</a>`:""}${r.slides?`<a class="open-res ghost" href="${esc(slidesDownload(r.slides))}" ${/^https?:/i.test(r.slides)?`target="_blank" rel="noopener"`:"download"}>Download the video slides ↓</a>`:""}</div>`:""}</div></div>`:""}
     ${embed&&!side?resPlayerHTML(r, embed):""}
-    ${slides?`<div class="pdf-side"><div class="pdf-main"><div class="player slides"><iframe src="${esc(slides)}" title="${esc(r.title)} slideshow" allowfullscreen loading="lazy"></iframe></div></div>
+    ${slides&&topModel(r)?duoHTML(r, slides):""}
+    ${slides&&!topModel(r)?`<div class="pdf-side"><div class="pdf-main"><div class="player slides"><iframe src="${esc(slides)}" title="${esc(r.title)} slideshow" allowfullscreen loading="lazy"></iframe></div></div>
       <aside class="pdf-aside"><p class="desc">${esc(r.summary)}</p><div class="pdf-actions side-actions"><a class="open-res" href="${esc(slidesFull(slides))}" target="_blank" rel="noopener">Open full screen \u2197</a>${r.slides?`<a class="open-res ghost" href="${esc(slidesDownload(r.slides))}" ${/^https?:/i.test(r.slides)?`target="_blank" rel="noopener"`:"download"}>Download the slides \u2193</a>`:""}</div></aside></div>`:""}
     ${(embed||slides)?nextUpHTML(q):""}
     ${early?chapBlock+linkBlock:""}
