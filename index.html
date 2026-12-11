@@ -403,6 +403,10 @@ a.sm-open{text-decoration:none}
 .on-page a{color:var(--blue);font-weight:800;text-decoration:none}.on-page a:hover{text-decoration:underline}
 .on-page .op-dot{color:var(--muted)}
 [data-nav]{scroll-margin-top:24px}
+.sp-toppdf{display:inline-flex;align-items:center;gap:14px;margin-top:16px;background:var(--navy);color:#fff;text-decoration:none;border-radius:14px;padding:14px 22px 14px 16px}
+.sp-toppdf .tp-ic{flex:none;width:42px;height:42px;border-radius:10px;background:#fff;color:var(--navy);display:grid;place-items:center}.sp-toppdf .tp-ic svg{width:22px;height:22px}
+.sp-toppdf b{display:block;font-size:18px}.sp-toppdf small{display:block;font-size:14px;opacity:.85;margin-top:2px}
+.sp-toppdf:hover{background:var(--blue)}
 .fps-arc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0 12px}
 .fps-step{background:var(--beige);border-radius:12px;padding:12px 14px}.fps-step span{display:block;font-size:12px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}.fps-step b{font-size:15.5px}
 .fps-step.now{background:var(--sky)}.fps-step.next{background:#fff;border:2px dashed var(--orange)}
@@ -2293,13 +2297,13 @@ const SCHOOLS = [
  parts:["Learning and Instruction","Technology","Mastery-Based Grading","Flexible Time, Space, and Grouping","Community Alliance","Policy Shifts"],
  desc:"A 17-school district in a five-year partnership with LearningWorks to make learning more authentic and more student-centered in every classroom, from a five-school proof of concept to Level-Up in every building.",
  glance:{type:"Public school district, 17 schools", standout:"Five years from proof of concept to all 17 schools, designed so the district owns the work"},
- files:[["Farmington Transformation Snapshot","pdf","docs/Farmington-Transformation-Snapshot.pdf"]],
+ files:[],
+ topPdf:{label:"Open the Transformation Snapshot (PDF)", sub:"Two pages: the journey from 2022 to 2027, and what teachers said", url:"docs/Farmington-Transformation-Snapshot.pdf"},
  sections:[
   {h:"Overview", fn:"fpsOverview", items:[]},
   {h:"The journey at a glance", fn:"fpsJourney", items:[]},
   {h:"What educators said", fn:"fpsSaid", items:[]},
-  {h:"Stories from Farmington", fn:"fpsStories", items:[]},
-  {h:"The full snapshot", p:"Both pages of the Transformation Snapshot: the journey at a glance, and what we built toward and what teachers said.", items:[["Farmington Transformation Snapshot","Two pages \u00B7 2022\u20132027"]]}
+  {h:"Stories from Farmington", fn:"fpsStories", items:[]}
  ]
 },
 {
@@ -3511,14 +3515,14 @@ function renderSchool(sc){
     </section>`;
   app.innerHTML = `<article class="wrap story school-page">
     <a class="back" href="#c-school-models" data-coll="school-models">← Back to District and School Models</a>
-    <div class="coll-hero tone-sky"><span class="coll-icon">${CICONS.school}</span><div><div class="eyebrow">${sc.kind==="district"?"District Model":"School Model"}</div><h1>${esc(sc.name)}</h1><p>${esc(sc.desc)}</p></div></div>
+    <div class="coll-hero tone-sky"><span class="coll-icon">${CICONS.school}</span><div><div class="eyebrow">${sc.kind==="district"?"District Model":"School Model"}</div><h1>${esc(sc.name)}</h1><p>${esc(sc.desc)}</p>${sc.topPdf?`<a class="sp-toppdf" href="${esc(sc.topPdf.url)}" target="_blank" rel="noopener"><span class="tp-ic" aria-hidden="true">${CICONS.doc}</span><span><b>${esc(sc.topPdf.label)} \u2197</b><small>${esc(sc.topPdf.sub)}</small></span></a>`:""}</div></div>
     <section class="sp-glance" aria-label="At a glance">
       <div class="sp-glance-h">At a Glance</div>
       <dl>
         <div><dt>Where</dt><dd>${esc(sc.place)}</dd></div>
         <div><dt>${sc.kind==="district"?"District":"School"}</dt><dd>${esc(gl.type||sc.grades)}</dd></div>
         <div><dt>What stands out</dt><dd>${esc(gl.standout||"")}</dd></div>
-        <div><dt>On this page</dt><dd>${esc(countLine)}</dd></div>
+        ${countLine?`<div><dt>On this page</dt><dd>${esc(countLine)}</dd></div>`:""}
         <div class="sp-wide"><dt>Framework areas</dt><dd><div class="sm-tags">${sc.parts.map(p=>`<span>${esc(partLabel(p))}</span>`).join("")}</div></dd></div>
       </dl>
       ${secs.length>1?`<nav class="sp-jump" aria-label="Sections">${secs.map((x,n)=>`<button type="button" data-jump="sp-${n}">${esc(x.h)}</button>`).join("")}</nav>`:""}
