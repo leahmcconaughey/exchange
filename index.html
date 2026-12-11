@@ -398,6 +398,11 @@ a.sm-open{text-decoration:none}
 .sm-kind.k-video{background:#FDE3CB;color:#9a5a1c}.sm-kind.k-pdf{background:#DFF0E3;color:#2f6b45}
 .end-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:26px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
 .coll-lead{max-width:760px;margin:6px 0 22px;font-size:18px;line-height:1.6;color:var(--navy)}
+.on-page{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:-6px 0 18px;font-size:16px}
+.on-page .op-k{color:var(--muted);font-weight:700}
+.on-page a{color:var(--blue);font-weight:800;text-decoration:none}.on-page a:hover{text-decoration:underline}
+.on-page .op-dot{color:var(--muted)}
+[data-nav]{scroll-margin-top:24px}
 .ex-sec{margin:34px 0 26px}.ex-sec h2{margin:4px 0 8px}
 .ex-intro{font-size:18px;max-width:820px;margin:0 0 20px}
 .ex-photos{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,2.25fr);gap:18px;align-items:start}
@@ -1963,30 +1968,30 @@ const STORY_GUIDES = [
 ];
 function guideHTML(s){
   const g = STORY_GUIDES.find(g=>g.titles.some(t=>slug(t)===s.slug)); if(!g) return "";
-  return `<section class="guide-sec"><div class="eyebrow orange">Facilitator guide</div><h2>Lead a conversation about this video</h2>
+  return `<section class="guide-sec" data-nav="Facilitator guide"><div class="eyebrow orange">Facilitator guide</div><h2>Lead a conversation about this video</h2>
     <div class="pdf-side"><div class="pdf-main">${pdfViewHTML(g.pdf,"Facilitator guide")}</div>
     <aside class="pdf-aside"><p class="desc">${esc(g.blurb)}</p><div class="pdf-actions side-actions"><a class="open-res" href="${esc(g.pdf)}" download>Download the guide \u2193</a><a class="open-res ghost" href="${esc(g.pdf)}" target="_blank" rel="noopener">Open in a new tab \u2197</a></div></aside></div>${g.also?`<div class="mats" style="margin-top:18px"><div class="eyebrow">How should students share out? Use these with the guide</div><div class="mats-grid">${g.also.map(([t,u])=>`<a class="mat" href="${esc(u)}" target="_blank" rel="noopener"><span class="mat-ic" aria-hidden="true">\u2197</span><span><b>${esc(t)}</b><small>One-pager \u00B7 PDF</small></span></a>`).join("")}</div></div>`:""}</section>`;
 }
 /* Extra material for a story page: photos, a parent or community quote, and student work. Keyed by story title. */
 const STORY_EXTRAS = [
   {title:"My Favorite Subject Is Being Kind",
-   eyebrow:"Beyond the classroom", heading:"Their kindness reached the whole state",
+   nav:"The award", eyebrow:"Beyond the classroom", heading:"Their kindness reached the whole state",
    intro:"Kristi's third graders received a 2024 Award of Merit from Keep Michigan Beautiful, Inc. Students traveled to the annual awards conference in Frankenmuth and shared their work with leaders from across Michigan.",
    photos:[
      {src:"photos/kindness/kindness-kids-awards.jpg", alt:"Four students in pink Kindness Kids shirts with a conference guest holding a Be Courageous bookmark", cap:"Gill's Kindness Kids at the Keep Michigan Beautiful Annual Awards Conference, October 2024"},
      {src:"photos/kindness/kmb-award-of-merit.jpg", alt:"Award of Merit plaque presented to Gill Elementary, Mrs. Harris' 3rd Grade, for outstanding contribution to beautification", cap:"The 2024 Award of Merit"}],
    quote:{text:"This has been so incredible! These kids are soooo loved by everyone. The mayor of Fraser said he wishes all the kids were like these kids; that kindness is so important, he invited them to come on a field trip to their historical society! And our own mayor (who is not here but heard about it from the Fraser mayor) wants to recognize them at a city council meeting!", credit:"A Gill parent, the day of the awards conference"},
-   work:{pdf:"docs/Kindness-Student-Writing-Christian.pdf", label:"From a student's research", title:"My Focus Problem at Gill: The Boys Bathroom", by:"Christian, 3rd grade",
+   work:{nav:"Student writing", pdf:"docs/Kindness-Student-Writing-Christian.pdf", label:"From a student's research", title:"My Focus Problem at Gill: The Boys Bathroom", by:"Christian, 3rd grade",
      blurb:"Each student chose the problem at Gill that meant the most to them, researched it, and wrote a nonfiction piece for the school community. Christian took on integrity in the boys bathroom, complete with a hook, the problem, why it matters, ways to help, and a glossary."}}
 ];
 function storyExtrasHTML(s){
   const x = STORY_EXTRAS.find(e=>slug(e.title)===s.slug); if(!x) return "";
   const ph = (x.photos||[]).map(p=>`<figure class="ex-photo"><img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"><figcaption>${esc(p.cap)}</figcaption></figure>`).join("");
   const q = x.quote ? `<figure class="ex-quote"><blockquote>“${esc(x.quote.text)}”</blockquote><figcaption>${esc(x.quote.credit)}</figcaption></figure>` : "";
-  const w = x.work ? `<div class="ex-work"><div class="eyebrow">${esc(x.work.label)}</div><h3>${esc(x.work.title)}</h3><p class="ex-by">${esc(x.work.by)}</p>
+  const w = x.work ? `<div class="ex-work" data-nav="${esc(x.work.nav||x.work.label)}"><div class="eyebrow">${esc(x.work.label)}</div><h3>${esc(x.work.title)}</h3><p class="ex-by">${esc(x.work.by)}</p>
     <div class="pdf-side"><div class="pdf-main">${pdfViewHTML(x.work.pdf, x.work.title)}</div>
     <aside class="pdf-aside"><p class="desc">${esc(x.work.blurb)}</p><div class="pdf-actions side-actions"><a class="open-res" href="${esc(x.work.pdf)}" download>Download (PDF) ↓</a><a class="open-res ghost" href="${esc(x.work.pdf)}" target="_blank" rel="noopener">Open in a new tab ↗</a></div></aside></div></div>` : "";
-  return `<section class="ex-sec"><div class="eyebrow orange">${esc(x.eyebrow)}</div><h2>${esc(x.heading)}</h2><p class="ex-intro">${esc(x.intro)}</p>
+  return `<section class="ex-sec" data-nav="${esc(x.nav||x.eyebrow)}"><div class="eyebrow orange">${esc(x.eyebrow)}</div><h2>${esc(x.heading)}</h2><p class="ex-intro">${esc(x.intro)}</p>
     <div class="ex-photos">${ph}</div>${q}${w}</section>`;
 }
 /* A story with two videos in its Primary Link (separated by ;) shows them under tabs.
@@ -2017,12 +2022,24 @@ function wireVidTabs(s){
     const w=document.getElementById("ytwrap"); w.querySelector(".yt-cover").click();
   });
 }
+/* "On this page" links under a story title, shown when the page has more below the video
+   (a facilitator guide, an award section, student work). Each section names itself with data-nav. */
+function buildOnPage(){
+  const slot = app.querySelector("#onPage"); if(!slot) return;
+  const secs = [...app.querySelectorAll("[data-nav]")];
+  if(!secs.length){ slot.remove(); return; }
+  const items = [["Video", app.querySelector(".vid-side")], ...secs.map(el=>[el.dataset.nav, el])];
+  slot.className = "on-page"; slot.setAttribute("aria-label","On this page");
+  slot.innerHTML = `<span class="op-k">On this page:</span>` + items.map(([t],i)=>`<a href="#" data-i="${i}">${esc(t)}</a>`).join('<span class="op-dot">\u00B7</span>');
+  slot.querySelectorAll("a").forEach(a=>a.onclick=e=>{ e.preventDefault(); const el=items[+a.dataset.i][1]; if(el) el.scrollIntoView({behavior:"smooth", block:"start"}); });
+}
 function renderStory(s){
   orderVideos(s);
   const inColls = COLLECTIONS.filter(c=>c.stories.includes(s.slug));
   app.innerHTML = `<article class="wrap story">
     ${fromCollHTML(s, true, `<a class="back" href="#stories" data-go="stories">← Back to Stories</a>`)}
     <h1>${esc(s.title)}</h1>
+    <div id="onPage"></div>
     ${vidTabsHTML(s)}<div class="vid-side">${s.video?`<div class="player yt-wrap" id="ytwrap"><div class="yt-frame"><div id="yt"></div></div><div class="yt-cover" aria-hidden="true">${coverHTML(s)}</div></div>`:`<a class="player" href="${esc(s.link)}" target="_blank" rel="noopener">${coverHTML(s)}</a>`}<div class="side-text"><p class="desc">${esc(s.summary)}</p><div class="where">${esc(s.places.slice().reverse().join(" · "))}</div></div></div>
     ${s.video && CHAPTERS[chapKey(s.title)] ? chaptersHTML({chapters:CHAPTERS[chapKey(s.title)]}, `https://www.youtube.com/embed/${s.video}?rel=0`) : ""}
     ${notesHTML(s)}
@@ -2036,6 +2053,7 @@ function renderStory(s){
     ${endNavHTML(s)}
   </article>`;
   placeBlueprint(s);
+  buildOnPage();
   wireRows(app);
   app.querySelectorAll("button.chip").forEach(b=>b.onclick=()=>tagToFilter(b.dataset.tag));
   if(s.video) mountVideo(s);
