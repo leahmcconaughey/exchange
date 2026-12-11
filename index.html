@@ -413,7 +413,7 @@ a.sm-open{text-decoration:none}
 .duo-img{display:block;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(5,65,91,.10)}
 .duo-img img{display:block;width:100%;height:auto}.duo-img:hover{border-color:var(--blue)}
 .duo-under{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-top:18px}
-.duo-under .desc{margin:0;max-width:640px}.duo-under .pdf-actions{display:flex;flex-wrap:wrap;gap:10px}
+.duo-desc{margin:4px 0 18px;max-width:820px}.duo-under .pdf-actions{display:flex;flex-wrap:wrap;gap:10px}
 @media (max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
 .fps-arc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0 12px}
 .fps-step{background:var(--beige);border-radius:12px;padding:12px 14px}.fps-step span{display:block;font-size:12px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}.fps-step b{font-size:15.5px}
@@ -3552,11 +3552,12 @@ function renderSchool(sc){
 const topModel = r => { const x = RESOURCE_EXTRAS[r.slug.replace(/^r-/,"")]; return x && x.view && x.view.top ? x.view : null; };
 function duoHTML(r, slides){
   const v = topModel(r);
-  return `<div class="duo">
+  return `<p class="desc duo-desc">${esc(r.summary)}</p>
+  <div class="duo">
     <div class="duo-col"><div class="duo-k">The slideshow</div><div class="player slides"><iframe src="${esc(slides)}" title="${esc(r.title)} slideshow" allowfullscreen loading="lazy"></iframe></div></div>
     <div class="duo-col"><div class="duo-k">${esc(v.head)}</div><a class="duo-img" href="${esc(v.pdf)}" target="_blank" rel="noopener" aria-label="Open ${esc(v.title)} (PDF)"><img src="${esc(v.img)}" alt="${esc(v.title)}: technology levels from substitution to redefinition, and learning from acquisition to meaning making to transfer, moving from less authentic to most authentic"></a></div>
   </div>
-  <div class="duo-under"><p class="desc">${esc(r.summary)}</p><div class="pdf-actions"><a class="open-res" href="${esc(slidesFull(slides))}" target="_blank" rel="noopener">Open the slides full screen ↗</a><a class="open-res ghost" href="${esc(v.pdf)}" download>Download the model (PDF) ↓</a>${r.slides?`<a class="open-res ghost" href="${esc(slidesDownload(r.slides))}" ${/^https?:/i.test(r.slides)?`target="_blank" rel="noopener"`:"download"}>Download the slides ↓</a>`:""}</div></div>`;
+  <div class="duo-under"><div class="pdf-actions"><a class="open-res" href="${esc(slidesFull(slides))}" target="_blank" rel="noopener">Open the slides full screen ↗</a><a class="open-res ghost" href="${esc(v.pdf)}" download>Download the model (PDF) ↓</a>${r.slides?`<a class="open-res ghost" href="${esc(slidesDownload(r.slides))}" ${/^https?:/i.test(r.slides)?`target="_blank" rel="noopener"`:"download"}>Download the slides ↓</a>`:""}</div></div>`;
 }
 /* Extra printables shown on a resource page, matched by the resource's title */
 const RESOURCE_EXTRAS = {
