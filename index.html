@@ -1524,7 +1524,9 @@ function renderLibrary(tab){
     if(active) COLLECTIONS.filter(c=>c.series && !c.hub && !c.inHub && hasItems(c)).forEach(c=>{
       [...c.stories, ...(c.resources||[])].forEach(sl=>{ if(!seriesOf.has(sl)) seriesOf.set(sl,c); });
     });
-    const cards = (list, fn) => list.map(x=>{ const c = seriesOf.get(x.slug); if(!c) return fn(x); if(shown.has(c.id)) return ""; shown.add(c.id); return collectionHTML(c); }).join("");
+    /* ...unless the search words are in the item's own title: then the item itself shows (searching "ALT" finds The ALTmodel) */
+    const named = x => (st.q||"").trim() && textHit(st.q, x.title);
+    const cards = (list, fn) => list.map(x=>{ const c = seriesOf.get(x.slug); if(!c || named(x)) return fn(x); if(shown.has(c.id)) return ""; shown.add(c.id); return collectionHTML(c); }).join("");
     const sCards = cards(sList, cardHTML), rCards = cards(rList, resourceHTML);
     const collHits = (st.q||"").trim() ? COLLECTIONS.filter(c=>!c.inHub && hasItems(c) && !shown.has(c.id) &&
       textHit(st.q, [c.title, c.blurb, c.tag||"", c.schools ? SCHOOLS.map(x=>x.name+" "+x.place+" "+x.parts.join(" ")).join(" ") : ""].join(" "))) : [];
