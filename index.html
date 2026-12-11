@@ -655,6 +655,18 @@ nav.main .nav-sub{font-weight:400;opacity:.85}
 @keyframes ecpIn{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ecp-wheel .seg,.ecp-wheel .core{animation:none;opacity:1;transform:none}}
 .ecp-gap-intro{font-size:18px;color:var(--muted);max-width:720px;margin:10px auto 0;text-align:center}
+.cvp .ecp-why .sec-head{max-width:none}
+.ecp-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.ecp-two-card{display:flex;gap:16px;align-items:flex-start;background:var(--beige);border-radius:18px;padding:24px}
+.ecp-two-card .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.ecp-two-card b{display:block;font-size:20px;margin-bottom:4px}.ecp-two-card span{font-size:17px}
+.ecp-two-card em{font-style:normal;font-weight:800;color:#C2661C}
+.ecp-every{text-align:center;font-size:clamp(22px,2.4vw,28px);margin:40px 0 0}
+.ecp-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.ecp-role{background:#fff;border:1.5px solid var(--line);border-top:6px solid var(--blue);border-radius:16px;padding:20px 22px}
+.ecp-role b{display:block;font-size:19px;margin-bottom:6px}.ecp-role span{font-size:16px;color:var(--muted)}
+.ecp-outcome{text-align:center;font-size:19px;font-weight:700;margin:22px auto 0;max-width:720px}
+@media (max-width:760px){.ecp-two,.ecp-roles{grid-template-columns:minmax(0,1fr)}}
 .ecp-gap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);gap:16px;align-items:stretch;margin-top:24px}
 .ecp-gap .side{background:#fff;border-radius:18px;padding:26px 24px}
 .ecp-gap .side .lab{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
@@ -1588,6 +1600,22 @@ function renderEcosystem(){
         <div class="ecp-actions">${pdfBtn("Download the Ecosystem (PDF) ↓")}<a class="ecp-ghost" href="#ecp-journey" id="ecpJump">Follow one lesson</a></div>
       </div>
       ${ecoWheelSVG()}
+    </section>
+
+    <section class="ecp-why">
+      <div class="sec-head"><div class="eyebrow">Our purpose</div><h2>Transforming the student learning experience</h2></div>
+      <p class="ecp-gap-intro">At its core, our work is about transforming the student learning experience in two ways.</p>
+      <div class="ecp-two">
+        <div class="ecp-two-card"><span class="n">1</span><div><b>The work students do</b><span>First, the nature of the work students are doing, making it more <em>authentic</em>.</span></div></div>
+        <div class="ecp-two-card"><span class="n">2</span><div><b>How students interact with it</b><span>Second, how students interact with that work, making it more <em>student-centered</em>.</span></div></div>
+      </div>
+      <h3 class="ecp-every">Getting there takes everyone in the building.</h3>
+      <div class="ecp-roles">
+        <div class="ecp-role"><b>Building leaders</b><span>How they plan, how they will measure the success of putting that plan into place, and how they support teachers through the feedback they give.</span></div>
+        <div class="ecp-role"><b>Teachers</b><span>How they plan and teach their lessons.</span></div>
+        <div class="ecp-role"><b>Coaches</b><span>How they support teachers.</span></div>
+      </div>
+      <p class="ecp-outcome">Each of them plays a role in that ultimate outcome for students.</p>
     </section>
 
     <section>
