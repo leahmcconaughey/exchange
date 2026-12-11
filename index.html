@@ -403,6 +403,28 @@ a.sm-open{text-decoration:none}
 .on-page a{color:var(--blue);font-weight:800;text-decoration:none}.on-page a:hover{text-decoration:underline}
 .on-page .op-dot{color:var(--muted)}
 [data-nav]{scroll-margin-top:24px}
+.fps-arc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0 12px}
+.fps-step{background:var(--beige);border-radius:12px;padding:12px 14px}.fps-step span{display:block;font-size:12px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}.fps-step b{font-size:15.5px}
+.fps-step.now{background:var(--sky)}.fps-step.next{background:#fff;border:2px dashed var(--orange)}
+.fps-focus{font-size:16px;color:var(--muted);margin:6px 0 0}
+.fps-matrix-wrap{overflow-x:auto;margin-top:14px;padding-bottom:6px}
+.fps-matrix{display:grid;grid-template-columns:130px repeat(5,minmax(170px,1fr));gap:10px;min-width:1000px}
+.fps-yr{border-top:4px solid var(--navy);padding-top:8px}.fps-yr.now{border-top-style:dashed;border-top-color:var(--blue)}
+.fps-yr span{display:block;font-size:12.5px;font-weight:800;color:var(--blue)}.fps-yr b{display:block;font-size:17px}.fps-yr em{display:block;font-style:normal;font-size:14px}.fps-yr small{display:block;font-size:12.5px;color:var(--blue);font-weight:700;margin-top:4px}
+.fps-layer{font-weight:800;font-size:15px;align-self:center}
+.fps-cell{background:var(--beige);border-radius:12px;padding:12px;font-size:13.5px}.fps-cell p{margin:6px 0 0;line-height:1.4}
+.fps-cell.lv-t{background:#fff;border:1.5px dashed var(--line)}.fps-cell.lv-n{background:#fff;border:1.5px solid var(--line);color:var(--muted)}
+.fps-lv{display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px}
+.fps-lv i,.fps-key i{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--blue);flex:none}
+.lv-e .fps-lv i,.fps-key .lv-e i{background:#7CC4EE;border-color:#7CC4EE}
+.lv-c .fps-lv i,.fps-key .lv-c i{background:var(--blue);border-color:var(--blue)}
+.fps-key .lv-i i{background:var(--navy);border-color:var(--navy)}
+.lv-t .fps-lv i{border-style:dashed;border-color:var(--muted)}.lv-n .fps-lv i{border-color:var(--line)}
+.fps-key{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14px;margin-top:12px}.fps-key span{display:inline-flex;align-items:center;gap:6px}
+.fps-said{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.fps-stat{background:var(--beige);border-radius:14px;padding:18px 20px}.fps-stat small{display:block;font-size:12px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.04em}
+.fps-stat b{display:block;font-size:36px;line-height:1.1;margin:6px 0 4px}.fps-stat p{margin:0;font-size:15px}
+@media (max-width:760px){.fps-arc{grid-template-columns:repeat(3,minmax(0,1fr))}.fps-said{grid-template-columns:minmax(0,1fr)}}
 .ex-sec{margin:34px 0 26px}.ex-sec h2{margin:4px 0 8px}
 .ex-intro{font-size:18px;max-width:820px;margin:0 0 20px}
 .ex-photos{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,2.25fr);gap:18px;align-items:start}
@@ -1141,7 +1163,7 @@ const COLLECTIONS = [
  {id:"mastery-based-grading", title:"Mastery-Based Grading", tag:"Video Series", blurb:"A Start Here video and five station videos on grading the learning: what to track, how to give feedback, and how classrooms, schools, and districts make the shift", tone:"orange", icon:"check", series:true, partLabel:true, startHere:true, leaders:true,
   note:`<b>About this series:</b> These videos were created for an in-person conference, back when our company was called the Urban Learning Institute. We are now LearningWorks. The Start Here video was the opening session for everyone. Parts 1 through 5 were the five stations: small groups watched the video at each station and then tried a short task together. When you hear "station" or "try this," that is what it refers to. Each station's task and materials are on its page, below the video. The videos were also shared on an earlier online resource hub, so you may hear references to a course, a community, or links "in the post below."`,
   byResTag:["Mastery-Based Grading"], stories:[], resources:[]},
- {id:"school-models", title:"Competency-Based School Models", tag:"See It in Schools", blurb:"Schools we have visited and worked with that are redesigning learning, grading, time, and roles", tone:"sky", icon:"school", leaders:true, schools:true, stories:[], resources:[]},
+ {id:"school-models", title:"Competency-Based District and School Models", tag:"See It in Schools", blurb:"Districts and schools we have visited and worked with that are redesigning learning, grading, time, and roles", tone:"sky", icon:"school", leaders:true, schools:true, stories:[], resources:[]},
  {id:"participation-structures", title:"Participation Structures", tag:"One-Pagers", blurb:"Quick guides to structuring group work and share-outs so every student does the thinking", tone:"peach", icon:"people", leaders:true,
   byResTag:["Participation Structures"], stories:[], resources:["r-purposeful-share-outs-six-structures-and-when-to-use-them"]},
  {id:"before-and-after", title:"Before and After", tag:"Quick Lesson Redesigns", blurb:"Real tasks from real classrooms: what students were doing, what changed, and why it deepens the thinking", tone:"sky", icon:"doc",
@@ -2267,6 +2289,20 @@ const SERIES_MATERIALS = {
 };
 const SCHOOLS = [
 {
+ name:"Farmington Public Schools", kind:"district", place:"Farmington, Michigan", grades:"District \u00B7 17 schools",
+ parts:["Learning and Instruction","Technology"],
+ desc:"A 17-school district in a five-year partnership with LearningWorks to make learning more authentic and more student-centered in every classroom, from a five-school proof of concept to Level-Up in every building.",
+ glance:{type:"Public school district, 17 schools", standout:"Five years from proof of concept to all 17 schools, designed so the district owns the work"},
+ files:[["Farmington Transformation Snapshot","pdf","docs/Farmington-Transformation-Snapshot.pdf"]],
+ sections:[
+  {h:"Overview", fn:"fpsOverview", items:[]},
+  {h:"The journey at a glance", fn:"fpsJourney", items:[]},
+  {h:"What educators said", fn:"fpsSaid", items:[]},
+  {h:"Stories from Farmington", fn:"fpsStories", items:[]},
+  {h:"The full snapshot", p:"Both pages of the Transformation Snapshot: the journey at a glance, and what we built toward and what teachers said.", items:[["Farmington Transformation Snapshot","Two pages \u00B7 2022\u20132027"]]}
+ ]
+},
+{
 "name": "Bronx Arena High School",
 "place": "Bronx, New York",
 "grades": "High school",
@@ -3304,6 +3340,45 @@ const SCHOOLS = [
 ]
 }
 ];
+/* Built sections for district and school pages, named in a section's "fn" */
+const FPS_YEARS = [
+ {y:"Year 1 \u00B7 2022\u20132023", stage:"Proof of Concept", focus:"Shift mindset", reach:"5 of 17 schools \u00B7 51 participants \u00B7 6 days"},
+ {y:"Year 2 \u00B7 2023\u20132024", stage:"Incubation", focus:"Establish professional learning structure", reach:"17 of 17 schools \u00B7 100 participants \u00B7 9 days"},
+ {y:"Year 3 \u00B7 2024\u20132025", stage:"Momentum", focus:"Align learning with teaching", reach:"17 of 17 schools \u00B7 131 participants \u00B7 293 conversations"},
+ {y:"Year 4 \u00B7 2025\u20132026", stage:"Expansion", focus:"Address the saying/doing gap", reach:"17 of 17 schools \u00B7 153 participants \u00B7 172 conversations"},
+ {y:"Year 5 \u00B7 2026\u20132027", stage:"Immersion", focus:"Intensive, personalized support", reach:"Level-Up in all 17 schools \u00B7 under way", now:true}
+];
+/* Levels: a = Awareness, e = Early Implementation, c = Change in Practice, t = To be determined, n = Not yet marked */
+const FPS_MATRIX = [
+ ["District Systems", [["a","Shared learning framework, Board introduction, Innovate the Core site launched"],["e","Monthly sessions, coaches and coordinators integrated, first Showcase to celebrate learning"],["c","Engagement Blueprint, Influence Map data, Innovation Conference, second Showcase to celebrate learning"],["c","Level-Up prototype in 4 schools, ClassVoice developed, third Showcase to celebrate learning"],["t","Level-Up in all 17 schools, Innovation Conference for MiCIP plans"]]],
+ ["Leadership", [["a","23 administrators practice analyzing authentic learning"],["a","Administrators deepen their understanding of learning and teaching, begin to lead back in their buildings"],["e","Consistent walkthroughs; analyzing learning and instructional moves"],["e","Walkthroughs plus stronger feedback for teachers"],["t","School teams build Level-Up plans with administrators"]]],
+ ["Teachers", [["a","16 teachers practice designing authentic learning and share their stories"],["e","56 teachers design authentic transfer experiences and create their own stories"],["e","84 teachers focus on designing authentic transfer tasks, and creating and sharing their own stories"],["e","105 teachers design authentic tasks and create their own stories; 443 educators in virtual asynchronous learning"],["t","Personalized support builds on prior work in each school"]]],
+ ["Students", [["n",""],["n",""],["a","Students honored by Keep Michigan Beautiful for their learning"],["a","Teachers report engagement \u201Cat an all-time high\u201D in meaning making"],["t","Increased use of ClassVoice"]]]
+];
+const FPS_LEVEL = {a:"Awareness", e:"Early Implementation", c:"Change in Practice", t:"To be determined", n:"Not yet marked"};
+const FPS_SAID = [
+ ["89%","rated the online course a 3 or 4 out of 4; half gave it a 4","Virtual asynchronous learning 2025\u20132026 \u00B7 662 responses"],
+ ["48%","of \u201CI used to think\u2026 now I think\u2026\u201D reflections describe a shift from teacher-led to student-centered learning","Virtual asynchronous learning 2025\u20132026 \u00B7 435 reflections"],
+ ["96%","rated Level-Up sessions a productive use of time (3 or 4 out of 4); 63% gave a 4","Level-Up 2026\u20132027 \u00B7 68 responses, 9 schools"],
+ ["94%","say Level-Up sessions deepened their understanding of the Engagement Blueprint","Level-Up 2026\u20132027 \u00B7 68 responses"]
+];
+const SCHOOL_BLOCKS = {
+ fpsOverview: () => `<div class="fps-ov">
+    <p class="sp-intro">Farmington began with a question: is our system really working, and for whom? In 2022, five schools took part in a proof of concept. Five years later, the work reaches all 17 schools, building leaders, coaches, and more than 150 educators a year, and Level-Up brings personalized support into every building.</p>
+    <p class="sp-intro">Every stage was designed to move the work from LearningWorks into the hands of Farmington\u2019s own leaders, coaches, and teachers. <b>We develop; the district sustains.</b></p>
+    <div class="fps-arc">${FPS_YEARS.map((x,i)=>`<div class="fps-step${x.now?" now":""}"><span>Year ${i+1}${x.now?" \u00B7 Now":""}</span><b>${esc(x.stage)}</b></div>`).join("")}<div class="fps-step next"><span>Next</span><b>Ownership</b></div></div>
+    <p class="fps-focus"><b>Where we focused first:</b> the learning, instruction, and technology areas of the Competency-Based Learning Framework.</p>
+  </div>`,
+ fpsJourney: () => `<p class="sp-intro">Each year, across four layers of the district. Scroll sideways on a small screen.</p>
+  <div class="fps-matrix-wrap"><div class="fps-matrix">
+    <div class="fps-corner"></div>${FPS_YEARS.map(x=>`<div class="fps-yr${x.now?" now":""}"><span>${esc(x.y)}</span><b>${esc(x.stage)}</b><em>${esc(x.focus)}</em><small>${esc(x.reach)}</small></div>`).join("")}
+    ${FPS_MATRIX.map(([layer,cells])=>`<div class="fps-layer">${esc(layer)}</div>${cells.map(([k,t])=>`<div class="fps-cell lv-${k}"><span class="fps-lv"><i></i>${FPS_LEVEL[k]}</span>${t?`<p>${esc(t)}</p>`:""}</div>`).join("")}`).join("")}
+  </div></div>
+  <div class="fps-key"><b>Transformation Matrix</b>${["a","e","c"].map(k=>`<span class="lv-${k}"><i></i>${FPS_LEVEL[k]}</span>`).join("")}<span class="lv-i"><i></i>Impact</span></div>`,
+ fpsSaid: () => `<p class="sp-intro">What educators said about district-wide professional learning.</p>
+  <div class="fps-said">${FPS_SAID.map(([n,t,src])=>`<div class="fps-stat"><small>${esc(src)}</small><b>${n}</b><p>${esc(t)}</p></div>`).join("")}</div>`,
+ fpsStories: () => { const list = stories.filter(s=>/farmington/i.test(s.org)); return list.length ? `<p class="sp-intro">${list.length} stories from Farmington classrooms, schools, and leaders.</p>${rowHTML("fps-stories","","",list.map(cardHTML).join(""))}` : ""; }
+};
 const WHEEL_PARTS = ["Competencies","Learning and Instruction","Technology","Mastery-Based Grading","Flexible Time, Space, and Grouping","Reimagined Roles","Community Alliance","Policy Shifts"];
 const FILE_KIND = {slides:"Slides", doc:"Doc", pdf:"PDF", audio:"Audio", video:"Video", article:"Article", search:"Search", website:"Website"};
 /* Interactive Competency-Based Learning Framework wheel. Segments run clockwise from 12 o'clock.
@@ -3343,19 +3418,19 @@ function schoolsHTML(){
   const cards = SCHOOLS.map((sc,i)=>`<article class="sm-card" data-parts="${esc(sc.parts.join("|"))}" data-school-page="${schoolSlug(sc)}" tabindex="0" role="link" aria-label="${esc(sc.name)}: open the school page">
       <div class="sm-top"><span class="sm-ic" aria-hidden="true">${CICONS.school}</span><div><h3>${esc(sc.name)}</h3><div class="sm-where">${esc(sc.place)} \u00B7 ${esc(sc.grades)}</div></div></div>
       <p>${esc(sc.desc)}</p>
-      <a class="sm-open" href="#school-${schoolSlug(sc)}">${sc.files.length?`See the school page (${sc.files.length} materials)`:"See the school page"} \u2192</a>
+      <a class="sm-open" href="#school-${schoolSlug(sc)}">${sc.kind==="district"?"See the district page":sc.files.length?`See the school page (${sc.files.length} materials)`:"See the school page"} \u2192</a>
       <div class="sm-hover" aria-hidden="true"><div class="sm-hover-h">Aligned to</div><div class="sm-tags">${sc.parts.map(p=>`<span>${esc(partLabel(p))}</span>`).join("")}</div></div>
     </article>`).join("");
   return `<section class="wh-wrap">
-      <div class="wh-left">${wheelSVG()}<p class="wh-hint"><b>Hover</b> over an area to preview its schools. <b>Click</b> an area to keep the list open, then click a school to open its page.</p></div>
+      <div class="wh-left">${wheelSVG()}<p class="wh-hint"><b>Hover</b> over an area to preview its districts and schools. <b>Click</b> an area to keep the list open, then click one to open its page.</p></div>
       <div class="wh-panel" aria-live="polite"><div class="wh-default">
         <div class="eyebrow">Competency-Based Learning Framework</div>
-        <h2>Which schools are doing what?</h2>
-        <p>Each part of the wheel is an area of our framework. See which schools are working on each one, then click a school to see all of its videos and materials on one page.</p>
+        <h2>Who is doing what?</h2>
+        <p>Each part of the wheel is an area of our framework. See which districts and schools are working on each one, then click one to see all of its videos and materials on one page.</p>
         <a class="wh-pdf" href="docs/Competency-Wheel.pdf" target="_blank" rel="noopener">Download the framework (PDF) \u2197</a>
       </div><div class="wh-detail" hidden></div></div>
     </section>
-    ${rowHTML("sm-row","Schools","",cards)}
+    ${rowHTML("sm-row","Districts and Schools","",cards)}
 `;
 }
 function wireSchools(){
@@ -3429,18 +3504,19 @@ function renderSchool(sc){
   const secHTML = (sec,n) => `<section class="sp-sec" id="sp-${n}">
       <div class="sp-sec-head"><span class="sp-num">${n+1}</span><h2>${esc(sec.h)}</h2></div>
       ${sec.p?`<p class="sp-intro">${esc(sec.p)}</p>`:""}
+      ${sec.fn&&SCHOOL_BLOCKS[sec.fn]?SCHOOL_BLOCKS[sec.fn](sc):""}
       ${sec.list?`<ol class="sp-list">${sec.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}
       ${sec.quote?`<blockquote class="sp-quote"><p>“${esc(sec.quote[0])}”</p><cite>${esc(sec.quote[1])}</cite></blockquote>`:""}
       ${sec.items.length?`<div class="sp-grid">${sec.items.filter(([t])=>byTitle[t]).map(([t,cap])=>schoolTileHTML(sc,byTitle[t],cap)).join("")}</div>`:""}
     </section>`;
   app.innerHTML = `<article class="wrap story school-page">
-    <a class="back" href="#c-school-models" data-coll="school-models">← Back to Competency-Based School Models</a>
-    <div class="coll-hero tone-sky"><span class="coll-icon">${CICONS.school}</span><div><div class="eyebrow">School Model</div><h1>${esc(sc.name)}</h1><p>${esc(sc.desc)}</p></div></div>
+    <a class="back" href="#c-school-models" data-coll="school-models">← Back to District and School Models</a>
+    <div class="coll-hero tone-sky"><span class="coll-icon">${CICONS.school}</span><div><div class="eyebrow">${sc.kind==="district"?"District Model":"School Model"}</div><h1>${esc(sc.name)}</h1><p>${esc(sc.desc)}</p></div></div>
     <section class="sp-glance" aria-label="At a glance">
       <div class="sp-glance-h">At a Glance</div>
       <dl>
         <div><dt>Where</dt><dd>${esc(sc.place)}</dd></div>
-        <div><dt>School</dt><dd>${esc(gl.type||sc.grades)}</dd></div>
+        <div><dt>${sc.kind==="district"?"District":"School"}</dt><dd>${esc(gl.type||sc.grades)}</dd></div>
         <div><dt>What stands out</dt><dd>${esc(gl.standout||"")}</dd></div>
         <div><dt>On this page</dt><dd>${esc(countLine)}</dd></div>
         <div class="sp-wide"><dt>Framework areas</dt><dd><div class="sm-tags">${sc.parts.map(p=>`<span>${esc(partLabel(p))}</span>`).join("")}</div></dd></div>
@@ -3449,13 +3525,14 @@ function renderSchool(sc){
     </section>
     ${secs.map(secHTML).join("")}
     ${sc.files.some(f=>f[1]==="search")?`<p class="sm-note">Search links open a web search for the article, since it lives on the publisher’s site.</p>`:""}
-    <nav class="end-nav"><a class="back" href="#c-school-models" data-coll="school-models">← All school models</a></nav>
+    <nav class="end-nav"><a class="back" href="#c-school-models" data-coll="school-models">← All district and school models</a></nav>
   </article>`;
   app.querySelectorAll(".sp-chaps button").forEach(b=>b.onclick=()=>{
     const f = b.closest(".sp-tile").querySelector("iframe");
     f.src = f.src.replace(/[?&](start|autoplay)=\d+/g,"") + `&start=${b.dataset.t}&autoplay=1`;
   });
   app.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{ const el = document.getElementById(b.dataset.jump); if(el) el.scrollIntoView({behavior:"smooth", block:"start"}); });
+  if(app.querySelector(".row")) wireRows(app);
 }
 /* Extra printables shown on a resource page, matched by the resource's title */
 const RESOURCE_EXTRAS = {
