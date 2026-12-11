@@ -1960,8 +1960,14 @@ function guideHTML(s){
 /* A story with two videos in its Primary Link (separated by ;) shows them under tabs.
    Tab names by story title; any other two-video story gets Part 1 / Part 2. */
 const VIDEO_TABS = [
-  {match:/two sides of sharod/i, names:["The Student","The Entrepreneur"]},
+  /* order: which video (by its place in the sheet's Primary Link) shows in each tab, first tab first */
+  {match:/two sides of sharod/i, names:["The Entrepreneur","The Student"], order:[1,0]},
 ];
+function orderVideos(s){
+  const t = VIDEO_TABS.find(x=>x.match.test(s.title));
+  if(s._vidOrdered || !t || !t.order || !s.videos || s.videos.length<2) return;
+  s.videos = t.order.map(i=>s.videos[i]).filter(Boolean); s.video = s.videos[0]; s._vidOrdered = true;
+}
 function vidTabNames(s){ const t = VIDEO_TABS.find(x=>x.match.test(s.title)); return s.videos.map((_,i)=> t&&t.names[i] || `Part ${i+1}`); }
 function vidTabsHTML(s){
   if(!s.videos || s.videos.length<2) return "";
@@ -1980,6 +1986,7 @@ function wireVidTabs(s){
   });
 }
 function renderStory(s){
+  orderVideos(s);
   const inColls = COLLECTIONS.filter(c=>c.stories.includes(s.slug));
   app.innerHTML = `<article class="wrap story">
     ${fromCollHTML(s, true, `<a class="back" href="#stories" data-go="stories">← Back to Stories</a>`)}
