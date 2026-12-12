@@ -692,6 +692,19 @@ nav.main .nav-sub{font-weight:400;opacity:.85}
 @media (prefers-reduced-motion:reduce){.ecp-wheel .seg,.ecp-wheel .core{animation:none;opacity:1;transform:none}}
 .ecp-gap-intro{font-size:18px;color:var(--muted);max-width:720px;margin:10px auto 0;text-align:center}
 .cvp .ecp-why .sec-head{max-width:none}
+.fw-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"c4 wheel c1" "c3 wheel c2";gap:22px 26px;align-items:center;margin-top:20px}
+.fw-wheel{grid-area:wheel;align-self:center}.fw-wheel svg{display:block;width:100%;max-width:440px;margin:0 auto}
+.fw-card{background:#FCF6EF;border-radius:14px;border-left:5px solid var(--fw);padding:16px 18px}
+.fw-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}.fw-h b{font-size:18px;color:var(--navy)}
+.fw-n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--fw);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.fw-card ul{margin:0;padding-left:18px}.fw-card li{font-size:14.5px;line-height:1.45;color:var(--navy);margin:2px 0}
+.fw-static .seg,.fw-static .core{animation:none;opacity:1;transform:none}
+.wh-wrap.wh-fw{grid-template-columns:minmax(0,1fr)}
+.wh-fw .wh-hint{text-align:center}
+.wh-fw .wh-panel{border-top:1.5px solid var(--line);padding-top:18px;min-height:0}
+.cvp .ecp-fw .sec-head{max-width:none}
+@media (max-width:900px){.fw-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"wheel wheel" "c1 c2" "c3 c4"}}
+@media (max-width:560px){.fw-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"wheel" "c1" "c2" "c3" "c4"}}
 .ecp-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
 .ecp-two-card{display:flex;gap:16px;align-items:flex-start;background:var(--beige);border-radius:18px;padding:24px}
 .ecp-two-card .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
@@ -1654,6 +1667,12 @@ function renderEcosystem(){
         <div class="ecp-role"><b>Coaches</b><span>How they support teachers.</span></div>
       </div>
       <p class="ecp-outcome">Each of them plays a role in that ultimate outcome for students.</p>
+    </section>
+
+    <section class="ecp-fw">
+      <div class="sec-head"><div class="eyebrow">The framework</div><h2>The Competency-Based Learning Framework</h2></div>
+      <p class="ecp-gap-intro">Competencies for students and educators sit at the center. Around them, four areas of the work, each with a color on the wheel.</p>
+      ${fwGridHTML(ecoWheelSVG().replace('class="ecp-wheel"','class="ecp-wheel fw-static"'))}
     </section>
 
     <section>
@@ -3395,6 +3414,19 @@ const SCHOOL_BLOCKS = {
   <div class="fps-said">${FPS_SAID.map(([n,t,src])=>`<div class="fps-stat"><small>${esc(src)}</small><b>${n}</b><p>${esc(t)}</p></div>`).join("")}</div>`,
  fpsStories: () => { const list = stories.filter(s=>/farmington/i.test(s.org)); return list.length ? `<p class="sp-intro">${list.length} stories from Farmington classrooms, schools, and leaders.</p>${rowHTML("fps-stories","","",list.map(cardHTML).join(""))}` : ""; }
 };
+/* The four numbered areas of the Competency-Based Learning Framework, shown in the corners around a wheel */
+const FW_AREAS = [
+ {n:1, name:"Authentic Transfer", color:"#2F7BC4", pts:["ALTmodel & Engagement Blueprint","UbD unit & authentic task design","Intended vs. enacted curriculum"], area:"c1"},
+ {n:2, name:"Meaningful Measures", color:"#D9822B", pts:["Shift to competency-based grading","Student/family ownership over PLPs","Transparency informs instruction"], area:"c2"},
+ {n:3, name:"Flexible Environments", color:"#2E9C83", pts:["Redesign schedules","Flexible grouping","Reimagined educator roles"], area:"c3"},
+ {n:4, name:"Community Alliance", color:"#7A5E9E", pts:["Engage experts for collaboration","Support authentic transfer","Create policies for systemic shifts"], area:"c4"}
+];
+function fwCardHTML(a){
+  return `<div class="fw-card" style="--fw:${a.color};grid-area:${a.area}"><div class="fw-h"><span class="fw-n">${a.n}</span><b>${esc(a.name)}</b></div><ul>${a.pts.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`;
+}
+function fwGridHTML(wheel, under){
+  return `<div class="fw-grid">${FW_AREAS.map(fwCardHTML).join("")}<div class="fw-wheel">${wheel}${under||""}</div></div>`;
+}
 const WHEEL_PARTS = ["Competencies","Learning and Instruction","Technology","Mastery-Based Grading","Flexible Time, Space, and Grouping","Reimagined Roles","Community Alliance","Policy Shifts"];
 const FILE_KIND = {slides:"Slides", doc:"Doc", pdf:"PDF", audio:"Audio", video:"Video", article:"Article", search:"Search", website:"Website"};
 /* Interactive Competency-Based Learning Framework wheel. Segments run clockwise from 12 o'clock.
@@ -3437,8 +3469,8 @@ function schoolsHTML(){
       <a class="sm-open" href="#school-${schoolSlug(sc)}">${sc.kind==="district"?"See the district page":sc.files.length?`See the school page (${sc.files.length} materials)`:"See the school page"} \u2192</a>
       <div class="sm-hover" aria-hidden="true"><div class="sm-hover-h">Aligned to</div><div class="sm-tags">${sc.parts.map(p=>`<span>${esc(partLabel(p))}</span>`).join("")}</div></div>
     </article>`).join("");
-  return `<section class="wh-wrap">
-      <div class="wh-left">${wheelSVG()}<p class="wh-hint"><b>Hover</b> over an area to preview its districts and schools. <b>Click</b> an area to keep the list open, then click one to open its page.</p></div>
+  return `<section class="wh-wrap wh-fw">
+      <div class="wh-left">${fwGridHTML(wheelSVG(), `<p class="wh-hint"><b>Hover</b> over an area to preview its districts and schools. <b>Click</b> an area to keep the list open, then click one to open its page.</p>`)}</div>
       <div class="wh-panel" aria-live="polite"><div class="wh-default">
         <div class="eyebrow">Competency-Based Learning Framework</div>
         <h2>Who is doing what?</h2>
