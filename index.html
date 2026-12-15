@@ -196,7 +196,7 @@ nav.main a.on{color:var(--navy)}
 .tab em{font-style:normal;font-size:15px;font-weight:700;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:1px 9px;color:var(--muted)}
 .tab.on{color:var(--navy);border-bottom-color:var(--orange)}
 .vid-tabs{margin:6px 0 18px}
-.la-imgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.la-imgs figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.la-imgs img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#F4EEE6}.la-imgs figcaption{padding:10px 14px;font-size:15px;color:var(--muted)}@media(max-width:700px){.la-imgs{grid-template-columns:1fr}}.vid-tabs .tab{font:inherit;font-size:clamp(20px,2.4vw,26px);font-weight:800;background:none;border:0;border-bottom:4px solid transparent;cursor:pointer;color:var(--muted);padding:4px 22px 10px 0}.vid-tabs .tab.on{color:var(--navy);border-bottom-color:var(--orange)}
+.la-imgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.la-imgs figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.la-imgs img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#F4EEE6}.la-credit{margin:14px 2px 0;font-size:14px;color:var(--muted)}.la-imgs figcaption{padding:10px 14px;font-size:15px;color:var(--muted)}@media(max-width:700px){.la-imgs{grid-template-columns:1fr}}.vid-tabs .tab{font:inherit;font-size:clamp(20px,2.4vw,26px);font-weight:800;background:none;border:0;border-bottom:4px solid transparent;cursor:pointer;color:var(--muted);padding:4px 22px 10px 0}.vid-tabs .tab.on{color:var(--navy);border-bottom-color:var(--orange)}
 .tab.on em{background:var(--navy);border-color:var(--navy);color:#fff}
 .tab-desc{color:var(--muted);font-size:17px;margin:14px 0 0;max-width:62ch}
 .selects{grid-template-columns:repeat(var(--cols,5),minmax(0,1fr))}
@@ -4086,7 +4086,8 @@ const RES_TABS = [
     ["stacks-of-cups-1.jpg","The warm-up on the board: write mathematical questions about the two stacks of cups"],
     ["stacks-of-cups-2.jpg","One student's warm-up questions in the workbook"],
     ["stacks-of-cups-3.jpg","A student's first attempt at the task, with a calculator"],
-    ["stacks-of-cups-4.jpg","The task on the board, with the teacher's x and y labels and y/x"]]},
+    ["stacks-of-cups-4.jpg","The task on the board, with the teacher's x and y labels and y/x"]],
+   credit:`Task from IM 6–8 Math, Grade 8, Unit 3, Lesson 5, by Illustrative Mathematics, licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.`},
   {match:/legacy of thomas jefferson|jefferson.s legacy|arrow statement/i, images:[
     ["jefferson-1.jpg","The Do Now: place a sticky note on the arrow statement and be ready to support it with the text"],
     ["jefferson-2.jpg","The arrow statement, from 100% disagree to 100% agree, with every student's sticky note"],
@@ -4098,11 +4099,11 @@ const RES_TABS = [
 const resTabsFor = r => RES_TABS.find(t=>t.match.test(r.title));
 function resTabList(r, pdfLink){
   const t = resTabsFor(r);
-  return [{name:"Transcript", pdf:pdfLink}, {name:"Images", images:t.images}, {name:"Engagement Blueprint", pdf:BLUEPRINT_PDF}];
+  return [{name:"Transcript", pdf:pdfLink}, {name:"Images", images:t.images, credit:t.credit}, {name:"Engagement Blueprint", pdf:BLUEPRINT_PDF}];
 }
 function resTabPanel(tab, title){
   if(tab.pdf) return pdfViewHTML(tab.pdf, title+" · "+tab.name);
-  return `<div class="la-imgs">${tab.images.map(([f,cap])=>`<figure><a href="${LA_DIR+f}" target="_blank" rel="noopener"><img src="${LA_DIR+f}" alt="${esc(cap)}" loading="lazy"></a><figcaption>${esc(cap)}</figcaption></figure>`).join("")}</div>`;
+  return `<div class="la-imgs">${tab.images.map(([f,cap])=>`<figure><a href="${LA_DIR+f}" target="_blank" rel="noopener"><img src="${LA_DIR+f}" alt="${esc(cap)}" loading="lazy"></a><figcaption>${esc(cap)}</figcaption></figure>`).join("")}</div>${tab.credit?`<p class="la-credit">${tab.credit}</p>`:""}`;
 }
 function resTabsHTML(r, pdfLink){
   const tabs = resTabList(r, pdfLink);
