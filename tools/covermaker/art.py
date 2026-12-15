@@ -3,6 +3,10 @@
 N="#0B3A55"; O="#F28C38"; B="#2D8FE0"; S="#9CCB8E"; C="#FCF2E8"; P="#F8CFA3"; Y="#F7C34B"; W="#FFFFFF"; LB="#BFE0F7"
 st=f'stroke="{N}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"'
 ART = {
+"unit-design": f'''
+ <path d="M150 84V28" {st}/><path d="M150 30l-38 14 38 15z" fill="{O}" {st}/>
+ <rect x="20" y="136" width="52" height="38" rx="6" fill="{LB}" {st}/><rect x="74" y="110" width="52" height="64" rx="6" fill="{S}" {st}/><rect x="128" y="84" width="52" height="90" rx="6" fill="{B}" {st}/>
+ <path d="M34 152h24M88 128h24M88 142h16M142 102h24M142 116h24M142 130h14" {st}/>''',
 "research-series": f'''
  <rect x="38" y="138" width="124" height="24" rx="5" fill="{B}" {st}/><path d="M50 150h80" {st}/>
  <rect x="48" y="112" width="110" height="26" rx="5" fill="{O}" {st}/><path d="M60 125h70" {st}/>
