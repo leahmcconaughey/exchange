@@ -658,6 +658,30 @@ nav.main .nav-sub{font-weight:400;opacity:.85}
 .ask-band b{display:block;font-size:19px}
 .ask-band span{color:var(--muted)}
 .ask-actions{display:flex;gap:12px;flex-wrap:wrap}
+/* One Small Change */
+.osc-why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.osc-why>div{background:var(--sky);border-radius:14px;padding:18px 20px}
+.osc-why h2{margin:0 0 2px;font-size:18px;font-weight:800;line-height:1.3}.osc-why p{margin:0;font-size:15.5px}
+.osc>h2{margin:10px 0 14px;font-size:26px;font-weight:800}
+.osc-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.osc-item{font:inherit;color:var(--navy);text-align:left;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:28px;cursor:pointer;transition:transform .18s ease,border-color .18s}
+.osc-item:hover{transform:translateY(-2px);border-color:var(--blue)}
+.osc-txt{display:grid;gap:4px;min-width:0;flex:1}
+.osc-title{font-size:23px;font-weight:800;line-height:1.25;text-wrap:balance}.osc-line{font-size:17px}.osc-where{font-size:14.5px;color:var(--muted);font-weight:600}.osc-go{font-size:15px;font-weight:800;margin-top:6px;color:#0272B0}
+.osc-art{display:flex;align-items:center;gap:16px;flex:none}.osc-art svg{height:104px;width:auto;display:block}.osc-art .osc-arrow{height:18px;color:var(--orange)}
+.osc-dlg{border:0;border-radius:18px;padding:0;width:min(1060px,calc(100% - 32px));max-width:none;height:calc(100% - 48px);max-height:none;color:var(--navy);font-family:var(--font);overflow:hidden;box-shadow:0 30px 60px -20px rgba(5,65,91,.5)}
+.osc-dlg[open]{display:flex;flex-direction:column}
+.osc-dlg::backdrop{background:rgba(5,65,91,.5)}
+html.osc-open{overflow:hidden}
+.osc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 26px;border-bottom:1.5px solid var(--line);flex:none}
+.osc-head h2{margin:0;font-size:20px;font-weight:800;line-height:1.25;outline:none}
+.osc-x{background:none;border:0;font-size:30px;line-height:1;color:var(--navy);cursor:pointer;width:44px;height:44px;flex:none;border-radius:10px}
+.osc-body{overflow-y:auto;overscroll-behavior:contain;padding:20px 26px 26px;flex:1;min-height:0}
+.osc-dlg .pdf-pages,.osc-dlg .pdf-pages.scroll{max-width:none;margin:0 0 18px;max-height:none;overflow:visible;border:0;padding:0;background:none}
+.osc-dlg .pdf-count{display:none}
+.osc-nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1.5px solid var(--line)}
+.osc-nav button{font:inherit;font-weight:700;color:#0272B0;background:none;border:0;padding:10px 0;cursor:pointer;text-align:left}
+@media(max-width:800px){.osc-why{grid-template-columns:minmax(0,1fr);gap:10px}.osc-why>div{padding:14px 18px}.osc-item{flex-direction:column;align-items:flex-start;gap:16px;padding:20px}.osc-art svg{height:84px}.osc-title{font-size:21px}.osc-dlg{width:100%;height:100%;border-radius:0}.osc-head{padding-left:16px}.osc-body{padding:14px 12px 24px}}
 .ask-dlg{border:0;border-radius:18px;padding:28px;max-width:440px;width:calc(100% - 32px);color:var(--navy);font-family:var(--font);box-shadow:0 30px 60px -20px rgba(5,65,91,.5)}
 .ask-dlg::backdrop{background:rgba(5,65,91,.45)}
 .ask-dlg h2{margin:4px 0 6px;font-size:26px;font-weight:800}
@@ -1104,6 +1128,18 @@ const BEFORE_AFTER = [
     img:`covers/${x.img}-Before-and-After-${x.file}.png?v=3`, gs:`${x.gLine} \u00b7 ${x.subj}`, gradeLevels:x.g, areas:areasOf(focus), type:"Before and After", audience:[], slug:"r-"+slug(title),
     allTags:[x.band, x.subj, ...focus, "Before and After", x.gLine, x.topic]};
 });
+/* One Small Change: very small changes to everyday tasks that have a big impact on student thinking.
+   The collection page is a running list. Each change opens in a pop-up that shows its PDF: the change, then the samples.
+   To add one: put its PDF in docs/one-small-change and add a line here. Newest goes last; the numbers fill in on their own.
+   No school or teacher names. art = [before picture, after picture]. words = extra words for search. */
+const SMALL_CHANGES = [
+ {title:"Turn the vocabulary list into a concept map", line:"Same words, now connected.", gLine:"Grade 9 Social Studies, World War II", pdf:"docs/one-small-change/Vocabulary-List-to-Concept-Map.pdf", words:"vocabulary definitions relationships patterns high school",
+  art:[`<svg role="img" aria-label="Thirteen words in a list, with nothing joining them" viewBox="0 0 150 142"><circle cx="7" cy="8" r="6" fill="#73838E"></circle><path d="M20 8h42" stroke="#BAC4CA" stroke-width="5" stroke-linecap="round"></path><circle cx="7" cy="29" r="6" fill="#73838E"></circle><path d="M20 29h34" stroke="#BAC4CA" stroke-width="5" stroke-linecap="round"></path><circle cx="7" cy="50" r="6" fill="#73838E"></circle><path d="M20 50h46" stroke="#BAC4CA" stroke-width="5" stroke-linecap="round"></path><circle cx="7" cy="71" r="6" fill="#73838E"></circle><path d="M20 71h38" stroke="#BAC4CA" stroke-width="5" stroke-linecap="round"></path><circle cx="7" cy="92" r="6" fill="#73838E"></circle><path d="M20 92h44" stroke="#BAC4CA" stroke-width="5" stroke-linecap="round"></path><circle cx="7" cy="113" r="6" fill="#73838E"></circle><path d="M20 113h30" stroke="#BAC4CA" stroke-width="5" stroke-linecap="round"></path><circle cx="7" cy="134" r="6" fill="#73838E"></circle><path d="M20 134h40" stroke="#BAC4CA" stroke-width="5" stroke-linecap="round"></path><circle cx="87" cy="8" r="6" fill="#73838E"></circle><path d="M100 8h42" stroke="#BAC4CA" stroke-width="5" stroke-linecap="round"></path><circle cx="87" cy="29" r="6" fill="#73838E"></circle><path d="M100 29h34" stroke="#BAC4CA" stroke-width="5" stroke-linecap="round"></path><circle cx="87" cy="50" r="6" fill="#73838E"></circle><path d="M100 50h46" stroke="#BAC4CA" stroke-width="5" stroke-linecap="round"></path><circle cx="87" cy="71" r="6" fill="#73838E"></circle><path d="M100 71h38" stroke="#BAC4CA" stroke-width="5" stroke-linecap="round"></path><circle cx="87" cy="92" r="6" fill="#73838E"></circle><path d="M100 92h44" stroke="#BAC4CA" stroke-width="5" stroke-linecap="round"></path><circle cx="87" cy="113" r="6" fill="#73838E"></circle><path d="M100 113h30" stroke="#BAC4CA" stroke-width="5" stroke-linecap="round"></path></svg>`,
+   `<svg role="img" aria-label="Thirteen words joined by lines in a concept map" viewBox="0 0 176 142"><path d="M16 52L64 52" stroke="#038FDD" stroke-width="3"></path><path d="M64 14L64 52" stroke="#038FDD" stroke-width="3"></path><path d="M64 52L112 52" stroke="#038FDD" stroke-width="3"></path><path d="M160 52L112 52" stroke="#038FDD" stroke-width="3"></path><path d="M112 52L112 14" stroke="#038FDD" stroke-width="3"></path><path d="M112 52L112 90" stroke="#038FDD" stroke-width="3"></path><path d="M64 52L64 90" stroke="#038FDD" stroke-width="3"></path><path d="M64 90L16 90" stroke="#038FDD" stroke-width="3"></path><path d="M16 90L16 128" stroke="#038FDD" stroke-width="3"></path><path d="M16 128L112 128" stroke="#038FDD" stroke-width="3"></path><path d="M112 90L112 128" stroke="#038FDD" stroke-width="3"></path><path d="M112 90L160 90" stroke="#038FDD" stroke-width="3"></path><path d="M160 128L112 128" stroke="#038FDD" stroke-width="3"></path><circle cx="64" cy="14" r="9" fill="#05415B"></circle><circle cx="112" cy="14" r="9" fill="#05415B"></circle><circle cx="16" cy="52" r="9" fill="#05415B"></circle><circle cx="64" cy="52" r="9" fill="#05415B"></circle><circle cx="112" cy="52" r="9" fill="#05415B"></circle><circle cx="160" cy="52" r="9" fill="#05415B"></circle><circle cx="16" cy="90" r="9" fill="#05415B"></circle><circle cx="64" cy="90" r="9" fill="#05415B"></circle><circle cx="112" cy="90" r="9" fill="#05415B"></circle><circle cx="160" cy="90" r="9" fill="#05415B"></circle><circle cx="16" cy="128" r="9" fill="#05415B"></circle><circle cx="112" cy="128" r="9" fill="#05415B"></circle><circle cx="160" cy="128" r="9" fill="#05415B"></circle></svg>`]},
+ {title:"Take the worksheet away", line:"Same question, now students figure out how to answer it.", gLine:"High School Physics, Energy in Drinks", pdf:"docs/one-small-change/Take-the-Worksheet-Away.pdf", words:"science energy drinks joules calories conversions problem solving",
+  art:[`<svg role="img" aria-label="A worksheet with a table to fill in" viewBox="0 0 125 118"><rect x="14" y="3" width="98" height="112" rx="6" fill="#FFFFFF" stroke="#73838E" stroke-width="3"></rect><rect x="24" y="14" width="78" height="14" fill="#BAC4CA"></rect><path d="M24 28h78v76H24zM24 47h78M24 66h78M24 85h78M50 28v76M76 28v76" fill="none" stroke="#BAC4CA" stroke-width="3"></path></svg>`,
+   `<svg role="img" aria-label="Four drinks of different sizes, with no worksheet" viewBox="0 0 146 118"><rect x="10" y="38" width="22" height="74" rx="5" fill="#05415B"></rect><rect x="10" y="63" width="22" height="25" fill="#8CC6EE"></rect><rect x="42" y="12" width="26" height="100" rx="5" fill="#05415B"></rect><rect x="42" y="46" width="26" height="34" fill="#8CC6EE"></rect><rect x="78" y="28" width="24" height="84" rx="5" fill="#05415B"></rect><rect x="78" y="57" width="24" height="29" fill="#8CC6EE"></rect><rect x="112" y="68" width="18" height="44" rx="5" fill="#05415B"></rect><rect x="112" y="83" width="18" height="15" fill="#8CC6EE"></rect><path d="M2 114h142" stroke="#038FDD" stroke-width="3" stroke-linecap="round"></path></svg>`]}
+];
 function localPdf(u){ const m=(u||"").match(/drive\.google\.com\/file\/d\/([\w-]{20,})/); return m && LOCAL_PDFS[m[1]] ? LOCAL_PDFS[m[1]] : u; }
 function buildData(rows){
   const head = rows[0].map(h=>h.trim());
@@ -1202,6 +1238,8 @@ const COLLECTIONS = [
   byResTag:["Participation Structures"], stories:[], resources:["r-purposeful-share-outs-six-structures-and-when-to-use-them"]},
  {id:"before-and-after", title:"Before and After", tag:"Quick Lesson Redesigns", blurb:"Real tasks from real classrooms: what students were doing, what changed, and why it deepens the thinking", tone:"sky", icon:"doc",
   stories:[], resources:BEFORE_AFTER.map(x=>x.slug)},
+ {id:"one-small-change", title:"One Small Change", tag:"Quick Ideas to Try", blurb:"Very small changes to everyday classroom tasks that have a big impact on student thinking", tone:"peach", icon:"spark",
+  small:true, stories:[], resources:[]},
  {id:"student-voice", title:"Student Voice", tag:"Hear It from Students", blurb:"What meaningful learning feels like, in students\u2019 own words", tone:"orange", icon:"chat", byTag:"Student Voice",
   stories:[]},
  {id:"professional-learning", title:"Professional Learning", tag:"Teachers Learning Together", blurb:"Learning walks, coaching, peer visits, and other ways educators grow together", tone:"sage", icon:"people", leaders:true,
@@ -1388,7 +1426,7 @@ function wireRows(root){
 const COLL_COVERS = new Set(["coaching-chronicles","research-series","mastery-based-grading","professional-learning","participation-structures","watching-yourself-teach","learn-the-amt-framework","staff-meeting-ready","school-models","engagement-blueprint","coaching-conversation"]);
 function collectionHTML(c, withCover){
   const n = c.stories.filter(x=>bySlug[x]).length, nr = (c.resources||[]).filter(x=>resBySlug[x]).length;
-  const count = c.schools ? `${SCHOOLS.length} schools` : c.hub ? `${c.hub.length} paths` : c.series ? `${nr} ${c.unit||"tutorials"}${c.time?` · ${c.time}`:""}` : [n?`${n} stories`:"", nr?`${nr} resources`:""].filter(Boolean).join(" · ");
+  const count = c.small ? `${SMALL_CHANGES.length} changes` : c.schools ? `${SCHOOLS.length} schools` : c.hub ? `${c.hub.length} paths` : c.series ? `${nr} ${c.unit||"tutorials"}${c.time?` · ${c.time}`:""}` : [n?`${n} stories`:"", nr?`${nr} resources`:""].filter(Boolean).join(" · ");
   const cov = withCover && COLL_COVERS.has(c.id);
   return `<a class="coll tone-${c.tone}${cov?" has-art":""}" href="#c-${c.id}" data-coll="${c.id}">
     ${cov?`<img class="coll-art" src="covers/collections/${c.id}-art.png" alt="" loading="lazy">`:`<span class="coll-icon">${CICONS[c.icon]}</span>`}
@@ -1399,7 +1437,7 @@ function collectionHTML(c, withCover){
   </a>`;
 }
 const collById = id => COLLECTIONS.find(x=>x.id===id);
-const hasItems = c => c.schools ? true : c.hub ? c.hub.some(id=>hasItems(collById(id))) : (c.stories.some(x=>bySlug[x]) || (c.resources||[]).some(x=>resBySlug[x]));
+const hasItems = c => (c.schools || c.small) ? true : c.hub ? c.hub.some(id=>hasItems(collById(id))) : (c.stories.some(x=>bySlug[x]) || (c.resources||[]).some(x=>resBySlug[x]));
 /* Collections inside a starting page (inHub) show only through their starting page */
 const collRow = (list=COLLECTIONS, title="Curated Collections", sub="Start with what you need") => rowHTML("coll-"+title.length, title, sub, list.filter(c=>!c.inHub && hasItems(c)).map(c=>collectionHTML(c)).join(""));
 const SEARCH_ICON = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#038FDD" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`;
@@ -1561,7 +1599,7 @@ function renderLibrary(tab){
     const cards = (list, fn) => list.map(x=>{ const c = seriesOf.get(x.slug); if(!c || named(x)) return fn(x); if(shown.has(c.id)) return ""; shown.add(c.id); return collectionHTML(c); }).join("");
     const sCards = cards(sList, cardHTML), rCards = cards(rList, resourceHTML);
     const collHits = (st.q||"").trim() ? COLLECTIONS.filter(c=>!c.inHub && hasItems(c) && !shown.has(c.id) &&
-      textHit(st.q, [c.title, c.blurb, c.tag||"", c.schools ? SCHOOLS.map(x=>x.name+" "+x.place+" "+x.parts.join(" ")).join(" ") : ""].join(" "))) : [];
+      textHit(st.q, [c.title, c.blurb, c.tag||"", c.schools ? SCHOOLS.map(x=>x.name+" "+x.place+" "+x.parts.join(" ")).join(" ") : "", c.small ? SMALL_CHANGES.map(x=>[x.title,x.line,x.gLine,x.words].join(" ")).join(" ") : ""].join(" "))) : [];
     const clear = active ? ` · <button class="clear" id="clear">Clear filters</button>` : "";
     const head = (t, list, total) => active ? `${list.length} of ${total} ${t}${clear}` : DESC[t];
     let html = "";
@@ -1995,6 +2033,7 @@ function renderCollection(c){
     ${c.id==="watching-yourself-teach"&&!rlist.length?recordHTML():""}
     ${TESTIMONIALS.some(t=>(t.colls||[]).includes(c.id))?rowHTML("coll-voices","What educators say","",TESTIMONIALS.filter(t=>(t.colls||[]).includes(c.id)).map(t=>testimonialHTML(t,true)).join("")):""}
     ${c.note?`<div class="series-note small">${c.note}</div>`:""}
+    ${c.small?smallChangesHTML():""}
     ${c.schools?schoolsHTML():""}
     ${c.pdfs?`<div class="coll-pdfs">${c.pdfs.map(p=>`<section class="coll-pdf"><div class="coll-pdf-head"><div><h3>${esc(p.title)}</h3>${p.sub?`<p class="small">${esc(p.sub)}</p>`:""}</div><a class="open-res ghost" href="${esc(p.url)}" target="_blank" rel="noopener">Open PDF \u2197</a></div>${pdfViewHTML(p.url,p.title)}</section>`).join("")}</div>`:""}
     ${c.drivePdf?`<div class="pdf-view" style="margin:22px 0"><iframe src="https://drive.google.com/file/d/${c.drivePdf}/preview" title="${esc(c.drivePdfTitle||c.title)}" loading="lazy"></iframe></div>`:""}
@@ -2003,7 +2042,45 @@ function renderCollection(c){
   wireProof(); wireRows(app);
   if(c.rotQuotes) wireRot(c);
   if(c.schools) wireSchools();
+  if(c.small) wireSmallChanges();
   if(c.pdfs) mountPdfViews();
+}
+/* One Small Change: the running list, and the pop-up that shows one change */
+const OSC_ARROW = `<svg class="osc-arrow" viewBox="0 0 44 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h39"/><path d="m35 4 6 6-6 6"/></svg>`;
+function smallChangesHTML(){
+  return `<div class="osc-why">
+      <div><h2>Small to understand</h2><p>You can explain the change in one sentence.</p></div>
+      <div><h2>Easy to do</h2><p>You keep the lesson you already have and change one thing.</p></div>
+      <div><h2>Big impact</h2><p>Students do a different kind of thinking.</p></div>
+    </div>
+    <section class="osc"><h2>The changes</h2><ol class="osc-list">${SMALL_CHANGES.map((x,i)=>`<li><button type="button" class="osc-item" data-osc="${i}" aria-haspopup="dialog">
+      <span class="osc-txt"><span class="osc-title">${i+1}. ${esc(x.title)}</span><span class="osc-line">${esc(x.line)}</span><span class="osc-where">${esc(x.gLine)}</span><span class="osc-go">See the change \u2192</span></span>
+      <span class="osc-art">${x.art[0]}${OSC_ARROW}${x.art[1]}</span></button></li>`).join("")}</ol></section>
+    <dialog class="osc-dlg" id="oscDlg" aria-labelledby="oscTitle"></dialog>`;
+}
+function wireSmallChanges(){
+  const dlg = app.querySelector("#oscDlg"); if(!dlg) return;
+  let opener = null;
+  const show = i => {
+    const x = SMALL_CHANGES[i], next = SMALL_CHANGES[i+1], prev = SMALL_CHANGES[i-1];
+    if(!dlg.showModal){ window.open(x.pdf, "_blank"); return; }
+    dlg.innerHTML = `<div class="osc-head"><h2 id="oscTitle" tabindex="-1">${i+1}. ${esc(x.title)}</h2><button type="button" class="osc-x" aria-label="Close">\u00D7</button></div>
+      <div class="osc-body">${pdfViewHTML(x.pdf, x.title)}
+        <div class="pdf-actions"><a class="open-res" href="${esc(x.pdf)}" download>Download PDF \u2193</a><a class="open-res ghost" href="${esc(x.pdf)}" target="_blank" rel="noopener">Open in a new tab \u2197</a></div>
+        <div class="osc-nav">${prev?`<button type="button" data-osc-to="${i-1}">\u2190 ${i}. ${esc(prev.title)}</button>`:"<span></span>"}${next?`<button type="button" data-osc-to="${i+1}">${i+2}. ${esc(next.title)} \u2192</button>`:""}</div></div>`;
+    if(!dlg.open){ dlg.showModal(); document.documentElement.classList.add("osc-open"); }
+    dlg.querySelector(".osc-body").scrollTop = 0;
+    dlg.querySelector("#oscTitle").focus();
+    mountPdfViews();
+    gcCount({path:"One Small Change: "+x.title, title:"c-one-small-change", event:true});
+  };
+  app.querySelectorAll("[data-osc]").forEach(b=>b.onclick=()=>{ opener = b; show(+b.dataset.osc); });
+  dlg.addEventListener("click", e=>{
+    const to = e.target.closest("[data-osc-to]");
+    if(to) show(+to.dataset.oscTo);
+    else if(e.target===dlg || e.target.closest(".osc-x")) dlg.close();
+  });
+  dlg.addEventListener("close", ()=>{ document.documentElement.classList.remove("osc-open"); dlg.innerHTML = ""; if(opener) opener.focus(); });
 }
 /* Design Studio placeholder. When it launches: swap the .ds-shot box for a real screenshot, remove the "Coming in 2027" pill, and point the link at Design Studio. */
 function designStudioHTML(){
@@ -4189,6 +4266,7 @@ function restoreLibPlace(){
   requestAnimationFrame(()=>{ apply(); setTimeout(apply, 60); });
 }
 function route(){
+  document.documentElement.classList.remove("osc-open");
   clearInterval(hintTimer); clearInterval(proofTimer);
   const h = location.hash.slice(1);
   if(lastRoute!==null && LIB_ROUTES.has(lastRoute) && !LIB_ROUTES.has(h)) saveLibPlace();
