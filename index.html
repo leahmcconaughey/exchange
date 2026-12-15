@@ -195,7 +195,8 @@ nav.main a.on{color:var(--navy)}
 .tab{font-size:clamp(28px,4vw,40px);font-weight:800;text-decoration:none;color:var(--muted);padding:4px 18px 10px 0;margin-bottom:-2px;border-bottom:4px solid transparent;display:flex;align-items:baseline;gap:8px}
 .tab em{font-style:normal;font-size:15px;font-weight:700;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:1px 9px;color:var(--muted)}
 .tab.on{color:var(--navy);border-bottom-color:var(--orange)}
-.vid-tabs{margin:6px 0 18px}.vid-tabs .tab{font:inherit;font-size:clamp(20px,2.4vw,26px);font-weight:800;background:none;border:0;border-bottom:4px solid transparent;cursor:pointer;color:var(--muted);padding:4px 22px 10px 0}.vid-tabs .tab.on{color:var(--navy);border-bottom-color:var(--orange)}
+.vid-tabs{margin:6px 0 18px}
+.la-imgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.la-imgs figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.la-imgs img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#F4EEE6}.la-imgs figcaption{padding:10px 14px;font-size:15px;color:var(--muted)}@media(max-width:700px){.la-imgs{grid-template-columns:1fr}}.vid-tabs .tab{font:inherit;font-size:clamp(20px,2.4vw,26px);font-weight:800;background:none;border:0;border-bottom:4px solid transparent;cursor:pointer;color:var(--muted);padding:4px 22px 10px 0}.vid-tabs .tab.on{color:var(--navy);border-bottom-color:var(--orange)}
 .tab.on em{background:var(--navy);border-color:var(--navy);color:#fff}
 .tab-desc{color:var(--muted);font-size:17px;margin:14px 0 0;max-width:62ch}
 .selects{grid-template-columns:repeat(var(--cols,5),minmax(0,1fr))}
@@ -3989,6 +3990,45 @@ function slidesDownload(u){
   if(file) return `https://drive.google.com/uc?export=download&id=${file[1]}`;
   return u;
 }
+/* Lesson analysis resources: the transcript, the photos, and the Engagement Blueprint under tabs.
+   Match by title. "transcript" uses the row's Primary Link PDF. */
+const LA_DIR = "docs/lesson-analysis/";
+const RES_TABS = [
+  {match:/stacks of cups/i, images:[
+    ["stacks-of-cups-1.jpg","The warm-up on the board: write mathematical questions about the two stacks of cups"],
+    ["stacks-of-cups-2.jpg","One student's warm-up questions in the workbook"],
+    ["stacks-of-cups-3.jpg","A student's first attempt at the task, with a calculator"],
+    ["stacks-of-cups-4.jpg","The task on the board, with the teacher's x and y labels and y/x"]]},
+];
+const resTabsFor = r => RES_TABS.find(t=>t.match.test(r.title));
+function resTabList(r, pdfLink){
+  const t = resTabsFor(r);
+  return [{name:"Transcript", pdf:pdfLink}, {name:"Images", images:t.images}, {name:"Engagement Blueprint", pdf:BLUEPRINT_PDF}];
+}
+function resTabPanel(tab, title){
+  if(tab.pdf) return pdfViewHTML(tab.pdf, title+" · "+tab.name);
+  return `<div class="la-imgs">${tab.images.map(([f,cap])=>`<figure><a href="${LA_DIR+f}" target="_blank" rel="noopener"><img src="${LA_DIR+f}" alt="${esc(cap)}" loading="lazy"></a><figcaption>${esc(cap)}</figcaption></figure>`).join("")}</div>`;
+}
+function resTabsHTML(r, pdfLink){
+  const tabs = resTabList(r, pdfLink);
+  return `<div class="tabs vid-tabs" role="tablist" aria-label="Parts of this resource">${tabs.map((t,i)=>`<button type="button" role="tab" class="tab${i?"":" on"}" aria-selected="${!i}" data-t="${i}">${esc(t.name)}</button>`).join("")}</div><div class="res-tab-panel">${resTabPanel(tabs[0], r.title)}</div>`;
+}
+function wireResTabs(r, pdfLink){
+  if(!resTabsFor(r) || !pdfLink) return;
+  const tabs = resTabList(r, pdfLink);
+  app.querySelectorAll(".pdf-main .vid-tabs .tab").forEach(b=>b.onclick=()=>{
+    if(b.classList.contains("on")) return;
+    app.querySelectorAll(".pdf-main .vid-tabs .tab").forEach(x=>{const on=x===b; x.classList.toggle("on",on); x.setAttribute("aria-selected",on);});
+    const t = tabs[+b.dataset.t];
+    app.querySelector(".res-tab-panel").innerHTML = resTabPanel(t, r.title);
+    const [dl, open] = app.querySelectorAll(".pdf-aside .open-res");
+    const href = t.pdf || pdfLink;
+    if(dl){ dl.href = href; dl.textContent = t.pdf===BLUEPRINT_PDF ? "Download the Blueprint ↓" : "Download the transcript ↓"; }
+    if(open) open.href = href;
+    mountPdfViews();
+  });
+  const dl = app.querySelector(".pdf-aside .open-res"); if(dl) dl.textContent = "Download the transcript ↓";
+}
 function renderResource(r){
   /* In part-labeled series (Mastery-Based Grading), chapters and extra links sit right under the video */
   const sr = seriesFor(r);
@@ -4015,7 +4055,7 @@ function renderResource(r){
       <aside class="pdf-aside"><p class="desc">${esc(r.summary)}</p><div class="pdf-actions side-actions"><a class="open-res" href="${esc(slidesFull(slides))}" target="_blank" rel="noopener">Open full screen \u2197</a>${r.slides?`<a class="open-res ghost" href="${esc(slidesDownload(r.slides))}" ${/^https?:/i.test(r.slides)?`target="_blank" rel="noopener"`:"download"}>Download the slides \u2193</a>`:""}</div></aside></div>`:""}
     ${(embed||slides)?nextUpHTML(q):""}
     ${early?chapBlock+linkBlock:""}
-    ${pdf&&!embed&&!slides?`<div class="pdf-side"><div class="pdf-main">${pdfViewHTML(pdfLink, r.title)}</div>
+    ${pdf&&!embed&&!slides?`<div class="pdf-side"><div class="pdf-main">${resTabsFor(r)?resTabsHTML(r,pdfLink):pdfViewHTML(pdfLink, r.title)}</div>
       <aside class="pdf-aside"><p class="desc">${esc(r.summary)}</p><div class="pdf-actions side-actions"><a class="open-res" href="${esc(pdfLink)}" download>Download PDF \u2193</a><a class="open-res ghost" href="${esc(pdfLink)}" target="_blank" rel="noopener">Open in a new tab \u2197</a>${isPdf(r.slides)?`<a class="open-res ghost" href="${esc(r.slides)}" download>Download the slides \u2193</a>`:""}</div></aside></div>${isPdf(r.slides)?`<section class="slides-pdf"><div class="eyebrow">The slides</div>${pdfViewHTML(r.slides, r.title+" slides")}</section>`:""}`
       : (side||slides)?"":`<p class="desc">${esc(r.summary)}</p>`}
     ${notesHTML(r, pdf ? "What you will learn" : "As you watch")}
@@ -4039,6 +4079,7 @@ function renderResource(r){
     ${!(embed||slides)?nextUpHTML(q):""}
   </article>`;
   placeBlueprint(r);
+  wireResTabs(r, pdfLink);
   wireRows(app);
   if(embed) wireChapters(embed);
   mountPdfViews();
