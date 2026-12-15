@@ -452,6 +452,12 @@ a.sm-open{text-decoration:none}
 .guide-sec{margin:26px 0}.guide-sec h2{margin:4px 0 6px}
 .grid + .tryit-grid,.grid + .part-grid{margin-top:26px}
 .tryit-grid + .precheck,.grid + .precheck{margin-top:26px}
+.ds-feature{display:grid;grid-template-columns:260px minmax(0,1fr);gap:30px;align-items:center;background:#fff;border:2.5px solid var(--orange);border-radius:20px;padding:24px 28px;margin:0}
+.ds-shot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;aspect-ratio:16/10;border-radius:14px;background:var(--beige);border:1.5px dashed #C9A27C;color:var(--navy);font-size:14px;font-weight:600}
+.ds-shot svg{width:96px;height:auto}.ds-feature h2{margin:4px 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}.ds-feature p{margin:0;max-width:680px;line-height:1.55}
+.ds-soon{font-size:14px;font-weight:700;background:var(--peach);color:var(--navy);border-radius:999px;padding:5px 14px}
+.ds-feature a{display:inline-block;margin-top:12px;font-weight:700}
+@media(max-width:720px){.ds-feature{grid-template-columns:minmax(0,1fr);padding:20px;gap:18px}}
 .series-note{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 18px;font-size:15px;line-height:1.55;color:var(--muted)}
 .series-note b{color:var(--navy)}
 .res-icon{width:44px;height:44px;border-radius:12px;background:var(--beige);color:var(--blue);display:grid;place-items:center;flex:none}
@@ -1234,7 +1240,7 @@ const COLLECTIONS = [
  {id:"engagement-blueprint", byResTag:["Engagement Blueprint"], title:"Explore the Engagement Blueprint", blurb:"A guide for designing the conditions for engagement", tone:"peach", icon:"compass", leaders:true,
   resources:["r-engagement-blueprint","r-engagement-blueprint-lesson-flow","r-engagement-blueprint-reference-guide"], stories:["stepping-back-so-students-can-step-up","learning-spanish-beyond-the-textbook","students-take-a-seat-at-the-table","finding-learning-all-around-us","whats-beneath-the-surface"]},
  {id:"build-a-better-unit", byResTag:["Unit Design"], title:"Build a Better Unit", blurb:"Align learning, assessment & instruction", tone:"sky", icon:"check",
-  resources:["r-effective-unit-design"], resourcesFirst:true,
+  resources:["r-effective-unit-design"], resourcesFirst:true, designStudio:true,
   stories:["seeing-the-big-picture","students-take-a-seat-at-the-table","whats-beneath-the-surface","brewing-up-real-world-math","when-words-have-a-purpose","learning-spanish-beyond-the-textbook"]},
  {id:"5-minutes-or-less", byResTag:["5 Minutes Or Less"], title:"5 Minutes or Less", blurb:"Quick ideas, examples & videos", tone:"blue", icon:"clock",
   stories:["a-small-shift-that-gets-students-thinking","less-telling-more-thinking","finding-learning-all-around-us","rethinking-needs-and-wants","concept-before-content"]}
@@ -1967,6 +1973,7 @@ function renderCollection(c){
   const sib = hub && hub.hub.map(collById).find(x=>x.id!==c.id && hasItems(x));
   const list = c.stories.map(x=>bySlug[x]).filter(Boolean);
   const rlist = (c.resources||[]).map(x=>resBySlug[x]).filter(Boolean);
+  /* designStudio:true on a collection shows the Design Studio placeholder at the top of its page */
   /* resourcesFirst:true on a collection shows its resources above its stories */
   const storyGrid = list.length ? `<div class="grid">${list.map(cardHTML).join("")}</div>` : "";
   app.innerHTML = `<article class="wrap story">
@@ -1975,6 +1982,7 @@ function renderCollection(c){
     ${sib?`<a class="other-path" href="#c-${sib.id}" data-coll="${sib.id}">${c.series?"Learning with colleagues?":"Learning on your own?"} Try <b>${esc(sib.title)}</b> →</a>`:""}
     ${c.fb?proofHTML(FEEDBACK[c.fb]):""}
     ${c.rotQuotes?rotHTML(c):""}
+    ${c.designStudio?designStudioHTML():""}
     ${c.resourcesFirst?"":storyGrid}
     ${rlist.length?(SERIES_QUESTIONS[c.id]
       ? `<div class="part-grid">${rlist.map((r,i)=>partCardHTML(r,i,Math.max(rlist.length,Object.keys(SERIES_QUESTIONS[c.id]).length),SERIES_QUESTIONS[c.id][i+1]||[],c)).join("")}</div>`
@@ -1993,6 +2001,15 @@ function renderCollection(c){
   if(c.rotQuotes) wireRot(c);
   if(c.schools) wireSchools();
   if(c.pdfs) mountPdfViews();
+}
+/* Design Studio placeholder. When it launches: swap the .ds-shot box for a real screenshot, remove the "Coming in 2027" pill, and point the link at Design Studio. */
+function designStudioHTML(){
+  const st = 'stroke="#05415B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+  return `<section class="ds-feature" aria-labelledby="ds-h">
+    <div class="ds-shot"><svg viewBox="0 0 120 76" aria-hidden="true"><rect x="3" y="3" width="114" height="70" rx="8" fill="#fff" ${st}/><path d="M3 20h114" ${st}/><rect x="14" y="31" width="26" height="30" rx="4" fill="#DDEEFA" ${st}/><rect x="47" y="31" width="26" height="30" rx="4" fill="#BFDCC2" ${st}/><rect x="80" y="31" width="26" height="30" rx="4" fill="#F2A766" ${st}/></svg><span>Preview coming soon</span></div>
+    <div><div class="eyebrow">For teachers</div><h2 id="ds-h">Design Studio <span class="ds-soon">Coming in 2027</span></h2>
+    <p>Design whole units using backward design, with every component in place. Then <span style="white-space:nowrap">Pre-Check</span> individual lessons as you go. Designed to connect with ClassVoice.</p>
+    <a href="#ecosystem" data-go="ecosystem">See how it fits together \u2192</a></div></section>`;
 }
 /* Rotating quotes: one at a time, a new one every 7 seconds; pauses on hover or focus, dots to pick */
 let rotTimer = null;
