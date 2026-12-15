@@ -1245,7 +1245,7 @@ const COLLECTIONS = [
   byResTag:["Participation Structures"], stories:[], resources:["r-purposeful-share-outs-six-structures-and-when-to-use-them"]},
  {id:"before-and-after", title:"Before and After", tag:"Quick Lesson Redesigns", blurb:"Real tasks from real classrooms: what students were doing, what changed, and why it deepens the thinking", tone:"sky", icon:"doc",
   stories:[], resources:BEFORE_AFTER.map(x=>x.slug)},
- {id:"one-small-change", title:"One Small Change", tag:"Quick Ideas to Try", blurb:"Very small changes to everyday classroom tasks that have a big impact on student thinking", tone:"peach", icon:"spark",
+ {id:"one-small-change", title:"One Small Change", tag:"Quick Ideas to Try", blurb:"Very small changes to everyday classroom tasks that have a big impact on student thinking", tone:"peach", icon:"spark", leaders:true,
   small:true, stories:[], resources:[]},
  {id:"student-voice", title:"Student Voice", tag:"Hear It from Students", blurb:"What meaningful learning feels like, in students\u2019 own words", tone:"orange", icon:"chat", byTag:"Student Voice",
   stories:[]},
@@ -1430,7 +1430,7 @@ function wireRows(root){
   });
 }
 /* Collection covers (made with tools/covermaker). Shown on the For Leaders & Coaches cards. */
-const COLL_COVERS = new Set(["coaching-chronicles","research-series","mastery-based-grading","professional-learning","participation-structures","watching-yourself-teach","learn-the-amt-framework","staff-meeting-ready","school-models","engagement-blueprint","coaching-conversation"]);
+const COLL_COVERS = new Set(["one-small-change","coaching-chronicles","research-series","mastery-based-grading","professional-learning","participation-structures","watching-yourself-teach","learn-the-amt-framework","staff-meeting-ready","school-models","engagement-blueprint","coaching-conversation"]);
 function collectionHTML(c, withCover){
   const n = c.stories.filter(x=>bySlug[x]).length, nr = (c.resources||[]).filter(x=>resBySlug[x]).length;
   const count = c.small ? `${SMALL_CHANGES.length} changes` : c.schools ? `${SCHOOLS.length} schools` : c.hub ? `${c.hub.length} paths` : c.series ? `${nr} ${c.unit||"tutorials"}${c.time?` · ${c.time}`:""}` : [n?`${n} stories`:"", nr?`${nr} resources`:""].filter(Boolean).join(" · ");
@@ -1626,9 +1626,11 @@ function renderLibrary(tab){
 /* ---------- LEADERS & COACHES ---------- */
 function renderLeaders(){
   /* Order mixes the card colors so neither column is all one tone */
-  const LEAD_ORDER = ["coaching-chronicles","research-series","mastery-based-grading","professional-learning","participation-structures","watching-yourself-teach","learn-the-amt-framework","staff-meeting-ready","school-models","engagement-blueprint","coaching-conversation"];
+  const LEAD_ORDER = ["coaching-chronicles","research-series","mastery-based-grading","professional-learning","watching-yourself-teach","learn-the-amt-framework","staff-meeting-ready","school-models","engagement-blueprint","coaching-conversation"];
+  /* LEAD_TOP: the collections Leah wants first on the page, above the Ecosystem and ClassVoice cards */
+  const LEAD_TOP = ["one-small-change","participation-structures"];
   const rank = c => { const i = LEAD_ORDER.indexOf(c.id); return i<0 ? 999 : i; };
-  const lead = COLLECTIONS.filter(c=>c.leaders).sort((x,y)=>rank(x)-rank(y));
+  const lead = COLLECTIONS.filter(c=>c.leaders && !LEAD_TOP.includes(c.id)).sort((x,y)=>rank(x)-rank(y));
   const sysStories = stories.filter(s=>s.pathway!=="Classroom" || s.focus.some(f=>["Leadership","Learning Walks","Coaching","Collective Practice"].includes(f)));
   /* Everything is for everyone, so this row shows resources about leading and growing the work */
   const lRes = resources.filter(r=>r.areas.some(a=>["Professional Learning","Mastery-Based Grading","ClassVoice"].includes(a)));
@@ -1638,7 +1640,7 @@ function renderLeaders(){
     <h1>For leaders &amp; coaches</h1>
     <p>Curated starting points for the next staff meeting, coaching conversation, or system-level question.</p>
   </section>
-  <section class="wrap lead-grid"><a class="coll tone-peach cv-lead eco-lead" href="#ecosystem" data-go="ecosystem"><img src="covers/ecosystem-thumb.png" alt="Page one of the LearningWorks Ecosystem: the competency wheel and Closing the gap"><span class="coll-tag">How It Fits Together</span><span class="coll-title tagged">The LearningWorks Ecosystem</span><span class="coll-blurb">How all the pieces fit together, from the Dashboard to Design Studio, ClassVoice, and the Exchange.</span><span class="coll-count">See how it fits together →</span></a><a class="coll tone-peach cv-lead" href="#classvoice" data-go="classvoice"><img src="classvoice-logo.png" alt=""><span class="coll-tag">For Schools &amp; Districts</span><span class="coll-title tagged">ClassVoice</span><span class="coll-blurb">Feedback on your lessons before you teach, and on the quality of classroom dialogue while you teach</span><span class="coll-count">See everything it does →</span></a>${lead.map(c=>collectionHTML(c,true)).join("")}</section>
+  <section class="wrap lead-grid">${LEAD_TOP.map(collById).filter(Boolean).map(c=>collectionHTML(c,true)).join("")}<a class="coll tone-peach cv-lead eco-lead" href="#ecosystem" data-go="ecosystem"><img src="covers/ecosystem-thumb.png" alt="Page one of the LearningWorks Ecosystem: the competency wheel and Closing the gap"><span class="coll-tag">How It Fits Together</span><span class="coll-title tagged">The LearningWorks Ecosystem</span><span class="coll-blurb">How all the pieces fit together, from the Dashboard to Design Studio, ClassVoice, and the Exchange.</span><span class="coll-count">See how it fits together →</span></a><a class="coll tone-peach cv-lead" href="#classvoice" data-go="classvoice"><img src="classvoice-logo.png" alt=""><span class="coll-tag">For Schools &amp; Districts</span><span class="coll-title tagged">ClassVoice</span><span class="coll-blurb">Feedback on your lessons before you teach, and on the quality of classroom dialogue while you teach</span><span class="coll-count">See everything it does →</span></a>${lead.map(c=>collectionHTML(c,true)).join("")}</section>
   <div class="wrap rows">
     ${rowHTML("lead-stories","Stories about leading the work","District and school stories, learning walks, and coaching", sysStories.map(cardHTML).join(""))}
     ${lRes.length?rowHTML("lead-res","Resources for leaders & coaches","", lRes.map(resourceHTML).join("")):""}
