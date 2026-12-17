@@ -1,6 +1,6 @@
-"""Covers for the Blueprint Micro-practices collection (1600x800), in the house template:
+"""Covers for the Blueprint Micro-moves collection (1600x800), in the house template:
 tag pill, a large grade and subject block, title, and the example's first two pages, tilted, in a circle.
-Run: python3 tools/covermaker/micro_practices_covers.py PAGES_DIR
+Run: python3 tools/covermaker/micro_moves_covers.py PAGES_DIR
 PAGES_DIR holds a PNG of each page, named like Rescue-Team1.png and Rescue-Team2.png."""
 import asyncio, os, html, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -16,12 +16,13 @@ TONES = {  # same as make_covers.py: bg, text, pill bg, pill text, underline, ci
 
 # (cover file, tone, title, meta, first page image, second page image)
 COVERS = [
- ("covers/95-Micro-practices-Seconds-and-Minutes.png", "sky", "Seconds and Minutes Sort", "Grade 4 | Math", "Seconds-and-Minutes1", "Seconds-and-Minutes2"),
- ("covers/96-Micro-practices-Poetry-Detectives.png", "peach", "Poetry Detectives", "Grade 4 | ELA", "Poetry-Detectives1", "Poetry-Detectives2"),
- ("covers/97-Micro-practices-Rescue-Team.png", "sage", "Rescue Team Evidence", "Grade 6 | Science", "Rescue-Team1", "Rescue-Team2"),
- ("covers/98-Micro-practices-Hammurabi-DBQ.png", "cream", "Hammurabi's Code DBQ", "Grade 7 | Social Studies", "Hammurabi-DBQ1", "Hammurabi-DBQ2"),
- ("covers/99-Micro-practices-Turkey-Heist.png", "navy", "The Great Turkey Heist", "Grade 11 | ELA", "Turkey-Heist1", "Turkey-Heist2"),
- ("covers/100-Micro-practices-Ancient-Greece-WebQuest.png", "orange", "Ancient Greece WebQuest", "Grade 8 | Social Studies", "Ancient-Greece-WebQuest1", "Ancient-Greece-WebQuest2"),
+ ("covers/101-Micro-moves-Cat-for-Christmas.png", "sage", "A Cat for Christmas", "Grade 2 | ELA", "Cat-for-Christmas1", "Cat-for-Christmas2"),
+ ("covers/95-Micro-moves-Seconds-and-Minutes.png", "sky", "Seconds and Minutes Sort", "Grade 4 | Math", "Seconds-and-Minutes1", "Seconds-and-Minutes2"),
+ ("covers/96-Micro-moves-Poetry-Detectives.png", "peach", "Poetry Detectives", "Grade 4 | ELA", "Poetry-Detectives1", "Poetry-Detectives2"),
+ ("covers/97-Micro-moves-Rescue-Team.png", "sage", "Rescue Team Evidence", "Grade 6 | Science", "Rescue-Team1", "Rescue-Team2"),
+ ("covers/98-Micro-moves-Hammurabi-DBQ.png", "cream", "Hammurabi's Code DBQ", "Grade 7 | Social Studies", "Hammurabi-DBQ1", "Hammurabi-DBQ2"),
+ ("covers/99-Micro-moves-Turkey-Heist.png", "navy", "The Great Turkey Heist", "Grade 11 | ELA", "Turkey-Heist1", "Turkey-Heist2"),
+ ("covers/100-Micro-moves-Ancient-Greece-WebQuest.png", "orange", "Ancient Greece WebQuest", "Grade 8 | Social Studies", "Ancient-Greece-WebQuest1", "Ancient-Greece-WebQuest2"),
 ]
 
 def page(tone, title, meta, p1, p2):
@@ -45,7 +46,7 @@ h1{{font-size:{size}px;line-height:1.06;font-weight:800;letter-spacing:-.02em;ma
 .p2{{right:130px;top:150px;transform:rotate(7deg)}} .p1{{right:270px;top:120px;transform:rotate(-5deg)}}
 </style></head><body><div class="circ"></div>
 <img class="pg p2" src="file://{p2}"><img class="pg p1" src="file://{p1}">
-<div class="txt"><div class="pill">Blueprint Micro-practices</div>
+<div class="txt"><div class="pill">Blueprint Micro-moves</div>
 <div class="gs"><div class="g">{html.escape(grade)}</div><div class="s">{html.escape(subj)}</div></div>
 <h1>{html.escape(title)}</h1></div></body></html>"""
 
@@ -55,7 +56,7 @@ async def main(pages_dir):
         b = await p.chromium.launch(args=["--allow-file-access-from-files"])
         pg = await b.new_page(viewport={"width": 1600, "height": 800})
         for out, tone, title, meta, a, c in COVERS:
-            tmp = "/tmp/_mp_cover.html"
+            tmp = "/tmp/_mm_cover.html"
             open(tmp, "w").write(page(tone, title, meta, f"{pages_dir}/{a}.png", f"{pages_dir}/{c}.png"))
             await pg.goto("file://" + tmp); await pg.wait_for_timeout(200)
             await pg.screenshot(path=os.path.join(ROOT, out)); print("made", out)
