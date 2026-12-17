@@ -461,6 +461,7 @@ a.sm-open{text-decoration:none}
 @media(max-width:720px){.ds-feature{grid-template-columns:minmax(0,1fr);padding:20px;gap:18px}}
 .series-note{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 18px;font-size:15px;line-height:1.55;color:var(--muted)}
 .series-note b{color:var(--navy)}
+.coll-intro{margin:22px 0 26px;color:var(--ink,#17364A)}
 .res-icon{width:44px;height:44px;border-radius:12px;background:var(--beige);color:var(--blue);display:grid;place-items:center;flex:none}
 .res-icon svg{width:24px;height:24px}
 .res-icon.big{width:64px;height:64px;background:#fff}
@@ -1142,16 +1143,16 @@ const MICRO_PRACTICES = [
   summary:"One set of summary cards and a prompt that asks students to restate, so the student work is copying."},
  {topic:"Hammurabi\u2019s Code DBQ", g:["7"], band:"Middle School", gLine:"Grade 7", subj:"Social Studies", file:"Hammurabi-DBQ", img:"98", comps:"1A, 1B, 1C",
   summary:"A great foundation, presented as a packet. Students are not made to interact with the artifacts, so they do not."},
+ {topic:"Ancient Greece WebQuest", g:["8"], band:"Middle School", gLine:"Grade 8", subj:"Social Studies", file:"Ancient-Greece-WebQuest", img:"100", comps:"1A, 1B, 1C",
+  summary:"Having students find their own artifacts sounds great, but the time goes to searching and the return on investment is not there."},
  {topic:"The Great Turkey Heist", g:["11"], band:"High School", gLine:"Grade 11", subj:"ELA", file:"Turkey-Heist", img:"99", comps:"1A, 1B, 2A, 2B",
-  summary:"A strong concept, but the evidence stays printed on whole pages, so the work stays clean, sterile, and surface level."},
- {topic:"Ancient Greece WebQuest", g:[], band:"", gLine:"", subj:"Social Studies", file:"Ancient-Greece-WebQuest", img:"100", comps:"1A, 1B, 1C",
-  summary:"Having students find their own artifacts sounds great, but the time goes to searching and the return on investment is not there."}
+  summary:"A strong concept, but the evidence stays printed on whole pages, so the work stays clean, sterile, and surface level."}
 ].map(x=>{
   const title = x.topic, focus = ["Engagement Blueprint","Meaning Making","Task Design","Blueprint Micro-practices"];
   const notes = `Components shown: ${x.comps}\nInside: the moment, takeaways, micro practices for each component shown, discussion prompts (about 10 minutes), a then and now, and an extended facilitator guide (15 minutes)`;
-  return {title, link:`docs/micro-practices/Micro-practices-${x.file}.pdf`, related:"", notes, slides:"", summary:x.summary,
+  return {title, link:`docs/micro-practices/Micro-practices-${x.file}.pdf?v=2`, related:"", notes, slides:"", summary:x.summary,
     grades:x.band?[x.band]:[], subjects:[x.subj], focus, places:[], org:"", school:"", subDistrict:"",
-    img:`covers/${x.img}-Micro-practices-${x.file}.png?v=1`, gs:x.gLine?`${x.gLine} \u00b7 ${x.subj}`:x.subj, gradeLevels:x.g, areas:areasOf(focus), type:"Blueprint Micro-practices", audience:[], slug:"r-"+slug(title),
+    img:`covers/${x.img}-Micro-practices-${x.file}.png?v=2`, gs:x.gLine?`${x.gLine} \u00b7 ${x.subj}`:x.subj, gradeLevels:x.g, areas:areasOf(focus), type:"Blueprint Micro-practices", audience:[], slug:"r-"+slug(title),
     allTags:[...(x.band?[x.band]:[]), x.subj, ...focus, "Blueprint Micro-practices", ...(x.gLine?[x.gLine]:[]), x.topic]};
 });
 /* One Small Change: very small changes to everyday tasks that have a big impact on student thinking.
@@ -1270,7 +1271,8 @@ const COLLECTIONS = [
   byResTag:["Participation Structures"], stories:[], resources:["r-purposeful-share-outs-six-structures-and-when-to-use-them"]},
  {id:"before-and-after", title:"Before and After", tag:"Quick Lesson Redesigns", blurb:"Real tasks from real classrooms: what students were doing, what changed, and why it deepens the thinking", tone:"sky", icon:"doc",
   stories:[], resources:BEFORE_AFTER.map(x=>x.slug)},
- {id:"blueprint-micro-practices", title:"Blueprint Micro-practices", tag:"Short Classroom Examples", blurb:"Single images and lesson moments from real classrooms, analyzed for how each Engagement Blueprint component is being used", tone:"sky", icon:"doc", leaders:true,
+ {id:"blueprint-micro-practices", title:"Blueprint Micro-practices", tag:"Short Classroom Examples", blurb:"Single images and lesson moments from real classrooms, analyzed for how each Engagement Blueprint component is being used, not just whether it is there", tone:"sky", icon:"doc", leaders:true,
+  intro:`<b>What these are:</b> Each micro-practice is one image or one lesson moment from a real classroom, not a full lesson and not a full case study. Each is analyzed for every Engagement Blueprint component it shows, from 1A through 2D, to surface the micro practices: the small decisions about how a component is used. The question is never whether a component is there. The question is how it is being used.<br><br><b>Look first, then read:</b> Before you read the guide or Leah\u2019s takeaways, look at the images and examine them for yourself. What are students actually doing? Where is the thinking happening, and where is it not? Which components do you see, and how are they being used? Then read the analysis and compare it with what you noticed. Ask the same of your participants: let them look and talk before they read.<br><br><b>Using them in a session:</b> Each example supports 5 to 20 minutes of discussion. The images are on their own pages at the end of each PDF, so you can project or print them. The Hammurabi\u2019s Code DBQ is the exception: it comes from a published packet, so its pages are described rather than shown. Each PDF also includes two or three discussion prompts for about 10 minutes, a then and now that shows a possible redesign, and a 15-minute facilitator guide.`,
   stories:[], resources:MICRO_PRACTICES.map(x=>x.slug)},
  {id:"one-small-change", title:"One Small Change", tag:"Quick Ideas to Try", blurb:"Very small changes to everyday classroom tasks that have a big impact on student thinking", tone:"peach", icon:"spark", leaders:true,
   small:true, stories:[], resources:[]},
@@ -2051,12 +2053,13 @@ function renderCollection(c){
   const list = c.stories.map(x=>bySlug[x]).filter(Boolean);
   const rlist = (c.resources||[]).map(x=>resBySlug[x]).filter(Boolean);
   /* designStudio:true on a collection shows the Design Studio placeholder at the top of its page */
-  /* resourcesFirst:true on a collection shows its resources above its stories */
+  /* resourcesFirst:true on a collection shows its resources above its stories. intro:`...` shows a note box under the title, before the cards */
   const storyGrid = list.length ? `<div class="grid">${list.map(cardHTML).join("")}</div>` : "";
   app.innerHTML = `<article class="wrap story">
     ${hub?`<a class="back" href="#c-${hub.id}" data-coll="${hub.id}">← Back to ${esc(hub.title)}</a>`:`<a class="back" href="#stories" data-go="stories">← Back to the library</a>`}
     <div class="coll-hero tone-${c.tone}"><span class="coll-icon">${CICONS[c.icon]}</span><div><div class="eyebrow">${c.tag?esc(c.tag)+" · ":""}Curated Collection</div><h1>${esc(c.title)}</h1><p>${esc(c.blurb)}</p>${c.timeNote?`<p class="coll-time">${esc(c.timeNote)}</p>`:""}</div></div>
     ${sib?`<a class="other-path" href="#c-${sib.id}" data-coll="${sib.id}">${c.series?"Learning with colleagues?":"Learning on your own?"} Try <b>${esc(sib.title)}</b> →</a>`:""}
+    ${c.intro?`<div class="series-note coll-intro">${c.intro}</div>`:""}
     ${c.fb?proofHTML(FEEDBACK[c.fb]):""}
     ${c.rotQuotes?rotHTML(c):""}
     ${c.designStudio?designStudioHTML():""}

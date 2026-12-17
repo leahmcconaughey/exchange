@@ -21,7 +21,7 @@ COVERS = [
  ("covers/97-Micro-practices-Rescue-Team.png", "sage", "Rescue Team Evidence", "Grade 6 | Science", "Rescue-Team1", "Rescue-Team2"),
  ("covers/98-Micro-practices-Hammurabi-DBQ.png", "cream", "Hammurabi's Code DBQ", "Grade 7 | Social Studies", "Hammurabi-DBQ1", "Hammurabi-DBQ2"),
  ("covers/99-Micro-practices-Turkey-Heist.png", "navy", "The Great Turkey Heist", "Grade 11 | ELA", "Turkey-Heist1", "Turkey-Heist2"),
- ("covers/100-Micro-practices-Ancient-Greece-WebQuest.png", "orange", "Ancient Greece WebQuest", "Social Studies", "Ancient-Greece-WebQuest1", "Ancient-Greece-WebQuest2"),
+ ("covers/100-Micro-practices-Ancient-Greece-WebQuest.png", "orange", "Ancient Greece WebQuest", "Grade 8 | Social Studies", "Ancient-Greece-WebQuest1", "Ancient-Greece-WebQuest2"),
 ]
 
 def page(tone, title, meta, p1, p2):
