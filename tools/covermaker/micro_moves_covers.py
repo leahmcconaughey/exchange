@@ -20,6 +20,7 @@ COVERS = [
  ("covers/103-Micro-moves-Doughnut-Array.png", "peach", "Doughnut Array", "Grade 3 | Math", "Doughnut-Array1", "Doughnut-Array2"),
  ("covers/95-Micro-moves-Seconds-and-Minutes.png", "sky", "Seconds and Minutes Sort", "Grade 4 | Math", "Seconds-and-Minutes1", "Seconds-and-Minutes2"),
  ("covers/96-Micro-moves-Poetry-Detectives.png", "peach", "Poetry Detectives", "Grade 4 | ELA", "Poetry-Detectives1", "Poetry-Detectives2"),
+ ("covers/104-Micro-moves-Battle-of-the-Beaks.png", "sky", "Battle of the Beaks", "Grade 4 | Science", "Battle-of-the-Beaks1", "Battle-of-the-Beaks2"),
  ("covers/102-Micro-moves-Rainfall-Line-Plot.png", "navy", "Rainfall Line Plot", "Grade 5 | Math", "Rainfall-Line-Plot1", "Rainfall-Line-Plot2"),
  ("covers/97-Micro-moves-Rescue-Team.png", "sage", "Rescue Team Evidence", "Grade 6 | Science", "Rescue-Team1", "Rescue-Team2"),
  ("covers/98-Micro-moves-Hammurabi-DBQ.png", "cream", "Hammurabi's Code DBQ", "Grade 7 | Social Studies", "Hammurabi-DBQ1", "Hammurabi-DBQ2"),
