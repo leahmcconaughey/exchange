@@ -1129,6 +1129,31 @@ const BEFORE_AFTER = [
     img:`covers/${x.img}-Before-and-After-${x.file}.png?v=3`, gs:`${x.gLine} \u00b7 ${x.subj}`, gradeLevels:x.g, areas:areasOf(focus), type:"Before and After", audience:[], slug:"r-"+slug(title),
     allTags:[x.band, x.subj, ...focus, "Before and After", x.gLine, x.topic]};
 });
+/* Blueprint Micro-practices: short examples from real classrooms (single images or lesson moments, 5 to 20 minutes of discussion).
+   Each PDF analyzes the example for every Engagement Blueprint component it shows: the micro practices (how the component is used, not
+   whether it is there), discussion prompts, a then and now, and an extended facilitator guide.
+   PDFs in docs/micro-practices, covers in covers (made with tools/covermaker/micro_practices_covers.py). Listed by grade. */
+const MICRO_PRACTICES = [
+ {topic:"Seconds and Minutes Sort", g:["4"], band:"Elementary", gLine:"Grade 4", subj:"Math", file:"Seconds-and-Minutes", img:"95", comps:"1A, 1B, 1C, 2A, 2B, 2D",
+  summary:"A strong concept, but each card disappears once it is placed, so many students sorted in seconds without thinking deeply."},
+ {topic:"Poetry Detectives", g:["4"], band:"Elementary", gLine:"Grade 4", subj:"ELA", file:"Poetry-Detectives", img:"96", comps:"1A, 1B, 1C, 2B",
+  summary:"Students hunted for poetry elements one poem at a time, so the final verdict had no connection to the analysis."},
+ {topic:"Rescue Team Evidence", g:["6"], band:"Middle School", gLine:"Grade 6", subj:"Science", file:"Rescue-Team", img:"97", comps:"1A, 1B, 1C",
+  summary:"One set of summary cards and a prompt that asks students to restate, so the student work is copying."},
+ {topic:"Hammurabi\u2019s Code DBQ", g:["7"], band:"Middle School", gLine:"Grade 7", subj:"Social Studies", file:"Hammurabi-DBQ", img:"98", comps:"1A, 1B, 1C",
+  summary:"A great foundation, presented as a packet. Students are not made to interact with the artifacts, so they do not."},
+ {topic:"The Great Turkey Heist", g:["11"], band:"High School", gLine:"Grade 11", subj:"ELA", file:"Turkey-Heist", img:"99", comps:"1A, 1B, 2A, 2B",
+  summary:"A strong concept, but the evidence stays printed on whole pages, so the work stays clean, sterile, and surface level."},
+ {topic:"Ancient Greece WebQuest", g:[], band:"", gLine:"", subj:"Social Studies", file:"Ancient-Greece-WebQuest", img:"100", comps:"1A, 1B, 1C",
+  summary:"Having students find their own artifacts sounds great, but the time goes to searching and the return on investment is not there."}
+].map(x=>{
+  const title = x.topic, focus = ["Engagement Blueprint","Meaning Making","Task Design","Blueprint Micro-practices"];
+  const notes = `Components shown: ${x.comps}\nInside: the moment, takeaways, micro practices for each component shown, discussion prompts (about 10 minutes), a then and now, and an extended facilitator guide (15 minutes)`;
+  return {title, link:`docs/micro-practices/Micro-practices-${x.file}.pdf`, related:"", notes, slides:"", summary:x.summary,
+    grades:x.band?[x.band]:[], subjects:[x.subj], focus, places:[], org:"", school:"", subDistrict:"",
+    img:`covers/${x.img}-Micro-practices-${x.file}.png?v=1`, gs:x.gLine?`${x.gLine} \u00b7 ${x.subj}`:x.subj, gradeLevels:x.g, areas:areasOf(focus), type:"Blueprint Micro-practices", audience:[], slug:"r-"+slug(title),
+    allTags:[...(x.band?[x.band]:[]), x.subj, ...focus, "Blueprint Micro-practices", ...(x.gLine?[x.gLine]:[]), x.topic]};
+});
 /* One Small Change: very small changes to everyday tasks that have a big impact on student thinking.
    The collection page is a running list. Each change opens in a pop-up that shows its PDF: the change, then the samples.
    To add one: put its PDF in docs/one-small-change and add a line here. Newest goes last; the numbers fill in on their own.
@@ -1197,7 +1222,7 @@ async function boot(){
     const res = await fetch(SHEET_CSV, {cache:"no-store"});
     if(!res.ok) throw new Error(res.status);
     const {S,R} = buildData(parseCSV(await res.text()));
-    stories = S; resources = [...R, ...COACHING_CHRONICLES, ...BEFORE_AFTER];
+    stories = S; resources = [...R, ...COACHING_CHRONICLES, ...BEFORE_AFTER, ...MICRO_PRACTICES];
     startApp();
   }catch(err){
     app.innerHTML = `<div class="wrap loading"><b>The stories couldn't load right now.</b><br>Please refresh the page in a moment.</div>`;
@@ -1245,6 +1270,8 @@ const COLLECTIONS = [
   byResTag:["Participation Structures"], stories:[], resources:["r-purposeful-share-outs-six-structures-and-when-to-use-them"]},
  {id:"before-and-after", title:"Before and After", tag:"Quick Lesson Redesigns", blurb:"Real tasks from real classrooms: what students were doing, what changed, and why it deepens the thinking", tone:"sky", icon:"doc",
   stories:[], resources:BEFORE_AFTER.map(x=>x.slug)},
+ {id:"blueprint-micro-practices", title:"Blueprint Micro-practices", tag:"Short Classroom Examples", blurb:"Single images and lesson moments from real classrooms, analyzed for how each Engagement Blueprint component is being used", tone:"sky", icon:"doc", leaders:true,
+  stories:[], resources:MICRO_PRACTICES.map(x=>x.slug)},
  {id:"one-small-change", title:"One Small Change", tag:"Quick Ideas to Try", blurb:"Very small changes to everyday classroom tasks that have a big impact on student thinking", tone:"peach", icon:"spark", leaders:true,
   small:true, stories:[], resources:[]},
  {id:"student-voice", title:"Student Voice", tag:"Hear It from Students", blurb:"What meaningful learning feels like, in students\u2019 own words", tone:"orange", icon:"chat", byTag:"Student Voice",
@@ -1312,7 +1339,7 @@ const CICONS = {
 };
 const bySlug = Object.fromEntries(stories.map(s=>[s.slug,s]));
 
-const RES_TYPE_ICON = {"Before and After":"doc","Slideshow":"bookicon","Slides":"bookicon","Tutorial":"play","Tutorial Video":"play","Video":"play","Template":"doc","Protocol":"list","Guide":"bookicon"};
+const RES_TYPE_ICON = {"Before and After":"doc","Blueprint Micro-practices":"doc","Slideshow":"bookicon","Slides":"bookicon","Tutorial":"play","Tutorial Video":"play","Video":"play","Template":"doc","Protocol":"list","Guide":"bookicon"};
 const resBySlug = Object.fromEntries(resources.map(r=>[r.slug,r]));
 COLLECTIONS.forEach(c=>{ if(c.byResTag){ const tags = c.byResTag.map(t=>t.toLowerCase()); c.resources = [...new Set([...(c.resources||[]), ...resources.filter(r=>r.focus.some(f=>tags.includes(f.toLowerCase()))).map(r=>r.slug)])]; } });
 COLLECTIONS.forEach(c=>{ if(c.byGrades) c.stories = [...new Set([...c.stories, ...stories.filter(s=>s.grades.includes("Elementary") || s.gradeLevels.some(g=>c.byGrades.includes(g))).map(s=>s.slug)])]; });
