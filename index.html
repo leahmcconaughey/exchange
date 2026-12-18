@@ -347,6 +347,16 @@ nav.main a.on{color:var(--navy)}
 .wh-clear{font:inherit;font-weight:700;font-size:14.5px;background:none;border:0;color:var(--blue);cursor:pointer;padding:0}
 .sm-card.flash{animation:smflash 1.6s ease}
 @keyframes smflash{0%,40%{box-shadow:0 0 0 3px var(--blue)}100%{box-shadow:0 0 0 0 transparent}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sm-all{margin-top:30px}
+.sm-all-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:16px}.sm-all-head h2{margin:0}
+.sm-find input{font:inherit;font-size:16px;width:300px;max-width:100%;padding:11px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--navy)}
+.sm-find input:focus{outline:none;border-color:var(--blue)}
+.sm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sm-grid .sm-card[hidden]{display:none}
+.sm-none{color:var(--muted);font-size:16px}
+@media (max-width:900px){.sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.sm-grid{grid-template-columns:minmax(0,1fr)}.sm-find input{width:100%}}
 .sm-card{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
 .track>.sm-card{flex-basis:clamp(270px,calc((100% - 40px)/3),420px)}
 .sm-open{margin-top:auto;align-self:flex-start;font:inherit;font-weight:700;font-size:14.5px;color:var(--blue);background:none;border:0;padding:4px 0;cursor:pointer;position:relative;z-index:2}
@@ -3644,7 +3654,11 @@ function schoolsHTML(){
         <a class="wh-pdf" href="docs/Competency-Wheel.pdf" target="_blank" rel="noopener">Download the framework (PDF) \u2197</a>
       </div><div class="wh-detail" hidden></div></div>
     </section>
-    ${rowHTML("sm-row","Districts and Schools","",cards)}
+    <section class="sm-all" id="sm-row">
+      <div class="sm-all-head"><h2>Districts and Schools</h2><label class="sm-find"><span class="sr-only">Find a district or school</span><input type="search" id="smFind" placeholder="Find a district or school" autocomplete="off"></label></div>
+      <div class="sm-grid">${cards}</div>
+      <p class="sm-none" hidden>No district or school by that name yet.</p>
+    </section>
 `;
 }
 function wireSchools(){
@@ -3657,17 +3671,19 @@ function wireSchools(){
     const w = info(i), list = SCHOOLS.map((sc,k)=>[sc,k]).filter(([sc])=>sc.parts.includes(w.part));
     segs.forEach(g=>g.classList.toggle("on", g.dataset.i===String(i)));
     det.innerHTML = `<div class="eyebrow" style="color:${w.color}">${esc(w.group)}</div><h2>${esc(w.title)}</h2>
-      <p class="wh-count">${list.length} ${list.length===1?"school":"schools"}${locked!==null?" \u00B7 shown in the cards below":""}</p>
+      <p class="wh-count">${list.length} ${list.length===1?"school":"schools"}</p>
       <ul class="wh-schools">${list.map(([sc,k])=>`<li><button type="button" data-go-school="${k}"><b>${esc(sc.name)}</b><span>${esc(sc.place)}</span></button></li>`).join("")}</ul>
-      ${locked!==null?`<button type="button" class="wh-clear">Show all schools</button>`:""}`;
+      ${locked!==null?`<button type="button" class="wh-clear">Close this list</button>`:""}`;
     def.hidden=true; det.hidden=false;
     det.querySelectorAll("[data-go-school]").forEach(b=>b.onclick=()=>goSchool(+b.dataset.goSchool));
     const cl = det.querySelector(".wh-clear"); if(cl) cl.onclick=()=>{ locked=null; filter(null); show(null); };
   };
-  const filter = part => {
-    app.querySelectorAll(".sm-card").forEach(c=>{ c.hidden = !!part && !c.dataset.parts.split("|").includes(part); });
-    if(track){ track.scrollLeft = 0; track.dispatchEvent(new Event("scroll")); }
-  };
+  /* The wheel only changes the list under it. Every district and school card always stays visible below. */
+  const filter = () => {};
+  const find = app.querySelector("#smFind"), none = app.querySelector(".sm-none");
+  if(find) find.addEventListener("input", ()=>{ const q = find.value.trim().toLowerCase(); let n=0;
+    app.querySelectorAll(".sm-card").forEach(c=>{ const hit = !q || c.textContent.toLowerCase().includes(q); c.hidden = !hit; if(hit) n++; });
+    if(none) none.hidden = n>0; });
   const goSchool = k => go("school-"+schoolSlug(SCHOOLS[k]));
   segs.forEach(g=>{
     const i = g.dataset.i==="core" ? "core" : +g.dataset.i;
