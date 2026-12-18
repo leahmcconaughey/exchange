@@ -23,6 +23,7 @@ COVERS = [
  ("covers/96-Micro-moves-Poetry-Detectives.png", "peach", "Poetry Detectives", "Grade 4 | ELA", "Poetry-Detectives1", "Poetry-Detectives2"),
  ("covers/104-Micro-moves-Battle-of-the-Beaks.png", "sky", "Battle of the Beaks", "Grade 4 | Science", "Battle-of-the-Beaks1", "Battle-of-the-Beaks2"),
  ("covers/102-Micro-moves-Rainfall-Line-Plot.png", "navy", "Rainfall Line Plot", "Grade 5 | Math", "Rainfall-Line-Plot1", "Rainfall-Line-Plot2"),
+ ("covers/106-Micro-moves-Comparing-Volumes.png", "sage", "Comparing Volumes", "Grade 5 | Math", "Comparing-Volumes1", "Comparing-Volumes2"),
  ("covers/97-Micro-moves-Rescue-Team.png", "sage", "Rescue Team Evidence", "Grade 6 | Science", "Rescue-Team1", "Rescue-Team2"),
  ("covers/98-Micro-moves-Hammurabi-DBQ.png", "cream", "Hammurabi's Code DBQ", "Grade 7 | Social Studies", "Hammurabi-DBQ1", "Hammurabi-DBQ2"),
  ("covers/99-Micro-moves-Turkey-Heist.png", "navy", "The Great Turkey Heist", "Grade 11 | ELA", "Turkey-Heist1", "Turkey-Heist2"),
