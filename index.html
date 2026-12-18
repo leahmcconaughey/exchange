@@ -395,6 +395,17 @@ a.sm-open{text-decoration:none}
 .sp-tabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--orange)}
 .sp-panels .sp-sec{margin-top:18px}
 .sp-sec-title{margin:0;font-size:24px;line-height:1.2}
+.sp-player{display:grid;gap:12px}
+.sp-stage .sp-tile{width:100%}
+.sp-pl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.sp-pl button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;font:inherit;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;color:var(--navy)}
+.sp-pl button b{font-size:15px;line-height:1.3}
+.sp-pl button:hover{border-color:var(--blue)}
+.sp-pl button[aria-pressed="true"]{border-color:var(--navy);background:#F3F8FC;box-shadow:inset 4px 0 0 var(--orange)}
+.sp-cols .sp-grid:has(.sp-player){grid-template-columns:minmax(0,1fr)}
+.sp-grid:has(.sp-player){grid-template-columns:minmax(0,1fr)}
+.sp-sec:not(.sp-split) .sp-player{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start;gap:18px}
+@media (max-width:860px){.sp-sec:not(.sp-split) .sp-player{grid-template-columns:minmax(0,1fr)}}
 .sp-title-top{padding:12px 16px 10px}
 .sp-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start;margin-top:4px}
 .sp-cols .sp-intro,.sp-cols .sp-quote{max-width:none}
@@ -3749,7 +3760,12 @@ function renderSchool(sc){
       ${sec.list?`<ol class="sp-list">${sec.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}
       ${sec.quote?`<blockquote class="sp-quote"><p>“${esc(sec.quote[0])}”</p><cite>${esc(sec.quote[1])}</cite></blockquote>`:""}`.trim();
     const block = sec.fn&&SCHOOL_BLOCKS[sec.fn]?SCHOOL_BLOCKS[sec.fn](sc):"";
-    const tiles = sec.items.filter(([t])=>byTitle[t]).map(([t,cap])=>schoolTileHTML(sc,byTitle[t],cap)).join("");
+    const its = sec.items.filter(([t])=>byTitle[t]);
+    /* Two or more materials: one viewer, with a list to switch between them (like a playlist) */
+    const tiles = its.length>1
+      ? `<div class="sp-player"><div class="sp-stage">${its.map(([t,cap],i)=>`<div class="sp-slot"${i?" hidden":""}>${schoolTileHTML(sc,byTitle[t],cap)}</div>`).join("")}</div>
+         <ol class="sp-pl" aria-label="Materials in this section">${its.map(([t],i)=>{ const k=byTitle[t][1]; return `<li><button type="button" data-slot="${i}" aria-pressed="${i===0}"><span class="sm-kind k-${k}">${FILE_KIND[k]}</span><b>${esc(t)}</b></button></li>`; }).join("")}</ol></div>`
+      : its.map(([t,cap])=>schoolTileHTML(sc,byTitle[t],cap)).join("");
     const split = words && tiles;
     return `<section class="sp-sec${split?" sp-split":""}" id="sp-${n}" role="tabpanel" aria-labelledby="sp-tab-${n}"${n?" hidden":""}>
       <h2 class="sp-sec-title">${esc(sec.h)}</h2>
@@ -3788,6 +3804,12 @@ function renderSchool(sc){
     const row = panels[i] && panels[i].querySelector(".track"); if(row) row.dispatchEvent(new Event("scroll"));
     const bar = app.querySelector(".sp-tabs"); if(bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({block:"start"});
   };
+  app.querySelectorAll(".sp-player").forEach(pl=>{
+    const slots=[...pl.querySelectorAll(".sp-slot")], btns=[...pl.querySelectorAll("[data-slot]")];
+    btns.forEach(b=>b.onclick=()=>{ const i=+b.dataset.slot;
+      slots.forEach((s,k)=>{ if(k!==i && !s.hidden) s.querySelectorAll("iframe").forEach(f=>{ if(/youtube/.test(f.src)) f.src=f.src; }); s.hidden = k!==i; });
+      btns.forEach((x,k)=>x.setAttribute("aria-pressed", String(k===i))); });
+  });
   tabs.forEach((t,i)=>{ t.onclick=()=>showTab(i); t.onkeydown=e=>{ if(e.key==="ArrowRight"||e.key==="ArrowLeft"){ e.preventDefault(); const j=(i+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length; tabs[j].focus(); showTab(j);} }; });
   if(app.querySelector(".row")) wireRows(app);
 }
