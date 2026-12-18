@@ -395,6 +395,7 @@ a.sm-open{text-decoration:none}
 .sp-tabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--orange)}
 .sp-panels .sp-sec{margin-top:18px}
 .sp-sec-title{margin:0;font-size:24px;line-height:1.2}
+.sp-subsec{margin-top:36px;padding-top:30px;border-top:1.5px solid var(--line)}
 .sp-stage .sp-tile{width:100%}
 .sp-pl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .sp-pl button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;font:inherit;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;color:var(--navy)}
@@ -3060,6 +3061,21 @@ const SCHOOLS = [
 ]
 },
 {
+"h": "Experiential Professional Learning",
+"sub": true,
+"p": "Teachers feel what it is like to be a student. The Phone Booth Challenge combined authentic learning, technology, and mastery-based grading.",
+"items": [
+[
+"Phone Booth Challenge Overview",
+"The challenge teachers were given."
+],
+[
+"Phone Booth Challenge",
+"Teachers at work, final products, and the debrief."
+]
+]
+},
+{
 "h": "Scheduling and Grouping",
 "p": "Grade-level teams get 6 periods of ELA and math each week, plus 2 periods of intensives, electives, and advisory.",
 "items": [
@@ -3074,20 +3090,6 @@ const SCHOOLS = [
 [
 "Professional Collaboration Schedule",
 "Whole-school, department, and team time each week."
-]
-]
-},
-{
-"h": "Experiential Professional Learning",
-"p": "Teachers feel what it is like to be a student. The Phone Booth Challenge combined authentic learning, technology, and mastery-based grading.",
-"items": [
-[
-"Phone Booth Challenge Overview",
-"The challenge teachers were given."
-],
-[
-"Phone Booth Challenge",
-"Teachers at work, final products, and the debrief."
 ]
 ]
 },
@@ -3754,29 +3756,27 @@ function renderSchool(sc){
   const countLine = [["videos","video","videos"],["documents","document","documents"],["links","article or link","articles and links"]].filter(([g])=>counts[g]).map(([g,one,many])=>`${counts[g]} ${counts[g]===1?one:many}`).join(" · ");
   const gl = sc.glance||{};
   /* Tabs: one section shows at a time. Inside a section, the words sit on the left and the materials on the right. */
-  const secHTML = (sec,n) => {
+  /* One block of a tab: heading, words, materials. A section marked sub:true shows inside the tab before it, under its own heading. */
+  const bodyHTML = sec => {
     const words = `${sec.p?`<p class="sp-intro">${esc(sec.p)}</p>`:""}
       ${sec.list?`<ol class="sp-list">${sec.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}
       ${sec.quote?`<blockquote class="sp-quote"><p>“${esc(sec.quote[0])}”</p><cite>${esc(sec.quote[1])}</cite></blockquote>`:""}`.trim();
     const block = sec.fn&&SCHOOL_BLOCKS[sec.fn]?SCHOOL_BLOCKS[sec.fn](sc):"";
     const its = sec.items.filter(([t])=>byTitle[t]);
-    /* Two or more materials: one viewer, with a list to switch between them (like a playlist) */
-    const listHTML = `<ol class="sp-pl" aria-label="Materials in this section">${its.map(([t],i)=>{ const k=byTitle[t][1]; return `<li><button type="button" data-slot="${i}" aria-pressed="${i===0}"><span class="sm-kind k-${k}">${FILE_KIND[k]}</span><b>${esc(t)}</b></button></li>`; }).join("")}</ol>`;
-    const stageHTML = `<div class="sp-stage">${its.map(([t,cap],i)=>`<div class="sp-slot"${i?" hidden":""}>${schoolTileHTML(sc,byTitle[t],cap)}</div>`).join("")}</div>`;
+    const head = `<h2 class="sp-sec-title">${esc(sec.h)}</h2>`;
     /* Two or more materials: the words and the list of materials on the left, one viewer on the right */
-    if(its.length>1) return `<section class="sp-sec sp-split" id="sp-${n}" role="tabpanel" aria-labelledby="sp-tab-${n}"${n?" hidden":""}>
-      <h2 class="sp-sec-title">${esc(sec.h)}</h2>
-      <div class="sp-cols sp-player"><div class="sp-words">${words}${listHTML}</div>${stageHTML}</div>
-      ${block}
-    </section>`;
+    if(its.length>1){
+      const listHTML = `<ol class="sp-pl" aria-label="Materials in this section">${its.map(([t],i)=>{ const k=byTitle[t][1]; return `<li><button type="button" data-slot="${i}" aria-pressed="${i===0}"><span class="sm-kind k-${k}">${FILE_KIND[k]}</span><b>${esc(t)}</b></button></li>`; }).join("")}</ol>`;
+      const stageHTML = `<div class="sp-stage">${its.map(([t,cap],i)=>`<div class="sp-slot"${i?" hidden":""}>${schoolTileHTML(sc,byTitle[t],cap)}</div>`).join("")}</div>`;
+      return `${head}<div class="sp-cols sp-player"><div class="sp-words">${words}${listHTML}</div>${stageHTML}</div>${block}`;
+    }
     const tiles = its.map(([t,cap])=>schoolTileHTML(sc,byTitle[t],cap)).join("");
-    const split = words && tiles;
-    return `<section class="sp-sec${split?" sp-split":""}" id="sp-${n}" role="tabpanel" aria-labelledby="sp-tab-${n}"${n?" hidden":""}>
-      <h2 class="sp-sec-title">${esc(sec.h)}</h2>
-      ${split?`<div class="sp-cols"><div class="sp-words">${words}</div><div class="sp-grid">${tiles}</div></div>`:`${words}${tiles?`<div class="sp-grid">${tiles}</div>`:""}`}
-      ${block}
-    </section>`;
+    return `${head}${words&&tiles?`<div class="sp-cols"><div class="sp-words">${words}</div><div class="sp-grid">${tiles}</div></div>`:`${words}${tiles?`<div class="sp-grid">${tiles}</div>`:""}`}${block}`;
   };
+  const tabsList = []; secs.forEach(x=>{ if(x.sub && tabsList.length) tabsList[tabsList.length-1].push(x); else tabsList.push([x]); });
+  const secHTML = (grp,n) => `<section class="sp-sec" id="sp-${n}" role="tabpanel" aria-labelledby="sp-tab-${n}"${n?" hidden":""}>
+      ${grp.map((x,k)=>k?`<div class="sp-subsec">${bodyHTML(x)}</div>`:bodyHTML(x)).join("")}
+    </section>`;
   app.innerHTML = `<article class="wrap story school-page">
     <a class="back" href="#c-school-models" data-coll="school-models">← Back to District and School Models</a>
     <div class="coll-hero tone-sky"><span class="coll-icon">${CICONS.school}</span><div><div class="eyebrow">${sc.kind==="district"?"District Model":"School Model"}</div><h1>${esc(sc.name)}</h1><p>${esc(sc.desc)}</p>${sc.topPdf?`<a class="sp-toppdf" href="${esc(sc.topPdf.url)}" target="_blank" rel="noopener"><span class="tp-ic" aria-hidden="true">${CICONS.doc}</span><span><b>${esc(sc.topPdf.label)} \u2197</b><small>${esc(sc.topPdf.sub)}</small></span></a>`:""}</div></div>
@@ -3790,8 +3790,8 @@ function renderSchool(sc){
         <div class="sp-wide"><dt>Framework areas</dt><dd><div class="sm-tags">${sc.parts.map(p=>`<span>${esc(partLabel(p))}</span>`).join("")}</div></dd></div>
       </dl>
     </section>
-    ${secs.length>1?`<div class="sp-tabs" role="tablist" aria-label="Sections">${secs.map((x,n)=>`<button type="button" role="tab" id="sp-tab-${n}" aria-controls="sp-${n}" aria-selected="${n===0}" data-tab="${n}">${esc(x.h)}</button>`).join("")}</div>`:""}
-    <div class="sp-panels">${secs.map(secHTML).join("")}</div>
+    ${tabsList.length>1?`<div class="sp-tabs" role="tablist" aria-label="Sections">${tabsList.map((g,n)=>`<button type="button" role="tab" id="sp-tab-${n}" aria-controls="sp-${n}" aria-selected="${n===0}" data-tab="${n}">${esc(g[0].h)}</button>`).join("")}</div>`:""}
+    <div class="sp-panels">${tabsList.map(secHTML).join("")}</div>
     ${sc.files.some(f=>f[1]==="search")?`<p class="sm-note">Search links open a web search for the article, since it lives on the publisher’s site.</p>`:""}
     <nav class="end-nav"><a class="back" href="#c-school-models" data-coll="school-models">← All district and school models</a></nav>
   </article>`;
