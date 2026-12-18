@@ -17,6 +17,7 @@ TONES = {  # same as make_covers.py: bg, text, pill bg, pill text, underline, ci
 # (cover file, tone, title, meta, first page image, second page image)
 COVERS = [
  ("covers/105-Micro-moves-Favorite-Way-to-Eat-an-Apple.png", "peach", "Favorite Way to Eat an Apple", "Grade 1 | ELA", "Favorite-Way-to-Eat-an-Apple1", "Favorite-Way-to-Eat-an-Apple2"),
+ ("covers/107-Micro-moves-Reindeer-and-Human-Tools.png", "sky", "Reindeer and Human Tools", "Grade 1 | ELA", "Reindeer-and-Human-Tools1", "Reindeer-and-Human-Tools2"),
  ("covers/101-Micro-moves-Cat-for-Christmas.png", "sage", "A Cat for Christmas", "Grade 2 | ELA", "Cat-for-Christmas1", "Cat-for-Christmas2"),
  ("covers/103-Micro-moves-Donut-Array.png", "peach", "Donut Array", "Grade 3 | Math", "Donut-Array1", "Donut-Array2"),
  ("covers/95-Micro-moves-Seconds-and-Minutes.png", "sky", "Seconds and Minutes Sort", "Grade 4 | Math", "Seconds-and-Minutes1", "Seconds-and-Minutes2"),
