@@ -395,6 +395,7 @@ a.sm-open{text-decoration:none}
 .sp-tabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--orange)}
 .sp-panels .sp-sec{margin-top:18px}
 .sp-sec-title{margin:0;font-size:24px;line-height:1.2}
+.sp-title-top{padding:12px 16px 10px}
 .sp-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start;margin-top:4px}
 .sp-cols .sp-intro,.sp-cols .sp-quote{max-width:none}
 .sp-cols .sp-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:12px}
@@ -3726,8 +3727,9 @@ function schoolTileHTML(sc,[t,k,u],cap){
   const chap = (sc.chapters||{})[t];
   if(!src) return `<a class="sp-tile sp-link" href="${esc(u)}" target="_blank" rel="noopener"><span class="sm-kind k-${k}">${FILE_KIND[k]}</span><b>${esc(t)}</b>${cap?`<p>${esc(cap)}</p>`:""}<span class="sp-open">${k==="search"?"Search for the article":k==="video"?"Watch the video":k==="website"?"Visit the site":"Read the article"} ↗</span></a>`;
   return `<figure class="sp-tile">
+      <div class="sp-cap-top sp-title-top"><span class="sm-kind k-${k}">${FILE_KIND[k]}</span><b>${esc(t)}</b></div>
       <div class="sp-frame f-${k}"><iframe src="${esc(src)}" title="${esc(t)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-      <figcaption><div class="sp-cap-top"><span class="sm-kind k-${k}">${FILE_KIND[k]}</span><b>${esc(t)}</b></div>
+      <figcaption>
       ${cap?`<p>${esc(cap)}</p>`:""}
       ${chap?`<div class="sp-chaps">${chap.map(([ts,l])=>`<button type="button" data-t="${ts.split(":").reduce((m,x)=>m*60+ +x,0)}"><span>${esc(ts)}</span>${esc(l)}</button>`).join("")}</div>`:""}
       ${k==="video"?"":`<a class="sp-open" href="${esc(u)}" target="_blank" rel="noopener">${local?"Open the PDF":"Open full size"} ↗</a>`}</figcaption></figure>`;
