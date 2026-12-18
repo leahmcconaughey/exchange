@@ -395,7 +395,8 @@ a.sm-open{text-decoration:none}
 .sp-tabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--orange)}
 .sp-panels .sp-sec{margin-top:18px}
 .sp-sec-title{margin:0;font-size:24px;line-height:1.2}
-.sp-subsec{margin-top:36px;padding-top:30px;border-top:1.5px solid var(--line)}
+.sp-sub-title{margin:30px 0 0;font-size:21px;line-height:1.25;color:var(--navy)}
+.sp-player .sp-words .sp-sub-title + .sp-pl{margin-top:14px}
 .sp-stage .sp-tile{width:100%}
 .sp-pl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .sp-pl button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;font:inherit;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;color:var(--navy)}
@@ -410,7 +411,7 @@ a.sm-open{text-decoration:none}
 @media (max-width:860px){.sp-cols{grid-template-columns:minmax(0,1fr)}}
 .sp-cols.sp-player{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
 .sp-player .sp-words > * + .sp-pl{margin-top:22px}
-@media (max-width:860px){.sp-cols.sp-player{grid-template-columns:minmax(0,1fr);gap:16px}.sp-player .sp-words{display:contents}.sp-player .sp-stage{order:1}.sp-player .sp-pl{order:2;margin-top:0}}
+@media (max-width:860px){.sp-cols.sp-player{grid-template-columns:minmax(0,1fr);gap:16px}.sp-player .sp-words{display:contents}.sp-player .sp-stage{order:1}.sp-player .sp-pl{order:2;margin-top:0}.sp-multi .sp-words{display:block}.sp-multi .sp-stage{order:-1}.sp-multi .sp-pl{margin-top:14px}}
 .sp-sec{margin:22px 0 0;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:24px 26px 26px;scroll-margin-top:16px}
 .sp-sec-head{display:flex;align-items:center;gap:12px}.sp-sec-head h2{margin:0;font-size:24px;line-height:1.2}
 .sp-num{flex:none;width:34px;height:34px;border-radius:50%;background:#E3F2FC;color:var(--blue);font-weight:800;font-size:15px;display:grid;place-items:center}
@@ -3756,26 +3757,29 @@ function renderSchool(sc){
   const countLine = [["videos","video","videos"],["documents","document","documents"],["links","article or link","articles and links"]].filter(([g])=>counts[g]).map(([g,one,many])=>`${counts[g]} ${counts[g]===1?one:many}`).join(" · ");
   const gl = sc.glance||{};
   /* Tabs: one section shows at a time. Inside a section, the words sit on the left and the materials on the right. */
-  /* One block of a tab: heading, words, materials. A section marked sub:true shows inside the tab before it, under its own heading. */
-  const bodyHTML = sec => {
-    const words = `${sec.p?`<p class="sp-intro">${esc(sec.p)}</p>`:""}
+  /* One tab: heading, words, materials. A section marked sub:true joins the tab before it, under its own smaller heading in the left column, sharing one viewer. */
+  const wordsOf = sec => `${sec.p?`<p class="sp-intro">${esc(sec.p)}</p>`:""}
       ${sec.list?`<ol class="sp-list">${sec.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}
       ${sec.quote?`<blockquote class="sp-quote"><p>“${esc(sec.quote[0])}”</p><cite>${esc(sec.quote[1])}</cite></blockquote>`:""}`.trim();
-    const block = sec.fn&&SCHOOL_BLOCKS[sec.fn]?SCHOOL_BLOCKS[sec.fn](sc):"";
-    const its = sec.items.filter(([t])=>byTitle[t]);
-    const head = `<h2 class="sp-sec-title">${esc(sec.h)}</h2>`;
-    /* Two or more materials: the words and the list of materials on the left, one viewer on the right */
-    if(its.length>1){
-      const listHTML = `<ol class="sp-pl" aria-label="Materials in this section">${its.map(([t],i)=>{ const k=byTitle[t][1]; return `<li><button type="button" data-slot="${i}" aria-pressed="${i===0}"><span class="sm-kind k-${k}">${FILE_KIND[k]}</span><b>${esc(t)}</b></button></li>`; }).join("")}</ol>`;
-      const stageHTML = `<div class="sp-stage">${its.map(([t,cap],i)=>`<div class="sp-slot"${i?" hidden":""}>${schoolTileHTML(sc,byTitle[t],cap)}</div>`).join("")}</div>`;
-      return `${head}<div class="sp-cols sp-player"><div class="sp-words">${words}${listHTML}</div>${stageHTML}</div>${block}`;
+  const groupHTML = grp => {
+    const head = `<h2 class="sp-sec-title">${esc(grp[0].h)}</h2>`;
+    const blocks = grp.map(x=>x.fn&&SCHOOL_BLOCKS[x.fn]?SCHOOL_BLOCKS[x.fn](sc):"").join("");
+    const parts = grp.map(x=>({sec:x, words:wordsOf(x), its:x.items.filter(([t])=>byTitle[t])}));
+    const all = parts.flatMap(x=>x.its);
+    /* Two or more materials: words and lists on the left, one viewer on the right */
+    if(all.length>1){
+      let i = 0;
+      const left = parts.map((x,k)=>`${k?`<h3 class="sp-sub-title">${esc(x.sec.h)}</h3>`:""}${x.words}${x.its.length?`<ol class="sp-pl" aria-label="Materials">${x.its.map(([t])=>{ const k2=byTitle[t][1], n=i++; return `<li><button type="button" data-slot="${n}" aria-pressed="${n===0}"><span class="sm-kind k-${k2}">${FILE_KIND[k2]}</span><b>${esc(t)}</b></button></li>`; }).join("")}</ol>`:""}`).join("");
+      const stage = `<div class="sp-stage">${all.map(([t,cap],n)=>`<div class="sp-slot"${n?" hidden":""}>${schoolTileHTML(sc,byTitle[t],cap)}</div>`).join("")}</div>`;
+      return `${head}<div class="sp-cols sp-player${grp.length>1?" sp-multi":""}"><div class="sp-words">${left}</div>${stage}</div>${blocks}`;
     }
-    const tiles = its.map(([t,cap])=>schoolTileHTML(sc,byTitle[t],cap)).join("");
-    return `${head}${words&&tiles?`<div class="sp-cols"><div class="sp-words">${words}</div><div class="sp-grid">${tiles}</div></div>`:`${words}${tiles?`<div class="sp-grid">${tiles}</div>`:""}`}${block}`;
+    const words = parts.map((x,k)=>`${k?`<h3 class="sp-sub-title">${esc(x.sec.h)}</h3>`:""}${x.words}`).join("");
+    const tiles = all.map(([t,cap])=>schoolTileHTML(sc,byTitle[t],cap)).join("");
+    return `${head}${words&&tiles?`<div class="sp-cols"><div class="sp-words">${words}</div><div class="sp-grid">${tiles}</div></div>`:`${words}${tiles?`<div class="sp-grid">${tiles}</div>`:""}`}${blocks}`;
   };
   const tabsList = []; secs.forEach(x=>{ if(x.sub && tabsList.length) tabsList[tabsList.length-1].push(x); else tabsList.push([x]); });
   const secHTML = (grp,n) => `<section class="sp-sec" id="sp-${n}" role="tabpanel" aria-labelledby="sp-tab-${n}"${n?" hidden":""}>
-      ${grp.map((x,k)=>k?`<div class="sp-subsec">${bodyHTML(x)}</div>`:bodyHTML(x)).join("")}
+      ${groupHTML(grp)}
     </section>`;
   app.innerHTML = `<article class="wrap story school-page">
     <a class="back" href="#c-school-models" data-coll="school-models">← Back to District and School Models</a>
